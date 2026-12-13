@@ -196,6 +196,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#one-platform-three-uses" id="toc-one-platform-three-uses" class="nav-link" data-scroll-target="#one-platform-three-uses">One platform, three uses</a></li>
   <li><a href="#how-it-works" id="toc-how-it-works" class="nav-link" data-scroll-target="#how-it-works">How it works</a></li>
   <li><a href="#impact" id="toc-impact" class="nav-link" data-scroll-target="#impact">Impact</a></li>
+  <li><a href="#glossary" id="toc-glossary" class="nav-link" data-scroll-target="#glossary">Glossary</a></li>
   <li><a href="#acknowledgments" id="toc-acknowledgments" class="nav-link" data-scroll-target="#acknowledgments">Acknowledgments</a></li>
   </ul>
 <div class="quarto-other-links"><h2>Project links</h2><ul><li><a href="https://github.com/aidaneichman/ac215_Undersigned"><i class="bi bi-github"></i>Code on GitHub</a></li><li><a href="https://www.youtube.com/watch?v=TBD"><i class="bi bi-play-btn"></i>Demo video</a></li></ul></div></nav>
@@ -254,13 +255,33 @@ ul.task-list li input[type="checkbox"] {
 <p>There is no safe level of lead in drinking water, yet 9.2 million lead pipes still carry water into American homes (<a href="https://www.epa.gov/ground-water-and-drinking-water/basic-information-about-lead-drinking-water">EPA</a>). One runs under a front lawn on Hooker Street, 470 meters from Harvard’s Science and Engineering Complex.</p>
 <figure class="clip figure"><video data-src="clip-sec.mp4" autoplay="" muted="" loop="" playsinline="" preload="none" aria-label="A line drawing of Harvard's Science and Engineering Complex draws itself, then shrinks beside a street map. A line 470 meters long runs to Hooker Street, where a cutaway of the house's water line shows the public side replaced and the private side, under the lawn, still lead." style="width:100%;border-radius:8px"></video>
 <figcaption class="figure-caption">One of 9.2 million: the Hooker Street service line, near Harvard's engineering building. The city replaced its half; the half under the lawn is still lead.</figcaption></figure>
-<p>When EPA proposed replacing nearly all of these pipes, almost 200,000 comments poured in. The law obliges the agency to consider every relevant comment and answer the significant ones (<a href="https://www.law.cornell.edu/uscode/text/5/553">5 U.S.C. 553(c)</a>; <a href="https://www.govinfo.gov/content/pkg/FR-2021-07-08/pdf/2021-14597.pdf">ACUS</a>). An agency’s answer can run to thousands of pages, and whether any single voice was heard is buried inside. Undersigned is built to find it.</p>
+<p>Congress passes laws, and agencies like EPA write the detailed rules that carry them out. An agency publishes a draft and anyone can comment on it. The law obliges the agency to consider every relevant comment and answer the significant ones before the rule is final (<a href="https://www.law.cornell.edu/uscode/text/5/553">5 U.S.C. 553(c)</a>; <a href="https://www.govinfo.gov/content/pkg/FR-2021-07-08/pdf/2021-14597.pdf">ACUS</a>).</p>
+<figure class="steps figure">
+<style>
+.steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.steps li { position: relative; margin: 0; padding: 12px 13px; border: 1px solid rgba(15,23,42,.16); border-radius: 10px; font-size: 14px; line-height: 1.4; color: #3b4658; }
+.steps li b { display: block; font-size: 15.5px; color: #0f1726; margin-bottom: 3px; }
+.steps li small { display: block; margin-top: 8px; font-size: 12.5px; color: #5f6b7e; }
+.steps li.ours { border: 2px solid #0b7f58; padding: 11px 12px; background: #f1f8f5; }
+.steps li.ours b { color: #0b7f58; }
+.steps li + li::before { content: "\2192"; position: absolute; left: -20px; top: 50%; transform: translateY(-50%); color: #5f6b7e; font-size: 16px; }
+@media (max-width: 640px) { .steps ol { grid-template-columns: 1fr; } .steps li + li::before { content: "\2193"; left: 50%; top: -12px; transform: translate(-50%, -50%); } .steps li small { margin-top: 3px; } }
+</style>
+<ol>
+<li><b>Proposed rule</b>The agency publishes a draft.<small>Lead rule: Dec 2023</small></li>
+<li class="ours"><b>Public comments</b>Anyone can write in and ask for changes.<small>Lead rule: 60 days</small></li>
+<li class="ours"><b>Agency response</b>The agency answers the significant comments.<small>Lead rule: 3,529 pages</small></li>
+<li><b>Final rule</b>The agency publishes the binding version.<small>Lead rule: Oct 2024</small></li>
+</ol>
+<figcaption class="figure-caption" style="margin-top:8px">How a federal rule gets made. Undersigned works on the two green steps.</figcaption>
+</figure>
+<p>When EPA proposed replacing nearly all of these pipes, almost 200,000 comments poured in. An agency’s answer can run to thousands of pages, and whether any single voice was heard is buried inside. Undersigned is built to find it.</p>
 <p>Each of these five requests has an answer somewhere in EPA’s 3,529-page response. Can you guess what EPA decided?</p>
 <iframe src="widget-guess.html" title="Did EPA say yes? Guess EPA's decision on five real requests, then read its answer" loading="lazy" style="width:100%;height:290px;border:0"></iframe>
 </section>
 <section id="the-problem-undersigned-solves" class="level2">
 <h2 class="anchored" data-anchor-id="the-problem-undersigned-solves">The problem Undersigned solves</h2>
-<p><strong>Agency staff</strong> must consider every letter, and many are copies of a few form letters: on the lead rule, 469 of the 1,553 letters belong to 51 campaigns. Volume alone causes “processing or cataloging challenges” (<a href="https://www.govinfo.gov/content/pkg/FR-2021-07-08/pdf/2021-14597.pdf">ACUS</a>), and at its extreme it hides fraud: of the more than 22 million comments on the FCC’s 2017 net neutrality repeal, nearly 18 million were fake (<a href="https://ag.ny.gov/sites/default/files/oag-fakecommentsreport.pdf">New York Attorney General</a>).</p>
+<p><strong>Agency staff</strong> must consider every letter, and many are copies of a few form letters: on the lead rule, 469 of the 1,553 letters belong to 51 campaigns.</p>
 <p><strong>Advocacy and grassroots groups</strong> spend weeks writing comments, then search thousands of pages of prose to learn what happened.</p>
 <p><strong>Analysts</strong> who study whose comments change rules have coded them by hand (<a href="https://academic.oup.com/jpart/article-abstract/16/1/103/938149">Yackee, 2006</a>).</p>
 <p>Volume also distorts what counts as popular. A claim about California’s health-cost savings appears in 317 letters, but most are copies of seven form letters, so only 23 distinct letters raise it. Switch the count below to see the ranking change, then see what EPA said.</p>
@@ -369,8 +390,49 @@ ul.task-list li input[type="checkbox"] {
 <section id="impact" class="level2">
 <h2 class="anchored" data-anchor-id="impact">Impact</h2>
 <p>We tested Undersigned at the Harvard Kennedy School and with researchers at the Computational Policy Lab, and built the agency tools in response to their feedback.</p>
-<p>The record also offers a new view of American democracy at work: which voices move a federal agency. Across 1,021 EPA decisions in two 2024 drinking water rules, EPA adopted about one in three, fully or in part. Among requests on the same topic, those backed by an advocacy group were adopted about 19 percentage points more often (95% interval 8 to 30). <a href="https://undersigned.me/heard">Who gets heard</a> has the full analysis.</p>
+<p>The record also offers a new view of American democracy at work: which voices move a federal agency. Across 1,021 EPA decisions in two 2024 drinking water rules, EPA adopted about one in three, fully or in part. Among requests on the same topic, those backed by an advocacy group were adopted about 19 percentage points more often (95% interval 8 to 30). That is a pattern, not proof of cause. <a href="https://undersigned.me/heard">Who gets heard</a> has the full analysis.</p>
 <p>A letter goes in. Now anyone can see what came out.</p>
+</section>
+<section id="glossary" class="level2">
+<h2 class="anchored" data-anchor-id="glossary">Glossary</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 66%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Term</th>
+<th style="text-align: left;">What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Rule</td>
+<td style="text-align: left;">A regulation written by a federal agency to carry out a law. It is binding, like the law itself.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Docket</td>
+<td style="text-align: left;">The public online folder for one rule, with its drafts, comments and the agency’s response.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Comment, or letter</td>
+<td style="text-align: left;">What a person or group sends the agency about a proposed rule.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Request</td>
+<td style="text-align: left;">One specific change a comment asks for. A single letter can make several.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Campaign</td>
+<td style="text-align: left;">A set of letters copied from the same form letter. One rule can draw dozens of campaigns.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Verdict</td>
+<td style="text-align: left;">Whether the agency adopted a request, adopted part of it or declined it, as our model reads the response.</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="acknowledgments" class="level2">
 <h2 class="anchored" data-anchor-id="acknowledgments">Acknowledgments</h2>
