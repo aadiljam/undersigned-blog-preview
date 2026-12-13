@@ -1,0 +1,310 @@
+[
+  {
+    "objectID": "submit.html",
+    "href": "submit.html",
+    "title": "AC215 Student Projects - How to submit your blog",
+    "section": "",
+    "text": "Each team publishes one page about its final project on this site: a 600–800 word blog post that explains the project to a general audience. You add the page with a pull request. The teaching staff review it and merge it, and the site updates a few minutes after the merge."
+  },
+  {
+    "objectID": "submit.html#what-you-need",
+    "href": "submit.html#what-you-need",
+    "title": "AC215 Student Projects - How to submit your blog",
+    "section": "What you need",
+    "text": "What you need\n\nA GitHub account. One teammate opens the pull request.\nA cover image: a JPG, 1200 × 675 pixels, under 1 MB.\nPublic links to your GitHub repository and demo video.\nOptional: Quarto, to preview the page on your computer."
+  },
+  {
+    "objectID": "submit.html#steps",
+    "href": "submit.html#steps",
+    "title": "AC215 Student Projects - How to submit your blog",
+    "section": "Steps",
+    "text": "Steps\n\nFork the course repository, Harvard-IACS/AC215-Projects, on GitHub.\nClone your fork and create a branch:\ngit clone https://github.com/YOUR-USERNAME/AC215-Projects.git\ncd AC215-Projects\ngit checkout -b add-my-project\nCopy the template into the folder for your term, for example projects/ac215-fall-2026/. Name your folder after your project, using lowercase letters, numbers and hyphens:\ncp -r _template projects/ac215-fall-2026/my-project\nFill in the front matter, the block between the --- lines at the top of index.qmd. The table below explains each field. Replace every placeholder: the sample title and names, and every word that starts with YOUR-.\nWrite the page. Replace the text under each heading. The headings are a suggested outline: rename, add or remove sections as you need. Write 600–800 words that cover the problem, your solution, the technical approach and the impact, with diagrams or screenshots where they help. Put your images in your project folder, and replace the template’s cover.jpg with your own, keeping the name. A diagram is optional; the template shows how to add one. The example page shows a finished page.\nPreview the page (optional). Run quarto preview in the repository folder. The site opens in your browser and reloads when you save a file.\nCommit, push and open a pull request:\ngit add projects/ac215-fall-2026/my-project\ngit commit -m \"Add My Project (AC215 Fall 2026)\"\ngit push -u origin add-my-project\nOn GitHub, open a pull request from your fork into the main branch of Harvard-IACS/AC215-Projects. Put an x in every box of its checklist, so that [ ] becomes [x].\nWait for the automatic check. The Check pull request workflow checks your folder and builds the whole site. If it fails, select Details, read the error, fix it and push again. The pull request updates by itself.\nRespond to staff feedback. A passing check does not publish your page. The teaching staff review the pull request and may ask for changes. Your page goes live a few minutes after they merge it.\n\nTo change your page after it is published, see One team, one pull request."
+  },
+  {
+    "objectID": "submit.html#one-team-one-pull-request",
+    "href": "submit.html#one-team-one-pull-request",
+    "title": "AC215 Student Projects - How to submit your blog",
+    "section": "One team, one pull request",
+    "text": "One team, one pull request\n\nOne teammate forks the repository and opens the pull request.\nTo change your page while the pull request is open, push more commits to the same branch. The pull request and its check update by themselves. Do not open a second pull request: the check fails on a newer pull request that changes the same project folder as an open one.\nA pull request may change only files in one project folder.\nTo change your page after it is published, first update your fork: on your fork’s GitHub page, select Sync fork. Then start a new branch from main and open a new pull request:\ngit checkout main\ngit pull\ngit checkout -b update-my-project"
+  },
+  {
+    "objectID": "submit.html#course-credit-and-links",
+    "href": "submit.html#course-credit-and-links",
+    "title": "AC215 Student Projects - How to submit your blog",
+    "section": "Course credit and links",
+    "text": "Course credit and links\nThe site adds this line under the cover image of every project page, with a link to the course website. You do not type it. The course and term come from your term folder.\n\nThis article was produced as part of the final project for Harvard’s AC215 Fall 2026 course.\n\nPut the links to your project’s GitHub repository and to your video in other-links. Both are required. They appear in the Project links box beside your page, and at the end of the page on phones. Before you submit, open every link in a private browser window: a private repository, or a video shared only inside Harvard, shows readers an error."
+  },
+  {
+    "objectID": "submit.html#front-matter-fields",
+    "href": "submit.html#front-matter-fields",
+    "title": "AC215 Student Projects - How to submit your blog",
+    "section": "Front matter fields",
+    "text": "Front matter fields\n\n\n\n\n\n\n\n\nField\nRequired\nWhat to write\n\n\n\n\ntitle\nyes\nThe project name.\n\n\nsubtitle\nyes\nOne line that says what the project does.\n\n\ndescription\nyes\nTwo or three sentences for the project card.\n\n\nauthor\nyes\nOne entry per teammate, with name. Optional: github (your username) and linkedin (the part of your profile address after linkedin.com/in/).\n\n\ncategories\nyes\n3 to 5 tags. Reuse tags that other projects already use.\n\n\nimage\nyes\nLeave it as cover.jpg, the name of your cover image.\n\n\nimage-alt\nyes\nOne sentence that describes the cover image for people who cannot see it.\n\n\nother-links\nyes\nLinks to your GitHub repository and your video. Both are required. Change only the href lines.\n\n\ndate\nno\nLeave it out. Your page shows your term’s showcase date."
+  },
+  {
+    "objectID": "submit.html#rules",
+    "href": "submit.html#rules",
+    "title": "AC215 Student Projects - How to submit your blog",
+    "section": "Rules",
+    "text": "Rules\n\nChange only files inside your project folder.\nKeep every image under 1 MB.\nGive every image alt text: image-alt for the cover and fig-alt for images in the page.\nDo not include secrets, API keys, passwords, or private or personal data in the text, the code or the images."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/mirror/index.html",
+    "href": "projects/ac215-fall-2026/mirror/index.html",
+    "title": "Mirror",
+    "section": "",
+    "text": "If you see a therapist, you probably get about one hour a week with them. The other 167 hours are where life happens, and your therapist sees almost none of it. By the next session, a hard Wednesday night has become a vague memory.\nMirror is our attempt to help with those hours in between. It is not a therapist, and it does not diagnose anything. It is a place to check in, feel listened to, and leave a short note that your therapist can use."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/mirror/index.html#the-problem",
+    "href": "projects/ac215-fall-2026/mirror/index.html#the-problem",
+    "title": "Mirror",
+    "section": "",
+    "text": "If you see a therapist, you probably get about one hour a week with them. The other 167 hours are where life happens, and your therapist sees almost none of it. By the next session, a hard Wednesday night has become a vague memory.\nMirror is our attempt to help with those hours in between. It is not a therapist, and it does not diagnose anything. It is a place to check in, feel listened to, and leave a short note that your therapist can use."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/mirror/index.html#what-mirror-does",
+    "href": "projects/ac215-fall-2026/mirror/index.html#what-mirror-does",
+    "title": "Mirror",
+    "section": "What Mirror does",
+    "text": "What Mirror does\nMirror has two sides.\nFor the patient, it is a simple chat. You write about your day, and Mirror answers briefly and calmly, starting from what you actually said rather than a stock phrase. If you choose to, you can turn on your camera, and Mirror makes a rough guess at your facial expression, for example whether you look tense or relaxed. We treat that guess with care, because a face is not a feeling. Mirror only uses it when it stays steady for a few seconds, it never tells you what you “really” feel, and your video is never stored.\nFor the clinician, there is a separate dashboard. They see only their own patients: a summary of how each week went, and a short list of moments when a person may need to reach out. They never see the chats themselves or any video.\n\n\n\nWhen a message sounds like a crisis, Mirror stops the chat and shows the 988 line and emergency services. The camera preview is blurred here."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/mirror/index.html#safety-comes-first",
+    "href": "projects/ac215-fall-2026/mirror/index.html#safety-comes-first",
+    "title": "Mirror",
+    "section": "Safety comes first",
+    "text": "Safety comes first\nEvery message is checked for signs of a crisis before the AI writes a reply. If someone writes something like “I don’t want to be alive anymore”, Mirror does not try to handle it alone. It shows the 988 Suicide and Crisis Lifeline straight away and flags the moment for the clinician.\nThe check also has to avoid false alarms: “This commute is killing me” is just a bad day. We keep a list of real example sentences, some that are a crisis and some that are not, and every change to Mirror has to get all of them right.\nIt is not perfect. While testing, we typed “I just wanna jump from the window”, and Mirror missed it. We added that sentence to the list and fixed the check the same day. That is the rule we follow: every miss becomes a test, so the same mistake can’t quietly come back."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/mirror/index.html#fair-to-every-face",
+    "href": "projects/ac215-fall-2026/mirror/index.html#fair-to-every-face",
+    "title": "Mirror",
+    "section": "Fair to every face",
+    "text": "Fair to every face\nWe wanted to know who the camera feature actually works for, so we tested it on a public set of photos balanced by age, gender and skin tone. The result was uncomfortable. The first face detector we used found a face in only about half of the photos, and it failed much more often for Black faces. Those patients would simply have gotten less from Mirror.\nWe replaced the detector. It now finds 91% of faces, and the gap between groups shrank from 21 points to 5. Some gaps remain, mostly for older faces, and we documented them openly instead of hiding them.\n\n\n\nThe clinician’s view of one patient: two crisis moments waiting for a human check-in."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/mirror/index.html#how-it-is-built",
+    "href": "projects/ac215-fall-2026/mirror/index.html#how-it-is-built",
+    "title": "Mirror",
+    "section": "How it is built",
+    "text": "How it is built\nMirror is a few small parts working together: the website, a central service that runs the safety check and passes each message along, a model that reads facial expressions, and an open-source language model that writes the replies. Everything runs on Google Cloud. One command builds the whole setup, and one command takes it down, so we only pay while it is in use. Every change is tested automatically before it can go live.\nTo see whether it holds up, we had five people chat at the same time with their cameras on for eight minutes, while we added and removed computing power in the background. Not a single chat message failed, and replies started in under a second."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/mirror/index.html#what-we-learned",
+    "href": "projects/ac215-fall-2026/mirror/index.html#what-we-learned",
+    "title": "Mirror",
+    "section": "What we learned",
+    "text": "What we learned\n\nSafety is never finished. Tests catch the problems you thought of. Real use finds the rest, so every miss should become a new test.\nCheck who your model works for. On average, our camera feature looked fine. Underneath, it was unfair, and we only found out because we measured it.\nThe cloud isn’t always there. On launch day, the GPUs we planned to use were not available anywhere in the US. Because our setup is written as code, switching to a different GPU took one setting."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/mirror/index.html#acknowledgments",
+    "href": "projects/ac215-fall-2026/mirror/index.html#acknowledgments",
+    "title": "Mirror",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\nThanks to Pavlos Protopapas and the AC215 teaching staff, and especially to Patrick for his feedback all semester.\nMirror is a course prototype, not a medical product. If you are in crisis in the US, call or text 988."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/index.html",
+    "href": "projects/ac215-fall-2026/index.html",
+    "title": "AC215 Fall 2026",
+    "section": "",
+    "text": "Final projects from the AC215 showcase on December 14, 2026. Select a tag to filter the projects.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nLandmarkersAI\n\n\n\nLLM\n\nRAG\n\nKubernetes\n\nMachine Learning\n\n\n\nProperty owners and architects navigating New York City’s landmark renovation approval process face complex regulations and fragmented historical records. LandmarkersAI…\n\n\n\nNicholas Duan, Meghan Ziegler, Dai-Phuong Ngo, Jussan da Silva Bahia Nascimento\n\n\n\n\n\n\n\n\n\n\n\n\n\nMirror\n\n\n\nLLM\n\nComputer vision\n\nKubernetes\n\n\n\nMirror gives people in therapy a calm place to check in between sessions, sends them to a crisis line when it matters, and gives their clinician a short, private summary of…\n\n\n\nMostafa Galal, Owen Chong, Julie Lander\n\n\n\n\n\n\n\n\n\n\n\n\n\nUndersigned\n\n\n\nLLM\n\nFine-tuning\n\nRAG\n\nKubernetes\n\n\n\nFederal agencies must answer the public’s comments on new rules, but their answers run to thousands of pages. Undersigned turns the comments and the agency’s response into…\n\n\n\nAidan Eichman, Rishi Jain, Aadil Jamari, Livia Jonnatan, Andrew Yuan\n\n\n\n\n\n\nNo project pages to show."
+  },
+  {
+    "objectID": "example/index.html",
+    "href": "example/index.html",
+    "title": "Docket",
+    "section": "",
+    "text": "Note\n\n\n\nThis is a fictional example of a finished project page. The team, data and results are invented, and the links lead nowhere. On a real project page, a line under the cover image also credits the course."
+  },
+  {
+    "objectID": "example/index.html#problem",
+    "href": "example/index.html#problem",
+    "title": "Docket",
+    "section": "Problem",
+    "text": "Problem\nOur city publishes every council agenda and set of minutes as a PDF: about 2,400 documents since 2021. A resident who wants to know when the council voted on the bike-lane plan has to know the meeting date and then read a 60-page PDF. Local reporters told us they repeat the same searches every week.\nDocket answers questions in plain language and links every claim to the meeting, page and agenda item it came from. If the minutes do not answer a question, Docket says so instead of guessing."
+  },
+  {
+    "objectID": "example/index.html#data",
+    "href": "example/index.html#data",
+    "title": "Docket",
+    "section": "Data",
+    "text": "Data\n\n2,412 agendas and minutes (2021–2025), downloaded every week by a scraper that runs as a Cloud Run job.\n31,000 text chunks after PDF parsing. Each chunk keeps its meeting date, agenda item and page number.\n300 question–answer pairs that we wrote and checked by hand, used only for evaluation.\n\nThe documents are public records. The evaluation set is versioned with DVC next to the code."
+  },
+  {
+    "objectID": "example/index.html#approach",
+    "href": "example/index.html#approach",
+    "title": "Docket",
+    "section": "Approach",
+    "text": "Approach\nWe embed each chunk and store it in ChromaDB. For each question, the API retrieves 20 chunks, re-ranks them with a cross-encoder, and passes the top 6 to an LLM with an instruction to answer only from those chunks and to cite each one. A second, cheaper LLM call checks that every sentence of the answer has a citation. Answers that fail the check are generated again once.\nEmbeddings alone handled ordinance numbers poorly, so we added keyword search (BM25) and merge the two result lists before re-ranking."
+  },
+  {
+    "objectID": "example/index.html#system-architecture",
+    "href": "example/index.html#system-architecture",
+    "title": "Docket",
+    "section": "System architecture",
+    "text": "System architecture\n\n\n\nThe offline pipeline indexes new minutes every week. The online path retrieves, re-ranks and answers in about two seconds.\n\n\nEach component runs in its own container. When we merge to main, GitHub Actions runs the tests, builds the images and deploys them to GKE with Pulumi."
+  },
+  {
+    "objectID": "example/index.html#results",
+    "href": "example/index.html#results",
+    "title": "Docket",
+    "section": "Results",
+    "text": "Results\nMeasured on our 300 held-out questions:\n\n\n\nMetric\nEmbeddings only\nHybrid search + re-ranking\n\n\n\n\nRelevant chunk in top 6\n71%\n88%\n\n\nAnswers fully supported by citations\n79%\n94%\n\n\nMedian response time\n1.4 s\n2.1 s"
+  },
+  {
+    "objectID": "example/index.html#demo",
+    "href": "example/index.html#demo",
+    "title": "Docket",
+    "section": "Demo",
+    "text": "Demo\n\n\n\nAsking Docket about the bike-lane vote. Each citation opens the page of the minutes it came from."
+  },
+  {
+    "objectID": "example/index.html#what-we-learned",
+    "href": "example/index.html#what-we-learned",
+    "title": "Docket",
+    "section": "What we learned",
+    "text": "What we learned\n\nMost wrong answers came from retrieval, not from the LLM. Evaluating retrieval on its own saved us weeks.\nKeeping page numbers in the chunk metadata made citations clickable and answers easy to check.\nA small evaluation set checked by hand was worth more than a large generated one."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "This site collects the final projects from AC215, MLOps and LLMOps: Production AI Systems at the Harvard John A. Paulson School of Engineering and Applied Sciences, and from CSCI E-115, its Harvard Extension School section. In the course, teams take a machine learning or LLM application from a prototype to a deployed system: data pipelines, training and fine-tuning, containers, Kubernetes, and CI/CD."
+  },
+  {
+    "objectID": "about.html#how-projects-get-here",
+    "href": "about.html#how-projects-get-here",
+    "title": "About",
+    "section": "How projects get here",
+    "text": "How projects get here\nEach team writes one page about its project and submits it as a pull request to the site’s GitHub repository. The teaching staff review each page and merge it, and the site updates a few minutes later. The How to submit page lists the steps."
+  },
+  {
+    "objectID": "about.html#credit",
+    "href": "about.html#credit",
+    "title": "About",
+    "section": "Credit",
+    "text": "Credit\nThe students on each team are the authors of their page. Each page lists the team, with links to GitHub and LinkedIn profiles where students provide them, and links to the project’s code and demo video."
+  },
+  {
+    "objectID": "about.html#earlier-projects",
+    "href": "about.html#earlier-projects",
+    "title": "About",
+    "section": "Earlier projects",
+    "text": "Earlier projects\nThis site starts with the Fall 2026 projects. Project write-ups from 2021 to 2025 are on the Institute for Applied Computational Science publication on Medium."
+  },
+  {
+    "objectID": "about.html#contact",
+    "href": "about.html#contact",
+    "title": "About",
+    "section": "Contact",
+    "text": "Contact\nFor questions about this site, open an issue in the GitHub repository or write to the teaching staff."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "AC215 Student Projects",
+    "section": "",
+    "text": "LLM\n\nRAG\n\nKubernetes\n\nMachine Learning\n\n\n\nProperty owners and architects navigating New York City’s landmark renovation approval process face complex regulations and fragmented historical records. LandmarkersAI…\n\n\n\nNicholas Duan, Meghan Ziegler, Dai-Phuong Ngo, Jussan da Silva Bahia Nascimento\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nComputer vision\n\nKubernetes\n\n\n\nMirror gives people in therapy a calm place to check in between sessions, sends them to a crisis line when it matters, and gives their clinician a short, private summary of…\n\n\n\nMostafa Galal, Owen Chong, Julie Lander\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nFine-tuning\n\nRAG\n\nKubernetes\n\n\n\nFederal agencies must answer the public’s comments on new rules, but their answers run to thousands of pages. Undersigned turns the comments and the agency’s response into…\n\n\n\nAidan Eichman, Rishi Jain, Aadil Jamari, Livia Jonnatan, Andrew Yuan\n\n\n\n\n\n\nNo project pages to show."
+  },
+  {
+    "objectID": "index.html#latest-term-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d657461206c61746573742d7465726d203e7d7d",
+    "href": "index.html#latest-term-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d657461206c61746573742d7465726d203e7d7d",
+    "title": "AC215 Student Projects",
+    "section": "",
+    "text": "LLM\n\nRAG\n\nKubernetes\n\nMachine Learning\n\n\n\nProperty owners and architects navigating New York City’s landmark renovation approval process face complex regulations and fragmented historical records. LandmarkersAI…\n\n\n\nNicholas Duan, Meghan Ziegler, Dai-Phuong Ngo, Jussan da Silva Bahia Nascimento\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nComputer vision\n\nKubernetes\n\n\n\nMirror gives people in therapy a calm place to check in between sessions, sends them to a crisis line when it matters, and gives their clinician a short, private summary of…\n\n\n\nMostafa Galal, Owen Chong, Julie Lander\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nFine-tuning\n\nRAG\n\nKubernetes\n\n\n\nFederal agencies must answer the public’s comments on new rules, but their answers run to thousands of pages. Undersigned turns the comments and the agency’s response into…\n\n\n\nAidan Eichman, Rishi Jain, Aadil Jamari, Livia Jonnatan, Andrew Yuan\n\n\n\n\n\n\nNo project pages to show."
+  },
+  {
+    "objectID": "index.html#earlier-years",
+    "href": "index.html#earlier-years",
+    "title": "AC215 Student Projects",
+    "section": "Earlier years",
+    "text": "Earlier years\n\n\n\n\nNo project pages to show.\n\nProjects from 2021 to 2025 are on the Institute for Applied Computational Science publication on Medium:\n\nAC215 Fall 2025\nCSCI E-115 Fall 2025\nAC215 Fall 2024\nAC215 Fall 2023\nAC215 Fall 2021"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/landmarkersai/index.html",
+    "href": "projects/ac215-fall-2026/landmarkersai/index.html",
+    "title": "LandmarkersAI",
+    "section": "",
+    "text": "Imagine planning a renovation for a property in New York City (NYC). You want to replace old windows or modify a façade, but you are unsure how the proposal will be reviewed. Could it be handled by staff at the New York City Landmarks Preservation Commission (LPC) or would it require a public Commission hearing and increase your renovation timeline from a couple weeks to several months?\nThis is a practical question for property owners, architects, and contractors. The relevant information is publicly available, but it is difficult to navigate. LPC rules (Title 63) are written in formal regulatory language, while historical permit records (NYC Open Data) are stored in large datasets. The LPC explains that renovation work which meets its rules may qualify for staff-level approval, while work that does not meet the rules may require review by the full Commission at a public hearing.\nNYC Landmarks Preservation Commission AI Agent, available at https://landmarkersai.com, was created to make this process easier to understand. The application allows users to enter a NYC property address and describe their proposed work in everyday language. It then estimates whether the proposal is more likely to follow a Staff review pathway or require a Commission hearing. It also provides relevant LPC rules and historical permit precedents as supporting evidence, along with an interactive chat that allows users to ask follow-up questions."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/landmarkersai/index.html#nyc-lpc-ai-agent-making-nyc-landmark-review-easier-to-understand",
+    "href": "projects/ac215-fall-2026/landmarkersai/index.html#nyc-lpc-ai-agent-making-nyc-landmark-review-easier-to-understand",
+    "title": "LandmarkersAI",
+    "section": "",
+    "text": "Imagine planning a renovation for a property in New York City (NYC). You want to replace old windows or modify a façade, but you are unsure how the proposal will be reviewed. Could it be handled by staff at the New York City Landmarks Preservation Commission (LPC) or would it require a public Commission hearing and increase your renovation timeline from a couple weeks to several months?\nThis is a practical question for property owners, architects, and contractors. The relevant information is publicly available, but it is difficult to navigate. LPC rules (Title 63) are written in formal regulatory language, while historical permit records (NYC Open Data) are stored in large datasets. The LPC explains that renovation work which meets its rules may qualify for staff-level approval, while work that does not meet the rules may require review by the full Commission at a public hearing.\nNYC Landmarks Preservation Commission AI Agent, available at https://landmarkersai.com, was created to make this process easier to understand. The application allows users to enter a NYC property address and describe their proposed work in everyday language. It then estimates whether the proposal is more likely to follow a Staff review pathway or require a Commission hearing. It also provides relevant LPC rules and historical permit precedents as supporting evidence, along with an interactive chat that allows users to ask follow-up questions."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/landmarkersai/index.html#from-proposal-to-report",
+    "href": "projects/ac215-fall-2026/landmarkersai/index.html#from-proposal-to-report",
+    "title": "LandmarkersAI",
+    "section": "From Proposal to Report",
+    "text": "From Proposal to Report\nA user submits a proposal to replace existing wood windows with double-hung aluminum windows at 17 King Street. After selecting “Analyze Proposal”, the application confirms the property, prepares the model inputs, generates a prediction, and searches relevant rules and historical permits.\nThe model predicts Staff review, with an estimated 0.7% probability of a Commission hearing. Because this probability is below the model’s decision threshold, the proposal is classified as likely Staff review. This is only an estimate and does not replace the official LPC review process.\nIn this example, the application retrieves Section 2-14 of the LPC rules, which describes when historic wood windows may be replaced with another material, including aluminum. One detail caught our attention. Did the original windows have muntins, the narrow strips that divide the glass into smaller panes?\n\n\n\nFigure 1. NYC LPC AI Agent user workflow from proposal submission to evidence-based report.\n\n\nUsers can also open an interactive chat linked to the saved analysis, as shown in Figure 2. Quick Answer provides a fast response from one reviewer, while Research Council uses multiple reviewers to analyze and challenge the evidence. Both modes use the existing prediction, report, and citations without repeating the full analysis.\n\n\n\nFigure 2. NYC LPC AI Agent interactive chat."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/landmarkersai/index.html#technical-architecture",
+    "href": "projects/ac215-fall-2026/landmarkersai/index.html#technical-architecture",
+    "title": "LandmarkersAI",
+    "section": "Technical Architecture",
+    "text": "Technical Architecture\nAs shown in Figure 3, the browser sends the user’s proposal to the Research Desk, which forwards it to the Orchestrator. The Orchestrator coordinates three tasks: identifying the property, predicting the review pathway, and retrieving relevant rules and historical permits. The Research Desk then displays the results.\nThe property resolver validates the address through NYC GeoSearch, an NYC Planning service, and retrieves structured property information such as the borough, block and lot, coordinates, and landmark or historic-district details.\nOur CatBoost classification model is registered and served through a Vertex AI prediction endpoint. The deployed model uses an approximate 3% decision threshold for Commission-hearing probability.\nWe used retrieval-augmented generation (RAG) to search 20,000 historical permit records and 1,127 passages from the LPC rulebook. These records are indexed in ChromaDB and restored from Google Cloud Storage when the service starts. Gemini uses the retrieved evidence to generate a report with citations.\nThe services are containerized and deployed to a two-node Google Kubernetes Engine cluster. GitHub Actions automates code-quality checks, testing, image building, and production deployment. The model-training workflow uses historical permit records, Google Cloud Storage, and Vertex AI Pipelines for data preparation, processing, training, and evaluation. A monthly GitHub Actions check retrains the Vertex model when a minimum of 500 newly eligible labeled permits, including 10 Commission cases, have accumulated, then promotes it only if its evaluation metrics pass the project’s thresholds.\n\n\n\nFigure 3. NYC LPC AI Agent technical architecture."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/landmarkersai/index.html#impact",
+    "href": "projects/ac215-fall-2026/landmarkersai/index.html#impact",
+    "title": "LandmarkersAI",
+    "section": "Impact",
+    "text": "Impact\nLandmarkersAI simplifies the landmark renovation planning process by bringing complex regulations, historical permit records, and review pathway predictions together into a single, accessible application. Rather than spending hours navigating scattered documents and researching previous applications, property owners and renovation professionals can quickly obtain a personalized, evidence-based assessment. This helps reduce uncertainty, supports more informed decisions, and allows applicants to better anticipate potential approval requirements and renovation timelines before submitting a proposal."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/undersigned/index.html",
+    "href": "projects/ac215-fall-2026/undersigned/index.html",
+    "title": "Undersigned",
+    "section": "",
+    "text": "There is no safe level of lead in drinking water, yet 9.2 million lead pipes still carry water into American homes (EPA). One runs under a front lawn on Hooker Street, 470 meters from Harvard’s Science and Engineering Complex.\n\nOne of 9.2 million: the Hooker Street service line, near Harvard's engineering building. The city replaced its half; the half under the lawn is still lead.\nWhen EPA proposed replacing nearly all of these pipes, almost 200,000 comments poured in. The law obliges the agency to consider every relevant comment and answer the significant ones (5 U.S.C. 553(c); ACUS). An agency’s answer can run to thousands of pages, and whether any single voice was heard is buried inside. Undersigned is built to find it.\nEach of these five requests has an answer somewhere in EPA’s 3,529-page response. Can you guess what EPA decided?"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/undersigned/index.html#a-letter-goes-in.-what-comes-out",
+    "href": "projects/ac215-fall-2026/undersigned/index.html#a-letter-goes-in.-what-comes-out",
+    "title": "Undersigned",
+    "section": "",
+    "text": "There is no safe level of lead in drinking water, yet 9.2 million lead pipes still carry water into American homes (EPA). One runs under a front lawn on Hooker Street, 470 meters from Harvard’s Science and Engineering Complex.\n\nOne of 9.2 million: the Hooker Street service line, near Harvard's engineering building. The city replaced its half; the half under the lawn is still lead.\nWhen EPA proposed replacing nearly all of these pipes, almost 200,000 comments poured in. The law obliges the agency to consider every relevant comment and answer the significant ones (5 U.S.C. 553(c); ACUS). An agency’s answer can run to thousands of pages, and whether any single voice was heard is buried inside. Undersigned is built to find it.\nEach of these five requests has an answer somewhere in EPA’s 3,529-page response. Can you guess what EPA decided?"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/undersigned/index.html#the-problem-undersigned-solves",
+    "href": "projects/ac215-fall-2026/undersigned/index.html#the-problem-undersigned-solves",
+    "title": "Undersigned",
+    "section": "The problem Undersigned solves",
+    "text": "The problem Undersigned solves\nAgency staff must consider every letter, and many are copies of a few form letters: on the lead rule, 469 of the 1,553 letters belong to 51 campaigns. Volume alone causes “processing or cataloging challenges” (ACUS), and at its extreme it hides fraud: of the more than 22 million comments on the FCC’s 2017 net neutrality repeal, nearly 18 million were fake (New York Attorney General).\nAdvocacy and grassroots groups spend weeks writing comments, then search thousands of pages of prose to learn what happened.\nAnalysts who study whose comments change rules have coded them by hand (Yackee, 2006).\nVolume also distorts what counts as popular. A claim about California’s health-cost savings appears in 317 letters, but most are copies of seven form letters, so only 23 distinct letters raise it. Switch the count below to see the ranking change, then see what EPA said.\n\nTo show who was heard, every letter has to be traced from its words to the agency’s verdict. A Florida utility council was one of the 43 commenters who asked for more time to send lead test results. EPA had proposed three calendar days, the council suggested five, and the final rule says three business days. No single letter can take the credit, but the council can now see EPA’s answer."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/undersigned/index.html#one-platform-three-uses",
+    "href": "projects/ac215-fall-2026/undersigned/index.html#one-platform-three-uses",
+    "title": "Undersigned",
+    "section": "One platform, three uses",
+    "text": "One platform, three uses\nUndersigned builds one record of each rule: every letter, each request in it, the section it concerns and the agency’s verdict. The same record serves all three groups.\n\nAnalyzing a final ruleCommenting on an open ruleFor agency staff\n\n\n\nFind my comment\nLook up a comment by its author and read EPA’s answer to each request it made.\n\nFind your comment and read EPA's answer to each request.\n\n\nThe outcome map\nEach dot is one of the lead rule’s 832 requests, colored by EPA’s verdict and ringed if it changed the rule’s text. Click any dot to read EPA’s own words. On a phone, use the filters and the list.\n\n\n\n Ask Iris\nIris answers questions from the record, and every claim links to its source.\n\nAsk Iris, and watch her sources light up on the map. A real reply, sped up.\n\n\n\n\nSee what is contested\nSearch any federal rule and open it on the sections commenters argue most, with the campaigns behind them.\n\n\nCheck a draft with Coach\nCoach sets each point of a draft against how EPA answered similar requests before. It suggests edits; it does not predict success.\n\nCoach checks a draft against how EPA answered similar requests. A real check, sped up.\n\n\n\n\nSort the letters into issues\nUndersigned groups the 18,230 claims in the lead rule’s letters into issues, and a campaign of 300 copies counts once. The groupings are model output, not yet checked by agency staff.\n\nIssues ranked by distinct letters, for and against, then the same letters by commenter type.\n\n\nDraft the response with Copilot\nFor each issue, Copilot lays out the options with their evidence and drafts the response a person picks. Code checks every quote against its letter.\n\nCopilot sets out the options and their evidence, and drafts a response for staff to edit."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/undersigned/index.html#how-it-works",
+    "href": "projects/ac215-fall-2026/undersigned/index.html#how-it-works",
+    "title": "Undersigned",
+    "section": "How it works",
+    "text": "How it works\nWhich letters are copies? Two letters form a campaign when at least half of the shorter one’s five-word phrases appear in the other.\nWhich part of the rule does a passage address? We fine-tuned an embedding model on the section numbers commenters already cite, so a passage finds its section even when it names none.\nWhat did the agency decide? A language model lists each request with its verdict, and code checks every quotation against the agency’s text word for word.\nHow does it stay reliable? New versions of the matching model train on Vertex AI, and one goes live only if it beats standard search and does at least as well as the model in use. The site runs on Google Kubernetes Engine, which adds copies when traffic rises. Every change merged to the main branch is tested, then deployed automatically.\n\n\n\n\n\n\n\n\n\nMeasure\nBaseline\nUndersigned\n\n\n\n\nPassages linked to the right rule section (490 held out)\n52.6% (hybrid search)\n65.5%\n\n\nLetters found in campaigns, lead rule\n26 (exact match)\n469\n\n\nEPA quotations checked word for word, three rules\n–\n2,720 of 2,720\n\n\nVerdicts correct in a hand check, lead rule\n–\n15 of 16"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/undersigned/index.html#impact",
+    "href": "projects/ac215-fall-2026/undersigned/index.html#impact",
+    "title": "Undersigned",
+    "section": "Impact",
+    "text": "Impact\nWe tested Undersigned at the Harvard Kennedy School and with researchers at the Computational Policy Lab, and built the agency tools in response to their feedback.\nThe record also offers a new view of American democracy at work: which voices move a federal agency. Across 1,021 EPA decisions in two 2024 drinking water rules, EPA adopted about one in three, fully or in part. Among requests on the same topic, those backed by an advocacy group were adopted about 19 percentage points more often (95% interval 8 to 30). Who gets heard has the full analysis.\nA letter goes in. Now anyone can see what came out."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/undersigned/index.html#acknowledgments",
+    "href": "projects/ac215-fall-2026/undersigned/index.html#acknowledgments",
+    "title": "Undersigned",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\nWe thank the AC215 teaching staff, the Harvard Kennedy School and the Computational Policy Lab."
+  }
+]
