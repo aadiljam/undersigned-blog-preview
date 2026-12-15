@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jenny Zhu">
+<meta name="author" content="Anhad Ahluwalia">
+<meta name="author" content="Cathy Liu">
+<meta name="author" content="Nikhil Babani">
+<meta name="author" content="YiTong Li">
+<meta name="dcterms.date" content="2026-12-14">
+<meta name="description" content="Two friends want to read the same book, but their favorites barely overlap. With TasteBridge they each pick five books they’ve loved and compare one shared shortlist.">
+
+<title>TasteBridge – AC215 Student Projects</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-fd8d88056df6cc53ce42833367751bd0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex">
+
+
+<meta property="og:title" content="TasteBridge – AC215 Student Projects">
+<meta property="og:description" content="Two friends want to read the same book, but their favorites barely overlap. With TasteBridge they each pick five books they’ve loved and compare one shared shortlist.">
+<meta property="og:image" content="https://harvard-iacs.github.io/AC215-Projects/projects/ac215-fall-2026/tastebridge/cover.jpg">
+<meta property="og:site_name" content="AC215 Student Projects">
+<meta property="og:image:height" content="675">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:alt" content="TasteBridge shows The Name of the Rose between favorites from two shelves and asks Reader 1 whether they are interested.">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">AC215 Student Projects</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Projects</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-projects">    
+        <li>
+    <a class="dropdown-item" href="../../../projects/ac215-fall-2026/index.html">
+ <span class="dropdown-text">AC215 Fall 2026</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Earlier years on Medium</li>
+        <li>
+    <a class="dropdown-item" href="https://medium.com/institute-for-applied-computational-science/subpage/9381658f341a" target="_blank">
+ <span class="dropdown-text">AC215 Fall 2025</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://medium.com/institute-for-applied-computational-science/subpage/9082363eee32" target="_blank">
+ <span class="dropdown-text">CSCI E-115 Fall 2025</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://medium.com/institute-for-applied-computational-science/subpage/9e31bd06a007" target="_blank">
+ <span class="dropdown-text">AC215 Fall 2024</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://medium.com/institute-for-applied-computational-science/subpage/bbece13c165f" target="_blank">
+ <span class="dropdown-text">AC215 Fall 2023</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://medium.com/institute-for-applied-computational-science/subpage/d14c8b94ab56" target="_blank">
+ <span class="dropdown-text">AC215 Fall 2021</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../submit.html"> 
+<span class="menu-text">How to submit</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Harvard-IACS/AC215-Projects"> <i class="bi bi-github" role="img" aria-label="Source on GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        
+    <div class="quarto-other-links"><h2>Project links</h2><ul><li><a href="https://github.com/cathyliu0510/AC215_TasteBridge"><i class="bi bi-github"></i>Code on GitHub</a></li><li><a href="https://drive.google.com/file/d/1FuHPrje6llH0lHC9FmnXhxf6NsgqrP-W/view?usp=drivesdk"><i class="bi bi-play-btn"></i>Demo video</a></li></ul></div></div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">TasteBridge</h1>
+<p class="subtitle lead">A book recommender for two friends</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Recommender systems</div>
+    <div class="quarto-category">Collaborative filtering</div>
+    <div class="quarto-category">Kubernetes</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Two friends want to read the same book, but their favorites barely overlap. With TasteBridge they each pick five books they’ve loved and compare one shared shortlist.
+  </div>
+</div>
+
+<div class="quarto-title-meta project-meta">
+  <div>
+    <div class="quarto-title-meta-heading">Team</div>
+    <div class="quarto-title-meta-contents">
+      <ul class="project-team">
+        <li>Jenny Zhu</li>
+        <li>Anhad Ahluwalia</li>
+        <li>Cathy Liu</li>
+        <li>Nikhil Babani</li>
+        <li>YiTong Li</li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <div class="quarto-title-meta-heading">Course</div>
+    <div class="quarto-title-meta-contents"><p><a href="../index.html">AC215 Fall 2026</a></p></div>
+  </div>
+  <div>
+    <div class="quarto-title-meta-heading">Showcase</div>
+    <div class="quarto-title-meta-contents"><p class="date">December 14, 2026</p></div>
+  </div>
+</div>
+<img class="project-cover" src="cover.jpg" alt="TasteBridge shows The Name of the Rose between favorites from two shelves and asks Reader 1 whether they are interested.">
+<p class="project-credit">This article was produced as part of the final project for Harvard’s <a href="https://harvard-iacs.github.io/2026-AC215/">AC215 Fall 2026</a> course.</p>
+
+</header>
+
+
+<link rel="stylesheet" href="tastebridge.css">
+<div id="tb-story" class="tb-story">
+<header class="top"><a aria-label="TasteBridge" class="wordmark approved-wordmark" href="#tb-story"><svg aria-hidden="true" height="41" viewbox="279 105 560 103" width="222"><image height="760" href="approved-logo.png" width="1200"></image></svg></a><nav aria-label="Project links"><a href="https://github.com/cathyliu0510/AC215_TasteBridge">Code on GitHub</a></nav>
+</header>
+<p><a href="https://tastebridge-playable-review.landenini.chatgpt.site/" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">Open the interactive demo</a></p>
+<div class="essay">
+<h2 class="tb-headline">What should we read together?</h2>
+<div class="story-copy lead" data-copy="0">
+<p>You love Agatha Christie’s mysteries. Your friend prefers Tolkien’s fantasy novels. You swap recommendations, but each list still reflects just one person’s taste.</p>
+</div>
+<div class="story-copy how-it-works" data-copy="1">
+<p>In TasteBridge, you each pick five favorites. The app suggests five books based on both lists, and you vote together.</p>
+</div>
+<div class="reading-uses" data-copy="2" aria-label="Ways to read together">
+<ul>
+<li><strong>Two book club members</strong> can draw up a shortlist for the whole group.</li>
+<li><strong>A long-distance couple</strong> can share a screen on a call, choose a book and read at their own pace.</li>
+</ul>
+</div>
+<p class="edition byline">Jenny Zhu, Anhad Ahluwalia, Cathy Liu, Nikhil Babani, YiTong Li</p>
+<nav aria-label="Watch or try TasteBridge" class="demo-actions"><a class="start-play" href="#walkthrough">Watch the 1:34 walkthrough</a><a href="#try-demo">Take both readers’ turns</a><a href="#try">Six-minute demo</a></nav>
+<nav aria-labelledby="toc-title" class="essay-toc" id="contents"><p id="toc-title" tabindex="-1">On this page</p>
+<ol><li><a href="#pick"><strong>How two friends choose a book</strong><span>Take turns adding favorites and voting</span></a></li><li><a href="#ranking"><strong>How TasteBridge ranks books</strong><span>Switch the rule to change the top pick</span></a></li><li><a href="#galaxy"><strong>How to read the Taste Galaxy map</strong><span>Find both readers’ books among the stars</span></a></li><li><a href="#results"><strong>What share of hidden favorites did each method find?</strong><span>Compare six methods and two ranking rules</span></a></li><li><a href="#technical-notes"><strong>How we run TasteBridge on Google Cloud</strong><span>Follow a release and a scaling test</span></a></li><li><a href="#try"><strong>Watch the six-minute demo</strong><span>See the app, the model and the tests</span></a></li></ol>
+</nav>
+<section id="pick" class="level2">
+<h2 data-anchor-id="pick"><span id="choose"></span>How two friends choose a book</h2>
+<div class="mode-grid">
+<article class="mode-card" data-copy="3"><h3>Share one screen in the <a href="http://34.28.165.5/a/?api=1">public app</a>.</h3><p> Take turns adding favorites, then select <strong>Find our shared reads</strong>. You can vote yes, pass or leave a book undecided. <strong>Undo</strong> reverses the last vote and keeps the other reader’s answer.</p><a class="go" data-control="true" href="http://34.28.165.5/a/?api=1">Open the shared screen</a></article>
+<article class="mode-card" data-copy="6"><h3>Testing invitations on separate screens.</h3><p> In the <a href="https://drive.google.com/file/d/1FuHPrje6llH0lHC9FmnXhxf6NsgqrP-W/view?usp=drivesdk">six-minute demo</a>, we used two browsers on one computer. One reader copied an invitation link, saved five favorites and closed the tab. The other opened the link later and added five more. Only <em>Tigana</em> got two yes votes. Both votes were still there after a refresh.</p><a class="go" data-control="true" href="#try">Watch the invitation test</a></article>
+</div>
+<figure aria-label="The same three steps in either mode" class="logic flow-reveal figure">
+<figcaption><strong>Same steps, either way</strong></figcaption>
+<ol class="journey logic-nodes"><li><span aria-hidden="true" class="step-num">1</span><div><strong>Pick five each</strong><span>Reader A + Reader B</span></div></li><li><span aria-hidden="true" class="step-num">2</span><div><strong>Get five suggestions</strong><span>One shared shortlist</span></div></li><li><span aria-hidden="true" class="step-num">3</span><div><strong>Both readers vote yes</strong><span>Both on the same book</span></div></li></ol>
+</figure>
+<div class="story-copy" data-copy="4">
+<p>In the <a href="#walkthrough">1:34 walkthrough</a>, five Christie mysteries and five Tolkien books lead to Umberto Eco’s <em>The Name of the Rose</em>. The book card shows three tags it shares with Christie’s <em>The Mysterious Affair at Styles</em> (mystery, crime and classics) and one with Tolkien’s <em>The Silmarillion</em> (classics).</p>
+</div>
+<div class="story-copy" data-copy="5">
+<p>Both friends tap <strong>Interested</strong>, then select <strong>Choose this book together</strong>. Their choice survives a refresh. <a href="#try-demo">Try both readers’ turns in one tab</a>.</p>
+</div>
+<section aria-labelledby="play-title" class="playable" id="try-demo">
+<header class="play-intro"><h2 id="play-title">Try both readers’ turns</h2><p>Replay the walkthrough’s ALS example in one tab. Add the two sample shelves, then vote for each friend.</p></header>
+<details class="blog-disclosure short-walkthrough" id="walkthrough">
+<summary>Watch the one-screen walkthrough (1:34)</summary>
+<figure class="figure">
+<video aria-label="One-screen walkthrough" class="demo-player" controls="" height="720" playsinline="" poster="walkthrough-poster.webp" preload="none" width="1280">
+<source src="https://tastebridge-playable-review.landenini.chatgpt.site/assets/walkthrough.mp4" type="video/mp4">
+<track kind="captions" label="English" src="walkthrough.en.vtt" srclang="en">
+</video>
+<figcaption>Two readers vote on Eco’s novel. At 1:15, the film moves to a different pair’s shelves in Taste Galaxy. <a href="https://tastebridge-playable-review.landenini.chatgpt.site/assets/walkthrough.mp4">Open the walkthrough video</a></figcaption>
+</figure>
+</details>
+<div id="playable">
+<div aria-label="Choose a demo mode" class="play-modes" role="group"><button aria-pressed="true" data-play-mode="screen" type="button">One screen</button><button aria-pressed="false" data-play-mode="invite" type="button">Simulate an invitation</button></div>
+<p aria-live="polite" id="play-mode-explanation"></p>
+<p aria-live="polite" id="play-progress" role="status"></p>
+<div data-step="a"><h3 tabindex="-1">Reader A: Mystery shelf</h3><ul class="play-books" data-books="a"></ul><button class="play-primary" data-act="a" type="button">Use Reader A’s five books</button></div>
+<div data-step="b" hidden=""><h3 tabindex="-1">Reader B: Fantasy shelf</h3><p id="play-handoff"></p><ul class="play-books" data-books="b"></ul><button class="play-primary" data-act="b" type="button">Use Reader B’s five books</button></div>
+<div data-step="review" hidden=""><h3 tabindex="-1">Your shared suggestion: <em>The Name of the Rose</em></h3><dl class="play-reasons"><div><dt>Reader A</dt><dd>Mystery, crime, classics</dd></div><div><dt>Reader B</dt><dd>Classics</dd></div></dl><button class="play-primary" data-act="start-vote" type="button">Vote on this book</button></div>
+<div data-step="vote-a" hidden=""><h3 tabindex="-1">Reader A: Would you read it?</h3><div class="play-actions"><button class="play-primary" data-act="vote-a" data-value="yes" type="button">Yes</button><button data-act="vote-a" data-value="pass" type="button">Pass</button></div></div>
+<div data-step="vote-b" hidden=""><h3 tabindex="-1">Reader B: Would you read it?</h3><div class="play-actions"><button class="play-primary" data-act="vote-b" data-value="yes" type="button">Yes</button><button data-act="vote-b" data-value="pass" type="button">Pass</button></div></div>
+<div data-step="outcome" hidden=""><h3 id="play-result-title" tabindex="-1"></h3><p id="play-result-copy"></p><div class="play-actions"><button data-act="reset" type="button">Start over</button><a href="#ranking">Try changing the ranking rule</a></div></div>
+</div>
+<noscript><p>Turn on JavaScript to add the shelves and cast both votes.</p></noscript>
+</section>
+<details class="blog-disclosure vote-demo" id="vote-demo">
+<summary><span>Vote on <em>The Name of the Rose</em> and try Undo</span></summary>
+<div class="disclosure-body">
+<p class="lab-intro">Choose <b>Interested</b> for Reader A, then Reader B, to see what a match looks like. Select a vote again to clear it.</p>
+<div class="ballot-grid">
+<fieldset class="ballot-reader shelf-a"><legend>Reader A</legend><div><button aria-pressed="false" data-vote="yes" data-voter="a" disabled="" type="button">Interested</button><button aria-pressed="false" data-vote="pass" data-voter="a" disabled="" type="button">Not interested</button><button aria-pressed="false" data-vote="unsure" data-voter="a" disabled="" type="button">Not sure</button></div></fieldset>
+<fieldset class="ballot-reader shelf-b"><legend>Reader B</legend><div><button aria-pressed="false" data-vote="yes" data-voter="b" disabled="" type="button">Interested</button><button aria-pressed="false" data-vote="pass" data-voter="b" disabled="" type="button">Not interested</button><button aria-pressed="false" data-vote="unsure" data-voter="b" disabled="" type="button">Not sure</button></div></fieldset>
+</div>
+<div class="ballot-feedback"><output aria-atomic="true" aria-live="polite" id="vote-status">Reader A’s turn</output><button disabled="" id="vote-undo" type="button">Undo last vote</button></div>
+<noscript><p>After both readers vote, two yes votes let them choose the book. A pass moves to the next book.</p>
+</noscript>
+</div></details>
+</section>
+<section id="ranking" class="level2">
+<h2 data-anchor-id="ranking"><span id="rank"></span>How TasteBridge ranks books</h2>
+<div class="story-copy" data-copy="7">
+<p>We grouped editions of the same book in the fantasy and mystery collections of the <a href="https://cseweb.ucsd.edu/~jmcauley/datasets/goodreads.html">Goodreads Book Graph</a>. Our data covered 5,000 books and 499,915 interactions from 9,896 readers.</p>
+</div>
+<div class="story-copy" data-copy="8">
+<p>The walkthrough shows our earlier model, <a href="https://yifanhu.net/PUB/cf.pdf"><strong>alternating least squares (ALS)</strong></a>. It learned book profiles from ratings. We averaged the profiles of your five favorites to represent your taste.</p>
+</div>
+<figure aria-labelledby="bridge-figure-title" class="bridge-example interactive-figure figure" data-explorer="bridge" data-view="both">
+<figcaption class="explorer-head"><strong id="bridge-figure-title">One book, two reasons in the walkthrough</strong><span class="explorer-instruction">Select <b>Reader A</b> or <b>Reader B</b> below to trace one shelf’s connection. Select <b>The Name of the Rose</b> to see both.</span></figcaption>
+<div aria-label="Pick a reader’s shelf" class="shelf-pair" role="group">
+<button aria-controls="bridge-reading" aria-pressed="false" class="shelf-match shelf-a" data-view-button="a" type="button"><span>Reader A: 3 shared tags</span><strong>The Mysterious Affair at Styles</strong><span class="tags"><span>Mystery</span><span>Crime</span><span>Classics</span></span></button>
+<button aria-controls="bridge-reading" aria-pressed="false" class="shelf-match shelf-b" data-view-button="b" type="button"><span>Reader B: 1 shared tag</span><strong>The Silmarillion</strong><span class="tags"><span>Classics</span></span></button>
+</div>
+<svg aria-hidden="true" class="bridge-lines" preserveaspectratio="none" viewbox="0 0 600 72"><path class="line-a" d="M135 0C135 34 279 32 286 72M150 0C150 35 288 31 293 72M165 0C165 36 297 30 300 72"></path><path class="line-b" d="M450 0C450 42 309 28 308 72"></path></svg>
+<button aria-controls="bridge-reading" aria-pressed="true" class="bridge-pick" data-view-button="both" type="button"><img alt="" height="38" src="tastebridge-mark.svg" width="38" class="figure-img"><span><span>Top shared suggestion: Show both shelves</span><strong>The Name of the Rose</strong></span></button>
+<p aria-live="polite" class="explorer-note" id="bridge-reading">Eco’s novel shares three tags with the Christie book and one with the Tolkien book.</p>
+</figure>
+<div class="story-copy" data-copy="21">
+<p>The public app now uses a <a href="https://github.com/cathyliu0510/AC215_TasteBridge/blob/962d324e26645ce1f06f759e52495c5417a08e4b/src/models/twotower/twotower/model.py"><strong>two-tower model</strong></a>. One tower builds book profiles from descriptions, genres and past readers’ choices. The other picks out different interests in your five favorites. Each book gets a score for each reader, with closer matches carrying more weight.</p>
+</div>
+<div class="story-copy" data-copy="9">
+<p>By default, <strong>Balance both readers</strong> ranks each book by the lower of its two scores. <strong>Highest average match</strong> lets a strong match for one reader offset a weaker one for the other. In our ALS example, switching to the average moves <em>Death on the Nile</em> ahead of <em>The Name of the Rose</em>. With the same ten favorites, the new model ranked <em>Harry Potter and the Sorcerer’s Stone</em> first under both rules.</p>
+</div>
+<div class="ranking-stage"><fieldset class="ranking-example">
+<legend>Try both ranking settings</legend><p class="click-guide">Switch the ranking rule to compare the earlier model with the same shelves in the public app.</p>
+<input checked="" id="rank-balance" name="rank-mode" type="radio"><label for="rank-balance">Balance both readers</label>
+<input id="rank-average" name="rank-mode" type="radio"><label for="rank-average">Highest average match</label>
+<div class="rank-example rank-balance"><p>Use the <strong>lower</strong> match score. A poor fit for either reader moves the book down.</p>
+<div><span>Earlier ALS model · Top pick</span><strong>The Name of the Rose</strong></div><div class="current-replay"><span>Public app · Two-tower model · December 13</span><ol><li>Harry Potter and the Sorcerer’s Stone</li><li>The Da Vinci Code</li><li>Angels &amp; Demons</li><li>The Name of the Rose</li><li>Dracula</li></ol></div></div>
+<div class="rank-example rank-average"><p>Take the <strong>average</strong>. A strong match for one reader can lift the book.</p>
+<div><span>Earlier ALS model · Top pick</span><strong>Death on the Nile</strong></div><div class="current-replay"><span>Public app · Two-tower model · December 13</span><ol><li>Harry Potter and the Sorcerer’s Stone</li><li>Angels &amp; Demons</li><li>The Da Vinci Code</li><li>A Study in Scarlet</li><li>The Girl with the Dragon Tattoo</li></ol></div></div>
+<p aria-live="polite" class="visually-hidden" id="ranking-change" role="status"></p>
+</fieldset>
+</div>
+</section>
+<section id="galaxy" class="level2">
+<h2 data-anchor-id="galaxy">How to read the Taste Galaxy map</h2>
+<div class="story-copy" data-copy="10">
+<p>Select <strong>Explore the Galaxy map</strong> from the shortlist. Blue dots mark your favorites, coral dots mark your friend’s, and numbers 1 through 5 show the recommendations in order. Tap a number to see the closest match on each shelf.</p>
+</div>
+<div class="story-copy" data-copy="11">
+<p>The 1:34 walkthrough switches to two fantasy readers for the map. Their first suggestion, <em>The Dragonbone Chair</em>, connects to <em>The Tombs of Atuan</em> and <em>Ship of Magic</em>. <a href="https://arxiv.org/abs/1802.03426">Mapping book profiles</a> in two dimensions makes distances between dots approximate.</p>
+</div>
+<figure aria-labelledby="galaxy-figure-title" class="galaxy-explorer interactive-figure figure" data-explorer="galaxy" data-view="pick">
+<figcaption class="explorer-head"><strong id="galaxy-figure-title">The Dragonbone Chair on the map</strong><span class="explorer-instruction">Select <b>Reader A</b>, <b>Reader B</b>, or <b>Shared pick</b> below. The outlined point moves to the book you chose.</span></figcaption>
+<div aria-label="Choose a map highlight" class="galaxy-controls" role="group">
+<button aria-controls="galaxy-reading" aria-pressed="false" data-view-button="a" type="button"><span aria-hidden="true" class="key-dot key-a"></span>Reader A</button>
+<button aria-controls="galaxy-reading" aria-pressed="false" data-view-button="b" type="button"><span aria-hidden="true" class="key-dot key-b"></span>Reader B</button>
+<button aria-controls="galaxy-reading" aria-pressed="true" data-view-button="pick" type="button"><span aria-hidden="true" class="key-dot key-pick"></span>Shared pick</button>
+</div>
+<div class="galaxy-screen">
+<p><img src="galaxy.webp" class="no-lightbox figure-img" alt="Blue and coral points represent the two shelves. The Dragonbone Chair ranks first, with The Tombs of Atuan and Ship of Magic shown as its two reference books." width="1320" height="729"></p>
+
+<span aria-hidden="true" class="galaxy-ring"></span></div>
+<p aria-live="polite" class="explorer-note" id="galaxy-reading">The Dragonbone Chair came first on this pair’s shortlist.</p>
+<div class="galaxy-static-key"><ul aria-label="Taste Galaxy legend" class="map-key"><li class="reader-a"><svg aria-hidden="true" class="ico" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v13"></path></svg><div><strong>Reader A’s favorite</strong><br><em>The Tombs of Atuan</em></div></li><li class="reader-b"><svg aria-hidden="true" class="ico" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v13"></path></svg><div><strong>Reader B’s favorite</strong><br><em>Ship of Magic</em></div></li><li class="both"><svg aria-hidden="true" class="ico" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24"><path d="M12 2v20M2 12h20m-17-7 14 14M19 5 5 19"></path></svg><div><strong>Top shared suggestion</strong><br><em>The Dragonbone Chair</em></div></li></ul></div><figcaption>The gold numbers show the recommendation order.</figcaption></figure>
+</section>
+<section id="results" class="level2">
+<h2 data-anchor-id="results">What share of hidden favorites did each method find?</h2>
+<div class="story-copy" data-copy="13">
+<p>We formed 300 simulated pairs from readers we left out of training. We showed each method five favorites per reader and hid the rest. Each method suggested ten books per pair. We measured the share of each reader’s hidden favorites it found.</p>
+</div>
+<ul aria-label="How the comparison worked" class="test-setup"><li><svg aria-hidden="true" class="ico" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24"><circle cx="8" cy="7" r="3"></circle><circle cx="17" cy="8" r="2.5"></circle><path d="M2 20v-2a6 6 0 0 1 12 0v2m3-6a4 4 0 0 1 5 4v2"></path></svg><div><strong>300 reader pairs</strong><br>Half similar, half different</div></li><li><svg aria-hidden="true" class="ico" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v13"></path></svg><div><strong>Five favorites per person</strong><br>Other favorites held back</div></li><li><svg aria-hidden="true" class="ico" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg><div><strong>Ten suggestions per pair</strong><br>Score the lower share found</div></li></ul>
+<figure aria-labelledby="chart-title" class="results-chart figure"><div class="chart-header"><svg aria-hidden="true" class="ico" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24" width="24"><path d="M4 20h16M7 16V9m5 7V5m5 11v-4"></path></svg><div><h3 id="chart-title">Hidden favorites recovered</h3>
+<p>Average of the lower recovery rate in each pair. <strong></strong></p>
+</div></div>
+<div class="score-guide"><p><strong>How to read the score</strong></p>
+<div aria-label="Example: lower of 30 and 10 percent is 10 percent" class="pair-logic flow-reveal">
+<div class="pair-input"><span>Reader A</span><strong>30%</strong><span aria-hidden="true" class="mini-meter"><i style="--meter:30%"></i></span></div>
+<div class="pair-input"><span>Reader B</span><strong>10%</strong><span aria-hidden="true" class="mini-meter"><i style="--meter:10%"></i></span></div>
+<div class="pair-result"><span>Use the lower rate</span><strong>10%</strong><small>Pair score</small></div></div>
+<p data-copy="14">If a method found 30% of one reader’s hidden favorites and 10% of the other’s, the pair scored 10%. We averaged that lower percentage across all 300 pairs.</p>
+</div><ul aria-label="Highest average match results" class="bar-list">
+<li class="baseline"><span>Most popular books</span><strong>3.8%</strong><div aria-hidden="true" class="bar"><i style="--length:47.50%"></i></div></li>
+<li class=""><span>ALS (earlier settings)</span><strong>4.3%</strong><div aria-hidden="true" class="bar"><i style="--length:53.75%"></i></div></li>
+<li class=""><span>Refined ALS</span><strong>5.9%</strong><div aria-hidden="true" class="bar"><i style="--length:73.75%"></i></div></li>
+<li class=""><span>Books liked together</span><strong>7.1%</strong><div aria-hidden="true" class="bar"><i style="--length:88.75%"></i></div></li>
+<li class=""><span>Books liked together + ALS</span><strong>7.4%</strong><div aria-hidden="true" class="bar"><i style="--length:92.50%"></i></div></li>
+<li class="served"><span>Two-tower (public app)</span><strong>6.2%</strong><div aria-hidden="true" class="bar"><i style="--length:77.50%"></i></div></li>
+</ul><div aria-hidden="true" class="bar-scale"><span>0%</span><span>2%</span><span>4%</span><span>6%</span><span>8%</span></div><figcaption>The bars show results for the highest average match. <a href="https://github.com/cathyliu0510/AC215_TasteBridge/blob/d5a138a3f3e525405c5f5e54650db77f9b7742d1/docs/ms5/model-validation.md#results-against-the-gate">See the evaluation results</a>.</figcaption></figure>
+<div class="story-copy" data-copy="15">
+<p>In November, we retrained ALS for this test using the earlier app’s settings. The default balanced ranking recovered <strong>2.4%</strong> of hidden favorites, below the <strong>3.8%</strong> for simply picking popular books. Ranking by average match raised the ALS result to <strong>4.3%</strong>.</p>
+</div>
+<div class="story-copy" data-copy="16">
+<p>The <a href="https://github.com/cathyliu0510/AC215_TasteBridge/blob/962d324e26645ce1f06f759e52495c5417a08e4b/docs/ms5/twotower/acceptance-gke.json">two-tower model recovered 4.7%</a> with balanced ranking and 6.2% with average ranking.</p>
+</div>
+<div class="story-copy" data-copy="17">
+<p>Under average ranking, recommending books that people liked together scored 7.1%. Combining that method with ALS scored 7.4%, an <a href="https://github.com/cathyliu0510/AC215_TasteBridge/blob/d5a138a3f3e525405c5f5e54650db77f9b7742d1/docs/ms3/hybrid/README.md#goodreads-run">inconclusive difference</a>.</p>
+</div>
+<details class="blog-disclosure results-table" id="results-table">
+<summary><span>Compare both ranking settings</span></summary>
+<div class="disclosure-body"><div class="table-frame">
+
+<table class="caption-top table">
+<caption>We averaged the lower of the two readers’ recovery rates across 300 pairs.</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Method</th>
+<th data-quarto-table-cell-role="th" scope="col">Balance both<br>
+<span>App default</span></th>
+<th data-quarto-table-cell-role="th" scope="col">Highest average</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Most popular books</th>
+<td>3.8%</td>
+<td>3.8%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">ALS (earlier settings)</th>
+<td>2.4%</td>
+<td>4.3%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Refined ALS</th>
+<td>2.7%</td>
+<td>5.9%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Books liked together</th>
+<td>4.2%</td>
+<td>7.1%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Books liked together + ALS</th>
+<td>3.8%</td>
+<td>7.4%</td>
+</tr>
+<tr class="served-row even">
+<th data-quarto-table-cell-role="th" scope="row">Two-tower (public app)</th>
+<td>4.7%</td>
+<td>6.2%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+<p class="table-note">The popularity list ignores both shelves, so it scores 3.8% under either rule.</p>
+</div>
+</details>
+</section>
+<section id="technical-notes" class="level2">
+<h2 data-anchor-id="technical-notes"><span id="deployment"></span>How we run TasteBridge on Google Cloud</h2>
+<div class="story-copy" data-copy="19">
+<p>GitHub Actions tests the app and deploys it to <a href="https://github.com/cathyliu0510/AC215_TasteBridge/blob/962d324e26645ce1f06f759e52495c5417a08e4b/deploy/kubernetes/README.md">Kubernetes</a> on Google Cloud. On December 6, we <a href="https://github.com/cathyliu0510/AC215_TasteBridge/blob/df2212ade0404f5e1224e62ded24da8579792536/docs/ms5/kubernetes/scaling-record.txt">scaled the recommendation service from one copy to three</a>, then set the target back to one. At both sizes, the service reported the same ALS model and 5,000 books.</p>
+</div>
+<div class="story-copy" data-copy="20">
+<p>Our <a href="https://github.com/cathyliu0510/AC215_TasteBridge/blob/d5a138a3f3e525405c5f5e54650db77f9b7742d1/docs/ms5/model-validation.md">training pipeline</a> saved the two-tower model to cloud storage after it cleared the 4.2% threshold for balanced ranking. On December 13, we <a href="https://github.com/cathyliu0510/AC215_TasteBridge/actions/runs/49169721865">switched the public app to that model</a>.</p>
+</div>
+</section>
+<section id="try" class="level2">
+<h2 data-anchor-id="try">Watch the six-minute demo</h2>
+<section aria-labelledby="try" class="demo-section" id="demo">
+<figure class="figure">
+<video aria-label="TasteBridge project demo, six minutes" class="demo-player" controls="" height="720" playsinline="" poster="cover.jpg" preload="none" width="1280">
+<source src="https://tastebridge-playable-review.landenini.chatgpt.site/assets/project-demo.mp4" type="video/mp4">
+<track kind="captions" label="English" src="project-demo.en.vtt" srclang="en">
+</video>
+<figcaption><a href="https://drive.google.com/file/d/1FuHPrje6llH0lHC9FmnXhxf6NsgqrP-W/view?usp=drivesdk">Watch the full demo on Google Drive</a></figcaption>
+</figure>
+</section>
+<nav class="back-to-contents"><a href="#toc-title">Back to contents ↑</a></nav>
+</section>
+</div>
+</div>
+<script src="tastebridge.js" defer=""></script>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/harvard-iacs\.github\.io\/AC215-Projects\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>AC215 and CSCI E-115 · Harvard University</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

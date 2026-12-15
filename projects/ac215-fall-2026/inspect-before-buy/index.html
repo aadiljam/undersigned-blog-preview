@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Zhuolun Wu">
+<meta name="author" content="Yifan Xu">
+<meta name="author" content="Yanle Lyu">
+<meta name="author" content="Yuan Zhang">
+<meta name="author" content="Zheng Ma">
+<meta name="dcterms.date" content="2026-12-14">
+<meta name="description" content="A seller’s screenshot can show the right number for the wrong phone. InspectBeforeBuy helps used phone buyers check eBay listings against their budget, ask for missing evidence and spot possible screen damage.">
+
+<title>InspectBeforeBuy – AC215 Student Projects</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-fd8d88056df6cc53ce42833367751bd0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex">
+
+
+<meta property="og:title" content="InspectBeforeBuy – AC215 Student Projects">
+<meta property="og:description" content="A seller’s screenshot can show the right number for the wrong phone. InspectBeforeBuy helps used phone buyers check eBay listings against their budget, ask for missing evidence and spot possible screen damage.">
+<meta property="og:image" content="https://harvard-iacs.github.io/AC215-Projects/projects/ac215-fall-2026/inspect-before-buy/cover.jpg">
+<meta property="og:site_name" content="AC215 Student Projects">
+<meta property="og:image:height" content="675">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:alt" content="A phone displays 96% maximum battery capacity beside the question “Whose phone?”">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">AC215 Student Projects</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Projects</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-projects">    
+        <li>
+    <a class="dropdown-item" href="../../../projects/ac215-fall-2026/index.html">
+ <span class="dropdown-text">AC215 Fall 2026</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Earlier years on Medium</li>
+        <li>
+    <a class="dropdown-item" href="https://medium.com/institute-for-applied-computational-science/subpage/9381658f341a" target="_blank">
+ <span class="dropdown-text">AC215 Fall 2025</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://medium.com/institute-for-applied-computational-science/subpage/9082363eee32" target="_blank">
+ <span class="dropdown-text">CSCI E-115 Fall 2025</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://medium.com/institute-for-applied-computational-science/subpage/9e31bd06a007" target="_blank">
+ <span class="dropdown-text">AC215 Fall 2024</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://medium.com/institute-for-applied-computational-science/subpage/bbece13c165f" target="_blank">
+ <span class="dropdown-text">AC215 Fall 2023</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://medium.com/institute-for-applied-computational-science/subpage/d14c8b94ab56" target="_blank">
+ <span class="dropdown-text">AC215 Fall 2021</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../submit.html"> 
+<span class="menu-text">How to submit</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Harvard-IACS/AC215-Projects"> <i class="bi bi-github" role="img" aria-label="Source on GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#would-you-buy-the-185-phone" id="toc-would-you-buy-the-185-phone" class="nav-link active" data-scroll-target="#would-you-buy-the-185-phone">Would you buy the $185 phone?</a></li>
+  <li><a href="#how-we-check-a-sellers-claim" id="toc-how-we-check-a-sellers-claim" class="nav-link" data-scroll-target="#how-we-check-a-sellers-claim">How we check a seller’s claim</a></li>
+  <li><a href="#how-one-screenshot-changed-the-best-deal-by-50" id="toc-how-one-screenshot-changed-the-best-deal-by-50" class="nav-link" data-scroll-target="#how-one-screenshot-changed-the-best-deal-by-50">How one screenshot changed the best deal by $50</a></li>
+  <li><a href="#data-and-screen-inspection" id="toc-data-and-screen-inspection" class="nav-link" data-scroll-target="#data-and-screen-inspection">Data and screen inspection</a></li>
+  <li><a href="#what-three-photos-taught-us" id="toc-what-three-photos-taught-us" class="nav-link" data-scroll-target="#what-three-photos-taught-us">What three photos taught us</a></li>
+  <li><a href="#how-the-system-recovers-and-ships-updates" id="toc-how-the-system-recovers-and-ships-updates" class="nav-link" data-scroll-target="#how-the-system-recovers-and-ships-updates">How the system recovers and ships updates</a></li>
+  <li><a href="#what-would-settle-the-decision" id="toc-what-would-settle-the-decision" class="nav-link" data-scroll-target="#what-would-settle-the-decision">What would settle the decision?</a></li>
+  <li><a href="#acknowledgments" id="toc-acknowledgments" class="nav-link" data-scroll-target="#acknowledgments">Acknowledgments</a></li>
+  </ul>
+<div class="quarto-other-links"><h2>Project links</h2><ul><li><a href="https://github.com/jackwu-beep/AC215_OtherCandidate/tree/main"><i class="bi bi-github"></i>Code on GitHub</a></li><li><a href="https://drive.google.com/file/d/1CqpsmuEWNZjy10eERA6-qXw2f6TCsMm2/view?usp=sharing"><i class="bi bi-play-btn"></i>Demo video</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">InspectBeforeBuy</h1>
+<p class="subtitle lead">What does “excellent condition” mean on a used iPhone?</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Agent</div>
+    <div class="quarto-category">RAG</div>
+    <div class="quarto-category">Computer vision</div>
+    <div class="quarto-category">Fine-tuning</div>
+    <div class="quarto-category">Kubernetes</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    A seller’s screenshot can show the right number for the wrong phone. InspectBeforeBuy helps used phone buyers check eBay listings against their budget, ask for missing evidence and spot possible screen damage.
+  </div>
+</div>
+
+<div class="quarto-title-meta project-meta">
+  <div>
+    <div class="quarto-title-meta-heading">Team</div>
+    <div class="quarto-title-meta-contents">
+      <ul class="project-team">
+        <li>Zhuolun Wu<a class="project-author-link" href="https://github.com/jackwu-beep" title="GitHub" aria-label="Zhuolun Wu on GitHub"><i class="bi bi-github"></i></a><a class="project-author-link" href="https://www.linkedin.com/in/zhuolun-wu-aa90a4247" title="LinkedIn" aria-label="Zhuolun Wu on LinkedIn"><i class="bi bi-linkedin"></i></a></li>
+        <li>Yifan Xu<a class="project-author-link" href="https://github.com/yifanxu322" title="GitHub" aria-label="Yifan Xu on GitHub"><i class="bi bi-github"></i></a><a class="project-author-link" href="https://www.linkedin.com/in/yifanxu-tiffany" title="LinkedIn" aria-label="Yifan Xu on LinkedIn"><i class="bi bi-linkedin"></i></a></li>
+        <li>Yanle Lyu<a class="project-author-link" href="https://github.com/LYL55555" title="GitHub" aria-label="Yanle Lyu on GitHub"><i class="bi bi-github"></i></a><a class="project-author-link" href="https://www.linkedin.com/in/yanlelyu" title="LinkedIn" aria-label="Yanle Lyu on LinkedIn"><i class="bi bi-linkedin"></i></a></li>
+        <li>Yuan Zhang<a class="project-author-link" href="https://github.com/alz2z" title="GitHub" aria-label="Yuan Zhang on GitHub"><i class="bi bi-github"></i></a><a class="project-author-link" href="https://www.linkedin.com/in/yuan-zhang-0674a5267" title="LinkedIn" aria-label="Yuan Zhang on LinkedIn"><i class="bi bi-linkedin"></i></a></li>
+        <li>Zheng Ma<a class="project-author-link" href="https://github.com/zhengma-cyber" title="GitHub" aria-label="Zheng Ma on GitHub"><i class="bi bi-github"></i></a><a class="project-author-link" href="https://www.linkedin.com/in/zhengma318" title="LinkedIn" aria-label="Zheng Ma on LinkedIn"><i class="bi bi-linkedin"></i></a></li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <div class="quarto-title-meta-heading">Course</div>
+    <div class="quarto-title-meta-contents"><p><a href="../index.html">AC215 Fall 2026</a></p></div>
+  </div>
+  <div>
+    <div class="quarto-title-meta-heading">Showcase</div>
+    <div class="quarto-title-meta-contents"><p class="date">December 14, 2026</p></div>
+  </div>
+</div>
+<img class="project-cover" src="cover.jpg" alt="A phone displays 96% maximum battery capacity beside the question “Whose phone?”">
+<p class="project-credit">This article was produced as part of the final project for Harvard’s <a href="https://harvard-iacs.github.io/2026-AC215/">AC215 Fall 2026</a> course.</p>
+
+</header>
+
+
+<section id="would-you-buy-the-185-phone" class="level2">
+<h2 class="anchored" data-anchor-id="would-you-buy-the-185-phone">Would you buy the $185 phone?</h2>
+<p>You have $200 to spend. You find an iPhone 13 for $185 in “excellent condition.” A thin line crosses the glass. It looks like a reflection until you swipe to the next photo, where the screen is too dark to tell.</p>
+<p>The seller says the battery “works great.” How much of its original capacity does it hold? What would you ask the seller to send?</p>
+</section>
+<section id="how-we-check-a-sellers-claim" class="level2">
+<h2 class="anchored" data-anchor-id="how-we-check-a-sellers-claim">How we check a seller’s claim</h2>
+<p>Tell InspectBeforeBuy you want an iPhone 13 under $200 with a good battery. You decide whether the budget includes tax and what “good” means. Let’s set a minimum battery health of 90%.</p>
+<p>Our AI agent uses a language model to read each listing and decide what to check next. The $185 price clears the budget check. For the battery, the agent can consult <a href="https://support.apple.com/en-us/101575">Apple’s guidance</a> and draft a request for a Maximum Capacity screenshot. Rules check whether the evidence belongs to the phone for sale before applying your threshold.</p>
+</section>
+<section id="how-one-screenshot-changed-the-best-deal-by-50" class="level2">
+<h2 class="anchored" data-anchor-id="how-one-screenshot-changed-the-best-deal-by-50">How one screenshot changed the best deal by $50</h2>
+<p>We compared three 512 GB iPhone 15 Pro listings using eBay prices from December 13, 2026. Simulated replies and battery readings let us change one fact at a time.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="before.jpg" class="img-fluid figure-img" alt="At a 90% minimum, phone A passes at 93% for $549.95, B lacks evidence at $499.95 and C falls short at 87%."></p>
+<figcaption>Only A qualifies. C costs $479, but its battery health is 87%.</figcaption>
+</figure>
+</div>
+<p>Open <strong>Evidence &amp; messages</strong> on B. The buyer asks for a screenshot from the phone for sale.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="battery-evidence.jpg" class="img-fluid figure-img" alt="Phone B’s listing shows battery health as unknown and asks for a current screenshot because the first reading belongs to another device."></p>
+<figcaption>The seller explains that the 96% reading came from another phone.</figcaption>
+</figure>
+</div>
+<p>Turn on <strong>Add a current battery screenshot for phone B</strong>, then select <strong>Compare all 3</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="after.jpg" class="img-fluid figure-img" alt="The new screenshot places B at 92% battery health. Both A and B qualify, and B has the lower price."></p>
+<figcaption>B now qualifies at $499.95, exactly $50 less than A.</figcaption>
+</figure>
+</div>
+<p>That’s why a verified 92% on B carries more weight than the original claim of 96%.</p>
+</section>
+<section id="data-and-screen-inspection" class="level2">
+<h2 class="anchored" data-anchor-id="data-and-screen-inspection">Data and screen inspection</h2>
+<p>Back to that line across the glass. To train a crack detector, we reviewed 520 phone photos, excluded unsuitable views and grouped near-duplicates. Of the 391 photos we kept, 274 went into training, 59 into validation and 58 into testing. We versioned the images and splits with DVC and Google Cloud Storage.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="cracked-screen.jpg" class="img-fluid figure-img" style="width:45.0%" alt="Several fine cracks run across the front glass of a white phone with its screen off."></p>
+<figcaption>A training photo shows how fine cracks can disappear against a dark display.</figcaption>
+</figure>
+</div>
+<p>With so little data, we started with ResNet-18, a model that had already learned to recognize patterns in ImageNet photos. We converted photos to grayscale to emphasize edges and texture, then fine-tuned the last block and classifier. We then added 216 training photos, keeping the validation and test sets fixed.</p>
+</section>
+<section id="what-three-photos-taught-us" class="level2">
+<h2 class="anchored" data-anchor-id="what-three-photos-taught-us">What three photos taught us</h2>
+<p>The models disagreed on three of the 59 validation photos.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Training photos</th>
+<th style="text-align: right;">Missed cracks</th>
+<th style="text-align: right;">False alarms</th>
+<th style="text-align: right;">Macro F1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">274</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.982</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">490</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.963</td>
+</tr>
+</tbody>
+</table>
+<p>The extra photos helped the model catch a crack near the top edge of a white phone. But the model flagged two intact screens. One showed floral wallpaper. The other had a textured background with sharp borders between light and dark.</p>
+<p>We chose the model trained on 274 photos because it scored higher on macro F1, which gives both classes equal weight. On our <a href="https://github.com/jackwu-beep/AC215_OtherCandidate/blob/main/docs/vision_expansion_evaluation.md">previously used test set</a>, it classified <strong>56 of 58 photos correctly (96.55%)</strong>. It caught all 36 cracked screens and flagged two intact ones. One false alarm involved a reflection.</p>
+</section>
+<section id="how-the-system-recovers-and-ships-updates" class="level2">
+<h2 class="anchored" data-anchor-id="how-the-system-recovers-and-ships-updates">How the system recovers and ships updates</h2>
+<p>The Streamlit interface sends each request to FastAPI. Background workers search eBay, retrieve guidance through Qdrant and save progress in PostgreSQL. A separate service runs the crack detector. If a worker stops, another can resume the investigation. When we paused the photo service, the app kept the recommendations and let the buyer retry after recovery.</p>
+<p>Every pull request triggers training and tests in <a href="https://github.com/jackwu-beep/AC215_OtherCandidate/blob/main/.github/workflows/pr-checks.yml">GitHub Actions</a>. We require at least 0.95 validation macro F1, 95% crack recall and predictions on at least 95% of images. A <a href="https://github.com/jackwu-beep/AC215_OtherCandidate/blob/main/test/e2e/test_user_flow.py">browser test</a> uploads a photo, restarts the services and checks that the exact file survives. On <code>main</code>, the pipeline <a href="https://github.com/jackwu-beep/AC215_OtherCandidate/blob/main/docs/ms5-validation.md">deploys the tested Docker images</a> to Google Kubernetes Engine.</p>
+</section>
+<section id="what-would-settle-the-decision" class="level2">
+<h2 class="anchored" data-anchor-id="what-would-settle-the-decision">What would settle the decision?</h2>
+<p><a href="https://drive.google.com/file/d/1CqpsmuEWNZjy10eERA6-qXw2f6TCsMm2/view?usp=sharing">Watch the walkthrough</a> to see the battery comparison, an eBay search and two screen checks.</p>
+<p>For the $185 phone, we’d send this request.</p>
+<blockquote class="blockquote">
+<p>Could you photograph the glass from another angle with the screen off? Could you also send a Battery Health screenshot showing Maximum Capacity on this phone?</p>
+</blockquote>
+<p>Say the line disappears when the seller tilts the phone. Then the screenshot arrives. It reads 87%.</p>
+<p>We’d pass. We went in worried about the glass. The battery settled it.</p>
+</section>
+<section id="acknowledgments" class="level2">
+<h2 class="anchored" data-anchor-id="acknowledgments">Acknowledgments</h2>
+<p>Ogechi Chiama and Swathi Ganesan published the <a href="https://figshare.com/articles/dataset/Data_Set_Smartphone_Screen_Damage_Detection_zip/29108471/1">original dataset and training photo</a>. <a href="https://universe.roboflow.com/virtual-i-technologies-ghedr/crack-detection-white-version/dataset/1">Virtual i Technologies</a> and <a href="https://universe.roboflow.com/detection-bc2gz/cracked-screen-vvrtv/dataset/1">detection</a> provided additional training images. All three datasets use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/harvard-iacs\.github\.io\/AC215-Projects\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>AC215 and CSCI E-115 · Harvard University</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

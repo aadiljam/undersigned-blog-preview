@@ -49,67 +49,585 @@
     "text": "Rules\n\nChange only files inside your project folder.\nKeep every image under 1 MB.\nGive every image alt text: image-alt for the cover and fig-alt for images in the page.\nDo not include secrets, API keys, passwords, or private or personal data in the text, the code or the images."
   },
   {
-    "objectID": "projects/ac215-fall-2026/mirror/index.html",
-    "href": "projects/ac215-fall-2026/mirror/index.html",
-    "title": "Mirror",
+    "objectID": "projects/ac215-fall-2026/vantagex/index.html",
+    "href": "projects/ac215-fall-2026/vantagex/index.html",
+    "title": "VantageX",
     "section": "",
-    "text": "If you see a therapist, you probably get about one hour a week with them. The other 167 hours are where life happens, and your therapist sees almost none of it. By the next session, a hard Wednesday night has become a vague memory.\nMirror is our attempt to help with those hours in between. It is not a therapist, and it does not diagnose anything. It is a place to check in, feel listened to, and leave a short note that your therapist can use."
+    "text": "When a paper is finished, or a new model gives you something worth saying, you open Bluesky to share it. Then comes the harder part: deciding what to say and whether anyone will care. A good post could reach future collaborators or funders, but the empty box offers few clues about where to start."
   },
   {
-    "objectID": "projects/ac215-fall-2026/mirror/index.html#the-problem",
-    "href": "projects/ac215-fall-2026/mirror/index.html#the-problem",
-    "title": "Mirror",
-    "section": "",
-    "text": "If you see a therapist, you probably get about one hour a week with them. The other 167 hours are where life happens, and your therapist sees almost none of it. By the next session, a hard Wednesday night has become a vague memory.\nMirror is our attempt to help with those hours in between. It is not a therapist, and it does not diagnose anything. It is a place to check in, feel listened to, and leave a short note that your therapist can use."
+    "objectID": "projects/ac215-fall-2026/vantagex/index.html#problem-statement",
+    "href": "projects/ac215-fall-2026/vantagex/index.html#problem-statement",
+    "title": "VantageX",
+    "section": "Problem Statement",
+    "text": "Problem Statement\nWe built VantageX for researchers facing that empty box and for people trying to keep up with AI. Someone sharing a first paper may have no audience yet and worry about overstating the result. Someone following the field may have plenty to say but struggle to tell which new models and methods deserve attention. A general chatbot can help with wording, but it may invent details and miss what their community is discussing."
   },
   {
-    "objectID": "projects/ac215-fall-2026/mirror/index.html#what-mirror-does",
-    "href": "projects/ac215-fall-2026/mirror/index.html#what-mirror-does",
-    "title": "Mirror",
-    "section": "What Mirror does",
-    "text": "What Mirror does\nMirror has two sides.\nFor the patient, it is a simple chat. You write about your day, and Mirror answers briefly and calmly, starting from what you actually said rather than a stock phrase. If you choose to, you can turn on your camera, and Mirror makes a rough guess at your facial expression, for example whether you look tense or relaxed. We treat that guess with care, because a face is not a feeling. Mirror only uses it when it stays steady for a few seconds, it never tells you what you “really” feel, and your video is never stored.\nFor the clinician, there is a separate dashboard. They see only their own patients: a summary of how each week went, and a short list of moments when a person may need to reach out. They never see the chats themselves or any video.\n\n\n\nWhen a message sounds like a crisis, Mirror stops the chat and shows the 988 line and emergency services. The camera preview is blurred here."
+    "objectID": "projects/ac215-fall-2026/vantagex/index.html#what-vantagex-does",
+    "href": "projects/ac215-fall-2026/vantagex/index.html#what-vantagex-does",
+    "title": "VantageX",
+    "section": "What VantageX Does",
+    "text": "What VantageX Does\nVantageX gives that first post somewhere to begin. A researcher can add a paper PDF, an arXiv link, or a note, then decide which sources are publishable and which should stay internal. Only publishable material is used for drafting. For an idea that is still taking shape, the trend radar offers another starting point: models, methods, and tools gaining attention across arXiv, Hacker News, GitHub, Hugging Face, and Bluesky. It highlights names that appear in the researcher’s own sources, and clicking a name shows its weekly mentions and the earliest papers and projects that used it.\n\n\n\n\n\n\nFigure 1: The Overview page: activity summaries and this week’s leading names which match the user’s own sources.\n\n\n\nOnce there is an idea to work with, the app retrieves related researcher posts and shows how they performed against their authors’ usual engagement. A live Bluesky search adds a view of today’s discussion. Claude uses the retrieved posts as writing examples and the chosen sources for facts, producing drafts with both listed alongside them. After reviewing a draft, the researcher can edit it and publish directly to a connected Bluesky account. Saved ideas, drafts, and links to published posts remain available to revisit."
   },
   {
-    "objectID": "projects/ac215-fall-2026/mirror/index.html#safety-comes-first",
-    "href": "projects/ac215-fall-2026/mirror/index.html#safety-comes-first",
-    "title": "Mirror",
-    "section": "Safety comes first",
-    "text": "Safety comes first\nEvery message is checked for signs of a crisis before the AI writes a reply. If someone writes something like “I don’t want to be alive anymore”, Mirror does not try to handle it alone. It shows the 988 Suicide and Crisis Lifeline straight away and flags the moment for the clinician.\nThe check also has to avoid false alarms: “This commute is killing me” is just a bad day. We keep a list of real example sentences, some that are a crisis and some that are not, and every change to Mirror has to get all of them right.\nIt is not perfect. While testing, we typed “I just wanna jump from the window”, and Mirror missed it. We added that sentence to the list and fixed the check the same day. That is the rule we follow: every miss becomes a test, so the same mistake can’t quietly come back."
+    "objectID": "projects/ac215-fall-2026/vantagex/index.html#how-it-works",
+    "href": "projects/ac215-fall-2026/vantagex/index.html#how-it-works",
+    "title": "VantageX",
+    "section": "How It Works",
+    "text": "How It Works\nThe radar starts with daily collections from the five platforms, frozen into weekly snapshots (Figure 2). The first snapshot contained about 1.29 million public posts, papers, and projects covering a year.\n\n\n\n\n\n\nFigure 2: How public trend data, researcher posts, and the user’s sources feed trends and drafts.\n\n\n\nFrom those records, we train a model to identify names likely to remain in discussion one to three months after they emerge. It considers what kind of name it is, where it first appeared, and how far it has spread across platforms. On weeks excluded from training, 24% of its weekly top-five picks sustained attention, compared with 9% of all new names (Figure 3). Simply choosing the largest spike did worse than chance: the biggest bursts were the least likely to last.\n\n\n\n\n\n\nFigure 3: Left: mentions of two names the model flagged early. Right: how often top picks lasted.\n\n\n\nThe writing examples come from a separate collection of about 3,200 Bluesky posts by 60 AI researchers. Search retrieves posts by semantic meaning, and Claude receives those examples together with the full text of the user’s publishable sources. Collectors and training jobs run on Google Cloud, the web app and trend API run on Google Kubernetes Engine, and GitHub Actions tests every change and deploys it there on each merge (Figure 4).\n\n\n\n\n\n\nFigure 4: The system on Google Cloud, tested and deployed by GitHub Actions."
   },
   {
-    "objectID": "projects/ac215-fall-2026/mirror/index.html#fair-to-every-face",
-    "href": "projects/ac215-fall-2026/mirror/index.html#fair-to-every-face",
-    "title": "Mirror",
-    "section": "Fair to every face",
-    "text": "Fair to every face\nWe wanted to know who the camera feature actually works for, so we tested it on a public set of photos balanced by age, gender and skin tone. The result was uncomfortable. The first face detector we used found a face in only about half of the photos, and it failed much more often for Black faces. Those patients would simply have gotten less from Mirror.\nWe replaced the detector. It now finds 91% of faces, and the gap between groups shrank from 21 points to 5. Some gaps remain, mostly for older faces, and we documented them openly instead of hiding them.\n\n\n\nThe clinician’s view of one patient: two crisis moments waiting for a human check-in."
+    "objectID": "projects/ac215-fall-2026/vantagex/index.html#impact",
+    "href": "projects/ac215-fall-2026/vantagex/index.html#impact",
+    "title": "VantageX",
+    "section": "Impact",
+    "text": "Impact\nIn one test run, we started with a sentence about LLM judges and the MT-Bench paper. VantageX returned three drafts, each citing the paper and the researcher posts that informed its format (Figure 5). The author could compare ways of presenting the idea, check the claims against the paper, and see how similar posts had performed relative to the reference authors’ usual engagement.\nFor a researcher sharing a first paper, those examples offer a way into writing about their own work. And when there is no clear idea for a post yet, the radar can help them find one by highlighting emerging names in material they already have.\n\n\n\n\n\n\nFigure 5: The Ideas and drafts page: from an idea and its sources to cited drafts."
   },
   {
-    "objectID": "projects/ac215-fall-2026/mirror/index.html#how-it-is-built",
-    "href": "projects/ac215-fall-2026/mirror/index.html#how-it-is-built",
-    "title": "Mirror",
-    "section": "How it is built",
-    "text": "How it is built\nMirror is a few small parts working together: the website, a central service that runs the safety check and passes each message along, a model that reads facial expressions, and an open-source language model that writes the replies. Everything runs on Google Cloud. One command builds the whole setup, and one command takes it down, so we only pay while it is in use. Every change is tested automatically before it can go live.\nTo see whether it holds up, we had five people chat at the same time with their cameras on for eight minutes, while we added and removed computing power in the background. Not a single chat message failed, and replies started in under a second."
+    "objectID": "projects/ac215-fall-2026/vantagex/index.html#what-we-learned",
+    "href": "projects/ac215-fall-2026/vantagex/index.html#what-we-learned",
+    "title": "VantageX",
+    "section": "What We Learned",
+    "text": "What We Learned\n\nCheck the terms before collecting data: X offers no research exception for scraping, so we moved to Bluesky, which allows it, and our shared data format made the switch easy.\nKeep test data out of training: our first model looked four to eight times too good because test weeks leaked into training, so we added a 12-week gap between the two.\nTest against shuffled data: some apparent gains were just chance, so a retrained model now goes live only if it clearly beats runs on shuffled dates.\nSimpler can be faster: chunking and embedding papers made uploads time out, so Claude now reads the paper text directly.\nWhat’s still open: Bluesky’s researcher pool is small, drafting doesn’t yet learn from how published posts perform, and long PDFs get cut while scanned ones can’t be read."
   },
   {
-    "objectID": "projects/ac215-fall-2026/mirror/index.html#what-we-learned",
-    "href": "projects/ac215-fall-2026/mirror/index.html#what-we-learned",
-    "title": "Mirror",
-    "section": "What we learned",
-    "text": "What we learned\n\nSafety is never finished. Tests catch the problems you thought of. Real use finds the rest, so every miss should become a new test.\nCheck who your model works for. On average, our camera feature looked fine. Underneath, it was unfair, and we only found out because we measured it.\nThe cloud isn’t always there. On launch day, the GPUs we planned to use were not available anywhere in the US. Because our setup is written as code, switching to a different GPU took one setting."
-  },
-  {
-    "objectID": "projects/ac215-fall-2026/mirror/index.html#acknowledgments",
-    "href": "projects/ac215-fall-2026/mirror/index.html#acknowledgments",
-    "title": "Mirror",
+    "objectID": "projects/ac215-fall-2026/vantagex/index.html#acknowledgments",
+    "href": "projects/ac215-fall-2026/vantagex/index.html#acknowledgments",
+    "title": "VantageX",
     "section": "Acknowledgments",
-    "text": "Acknowledgments\nThanks to Pavlos Protopapas and the AC215 teaching staff, and especially to Patrick for his feedback all semester.\nMirror is a course prototype, not a medical product. If you are in crisis in the US, call or text 988."
+    "text": "Acknowledgments\nThanks to Pavlos Protopapas and the AC215 teaching staff, especially our teaching fellow, Javier, for guidance at every milestone. Thank you to arXiv for use of its open access interoperability, and to Hacker News, GitHub, Hugging Face and Bluesky for the public data behind our trend radar."
   },
   {
-    "objectID": "projects/ac215-fall-2026/index.html",
-    "href": "projects/ac215-fall-2026/index.html",
-    "title": "AC215 Fall 2026",
+    "objectID": "projects/ac215-fall-2026/triage/index.html",
+    "href": "projects/ac215-fall-2026/triage/index.html",
+    "title": "Triage",
     "section": "",
-    "text": "Final projects from the AC215 showcase on December 14, 2026. Select a tag to filter the projects.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nLandmarkersAI\n\n\n\nLLM\n\nRAG\n\nKubernetes\n\nMachine Learning\n\n\n\nProperty owners and architects navigating New York City’s landmark renovation approval process face complex regulations and fragmented historical records. LandmarkersAI…\n\n\n\nNicholas Duan, Meghan Ziegler, Dai-Phuong Ngo, Jussan da Silva Bahia Nascimento\n\n\n\n\n\n\n\n\n\n\n\n\n\nMirror\n\n\n\nLLM\n\nComputer vision\n\nKubernetes\n\n\n\nMirror gives people in therapy a calm place to check in between sessions, sends them to a crisis line when it matters, and gives their clinician a short, private summary of…\n\n\n\nMostafa Galal, Owen Chong, Julie Lander\n\n\n\n\n\n\n\n\n\n\n\n\n\nUndersigned\n\n\n\nLLM\n\nFine-tuning\n\nRAG\n\nKubernetes\n\n\n\nFederal agencies must answer the public’s comments on new rules, but their answers run to thousands of pages. Undersigned turns the comments and the agency’s response into…\n\n\n\nAidan Eichman, Rishi Jain, Aadil Jamari, Livia Jonnatan, Andrew Yuan\n\n\n\n\n\n\nNo project pages to show."
+    "text": "Clinical trials give patients a path to new treatments that may not yet be widely available. But matching a patient to a trial they qualify for is slow, manual, and error-prone. A coordinator reads a trial’s full inclusion and exclusion criteria, often dense free text, and checks each one against the patient’s history, medications, and lab values. Enrollment closes once a trial hits its target, so a slow or missed match can cost a patient the trial entirely.\n\n\n\nEligibility criteria from one breast cancer trial (trial id: NCT07377643).\n\n\nFor breast cancer alone, ClinicalTrials.gov lists over 3,000 trials that are recruiting or about to start, each with roughly 15–30 criteria. This wording makes it difficult for language models to reason properly: one 2026 study measured 45–58% accuracy on negated criteria (e.g., “no prior immunotherapy”) versus over 90% on affirmative ones (Zhou et al., 2026). Existing tools like TrialGPT makes these calls in one shot, with no checkable record of its reasoning.\n\n\n\nTwo of the 3,000+ open breast cancer trials on ClinicalTrials.gov (Dec. 2026)."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/triage/index.html#problem",
+    "href": "projects/ac215-fall-2026/triage/index.html#problem",
+    "title": "Triage",
+    "section": "",
+    "text": "Clinical trials give patients a path to new treatments that may not yet be widely available. But matching a patient to a trial they qualify for is slow, manual, and error-prone. A coordinator reads a trial’s full inclusion and exclusion criteria, often dense free text, and checks each one against the patient’s history, medications, and lab values. Enrollment closes once a trial hits its target, so a slow or missed match can cost a patient the trial entirely.\n\n\n\nEligibility criteria from one breast cancer trial (trial id: NCT07377643).\n\n\nFor breast cancer alone, ClinicalTrials.gov lists over 3,000 trials that are recruiting or about to start, each with roughly 15–30 criteria. This wording makes it difficult for language models to reason properly: one 2026 study measured 45–58% accuracy on negated criteria (e.g., “no prior immunotherapy”) versus over 90% on affirmative ones (Zhou et al., 2026). Existing tools like TrialGPT makes these calls in one shot, with no checkable record of its reasoning.\n\n\n\nTwo of the 3,000+ open breast cancer trials on ClinicalTrials.gov (Dec. 2026)."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/triage/index.html#solution",
+    "href": "projects/ac215-fall-2026/triage/index.html#solution",
+    "title": "Triage",
+    "section": "Solution",
+    "text": "Solution\nTriage is a screening aid for trial coordinators that splits, checks, and explains eligibility, one criterion at a time. A coordinator enters a patient, and Triage returns the top 3 trials with a verdict and reason for every criterion, so coordinators can use their own judgment instead of trusting an LLM blindly. When a criterion is unknown, the coordinator sets it in the review queue, and Triage saves that decision.\nTriage works in two stages: ingest, which organizes every trial ahead of time, and match, which runs for each patient."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/triage/index.html#technical-approach",
+    "href": "projects/ac215-fall-2026/triage/index.html#technical-approach",
+    "title": "Triage",
+    "section": "Technical approach",
+    "text": "Technical approach\n\n\n\nTriage’s two stages: ingest once, match per patient.\n\n\n\nIngest: turning trial text into checkable pieces\nIngest pulls breast cancer trials from ClinicalTrials.gov and splits their eligibility text into 40,601 single criteria. It tags each with the logic it contains (negation, time window, numeric threshold, demographic, administrative), then stores them in Postgres with vector embeddings so similar criteria can be found later.\n\n\nTeaching a small model to tag criteria\nSending 40,000+ criteria to a large hosted model like Google’s Gemini costs money on every call and runs into rate limits. So we fine-tuned a small open-weight model we can run ourselves, Qwen2.5 (1.5 billion parameters). Prompted alone, it scored 0.39 macro F1 (the average F1 across the 5 tags).\nWe used Gemini to label 1,500 criteria, then fine-tuned Qwen on those labels with LoRA. LoRA freezes all of Qwen’s original weights and trains only small extra weight matrices, so a run fits on one cloud GPU. On 100 hand-labeled test criteria, fine-tuned Qwen scored 0.92, within 0.04 of Gemini (0.96).\n\n\n\nFine-tuning took Qwen from 0.39 to 0.92 F1 (95% CIs, 100 test criteria).\n\n\n\n\nRetraining and automated testing\nWhen training data or code changes, GitHub Actions starts a Vertex AI pipeline: train, predict, score, then gate. A new model replaces production only if its test F1 is at least 0.90 and no more than 0.02 below production’s. Every push also runs each service’s unit tests (failing below 85% coverage), then integration and browser tests on the whole app.\n\n\nFinding the right trial for a patient\nMatching takes five steps. A demographic filter drops trials the patient clearly fails on age or pregnancy, about 21 per patient. Next, we search two ways, by criteria and by trial summaries, and merge the rankings. A Gemini rerank narrows these to 10 candidates. Gemini judges each candidate’s inclusion criteria, picks the best trial, and confirms the top 3 against all criteria, including exclusions. If it can’t tell whether a criterion is met, it marks it as unknown for the coordinator to resolve.\n\n\nDeployment\nTriage runs on Google Kubernetes Engine (GKE Autopilot), with all infrastructure defined as code in Pulumi. KEDA autoscales the app on live traffic and scales it to zero after five idle minutes."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/triage/index.html#demo",
+    "href": "projects/ac215-fall-2026/triage/index.html#demo",
+    "title": "Triage",
+    "section": "Demo",
+    "text": "Demo\n\n\n\nA patient’s results in Triage: each top trial with a decision, the reasoning, and inclusion and exclusion verdicts."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/triage/index.html#impact",
+    "href": "projects/ac215-fall-2026/triage/index.html#impact",
+    "title": "Triage",
+    "section": "Impact",
+    "text": "Impact\nInstead of facing 3,000+ open trials with no clear place to start, a coordinator gets a shortlist of three in about a minute, with a reason given for every individual criterion. Anything the patient’s record can’t answer is flagged as a question for the coordinator rather than guessed, so nothing is silently ruled out.\nTriage is a screening aid that keeps a human in the loop; it is not a decision-maker. It was tested only on synthetic patients, and the final eligibility call still falls to the coordinator and patient’s care team. Next, we want to test it with real coordinators, expand beyond breast cancer, and refresh trials automatically."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/triage/index.html#references",
+    "href": "projects/ac215-fall-2026/triage/index.html#references",
+    "title": "Triage",
+    "section": "References",
+    "text": "References\nZhou, Zhejian, et al. “How Language Models Process Negation.” arXiv, 2026."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/tastebridge/index.html#pick",
+    "href": "projects/ac215-fall-2026/tastebridge/index.html#pick",
+    "title": "TasteBridge",
+    "section": "How two friends choose a book",
+    "text": "How two friends choose a book\n\nShare one screen in the public app. Take turns adding favorites, then select Find our shared reads. You can vote yes, pass or leave a book undecided. Undo reverses the last vote and keeps the other reader’s answer.Open the shared screen\nTesting invitations on separate screens. In the six-minute demo, we used two browsers on one computer. One reader copied an invitation link, saved five favorites and closed the tab. The other opened the link later and added five more. Only Tigana got two yes votes. Both votes were still there after a refresh.Watch the invitation test\n\n\nSame steps, either way\n1Pick five eachReader A + Reader B2Get five suggestionsOne shared shortlist3Both readers vote yesBoth on the same book\n\n\nIn the 1:34 walkthrough, five Christie mysteries and five Tolkien books lead to Umberto Eco’s The Name of the Rose. The book card shows three tags it shares with Christie’s The Mysterious Affair at Styles (mystery, crime and classics) and one with Tolkien’s The Silmarillion (classics).\n\n\nBoth friends tap Interested, then select Choose this book together. Their choice survives a refresh. Try both readers’ turns in one tab.\n\n\nTry both readers’ turnsReplay the walkthrough’s ALS example in one tab. Add the two sample shelves, then vote for each friend.\n\nWatch the one-screen walkthrough (1:34)\n\n\n\n\n\nTwo readers vote on Eco’s novel. At 1:15, the film moves to a different pair’s shelves in Taste Galaxy. Open the walkthrough video\n\n\n\nOne screenSimulate an invitation\n\n\nReader A: Mystery shelfUse Reader A’s five books\nReader B: Fantasy shelfUse Reader B’s five books\nYour shared suggestion: The Name of the RoseReader AMystery, crime, classicsReader BClassicsVote on this book\nReader A: Would you read it?YesPass\nReader B: Would you read it?YesPass\nStart overTry changing the ranking rule\n\nTurn on JavaScript to add the shelves and cast both votes.\n\n\nVote on The Name of the Rose and try Undo\n\nChoose Interested for Reader A, then Reader B, to see what a match looks like. Select a vote again to clear it.\n\nReader AInterestedNot interestedNot sure\nReader BInterestedNot interestedNot sure\n\nReader A’s turnUndo last vote\nAfter both readers vote, two yes votes let them choose the book. A pass moves to the next book."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/tastebridge/index.html#ranking",
+    "href": "projects/ac215-fall-2026/tastebridge/index.html#ranking",
+    "title": "TasteBridge",
+    "section": "How TasteBridge ranks books",
+    "text": "How TasteBridge ranks books\n\nWe grouped editions of the same book in the fantasy and mystery collections of the Goodreads Book Graph. Our data covered 5,000 books and 499,915 interactions from 9,896 readers.\n\n\nThe walkthrough shows our earlier model, alternating least squares (ALS). It learned book profiles from ratings. We averaged the profiles of your five favorites to represent your taste.\n\n\nOne book, two reasons in the walkthroughSelect Reader A or Reader B below to trace one shelf’s connection. Select The Name of the Rose to see both.\n\nReader A: 3 shared tagsThe Mysterious Affair at StylesMysteryCrimeClassics\nReader B: 1 shared tagThe SilmarillionClassics\n\n\nTop shared suggestion: Show both shelvesThe Name of the Rose\nEco’s novel shares three tags with the Christie book and one with the Tolkien book.\n\n\nThe public app now uses a two-tower model. One tower builds book profiles from descriptions, genres and past readers’ choices. The other picks out different interests in your five favorites. Each book gets a score for each reader, with closer matches carrying more weight.\n\n\nBy default, Balance both readers ranks each book by the lower of its two scores. Highest average match lets a strong match for one reader offset a weaker one for the other. In our ALS example, switching to the average moves Death on the Nile ahead of The Name of the Rose. With the same ten favorites, the new model ranked Harry Potter and the Sorcerer’s Stone first under both rules.\n\n\nTry both ranking settingsSwitch the ranking rule to compare the earlier model with the same shelves in the public app.\nBalance both readers\nHighest average match\nUse the lower match score. A poor fit for either reader moves the book down.\nEarlier ALS model · Top pickThe Name of the RosePublic app · Two-tower model · December 13Harry Potter and the Sorcerer’s StoneThe Da Vinci CodeAngels & DemonsThe Name of the RoseDracula\nTake the average. A strong match for one reader can lift the book.\nEarlier ALS model · Top pickDeath on the NilePublic app · Two-tower model · December 13Harry Potter and the Sorcerer’s StoneAngels & DemonsThe Da Vinci CodeA Study in ScarletThe Girl with the Dragon Tattoo"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/tastebridge/index.html#galaxy",
+    "href": "projects/ac215-fall-2026/tastebridge/index.html#galaxy",
+    "title": "TasteBridge",
+    "section": "How to read the Taste Galaxy map",
+    "text": "How to read the Taste Galaxy map\n\nSelect Explore the Galaxy map from the shortlist. Blue dots mark your favorites, coral dots mark your friend’s, and numbers 1 through 5 show the recommendations in order. Tap a number to see the closest match on each shelf.\n\n\nThe 1:34 walkthrough switches to two fantasy readers for the map. Their first suggestion, The Dragonbone Chair, connects to The Tombs of Atuan and Ship of Magic. Mapping book profiles in two dimensions makes distances between dots approximate.\n\n\nThe Dragonbone Chair on the mapSelect Reader A, Reader B, or Shared pick below. The outlined point moves to the book you chose.\n\nReader A\nReader B\nShared pick\n\n\n\n\n\nThe Dragonbone Chair came first on this pair’s shortlist.\nReader A’s favoriteThe Tombs of AtuanReader B’s favoriteShip of MagicTop shared suggestionThe Dragonbone ChairThe gold numbers show the recommendation order."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/tastebridge/index.html#results",
+    "href": "projects/ac215-fall-2026/tastebridge/index.html#results",
+    "title": "TasteBridge",
+    "section": "What share of hidden favorites did each method find?",
+    "text": "What share of hidden favorites did each method find?\n\nWe formed 300 simulated pairs from readers we left out of training. We showed each method five favorites per reader and hid the rest. Each method suggested ten books per pair. We measured the share of each reader’s hidden favorites it found.\n\n300 reader pairsHalf similar, half differentFive favorites per personOther favorites held backTen suggestions per pairScore the lower share found\nHidden favorites recovered\nAverage of the lower recovery rate in each pair. \n\nHow to read the score\n\nReader A30%\nReader B10%\nUse the lower rate10%Pair score\nIf a method found 30% of one reader’s hidden favorites and 10% of the other’s, the pair scored 10%. We averaged that lower percentage across all 300 pairs.\n\nMost popular books3.8%\nALS (earlier settings)4.3%\nRefined ALS5.9%\nBooks liked together7.1%\nBooks liked together + ALS7.4%\nTwo-tower (public app)6.2%\n0%2%4%6%8%The bars show results for the highest average match. See the evaluation results.\n\nIn November, we retrained ALS for this test using the earlier app’s settings. The default balanced ranking recovered 2.4% of hidden favorites, below the 3.8% for simply picking popular books. Ranking by average match raised the ALS result to 4.3%.\n\n\nThe two-tower model recovered 4.7% with balanced ranking and 6.2% with average ranking.\n\n\nUnder average ranking, recommending books that people liked together scored 7.1%. Combining that method with ALS scored 7.4%, an inconclusive difference.\n\n\nCompare both ranking settings\n\n\n\nWe averaged the lower of the two readers’ recovery rates across 300 pairs.\n\n\n\n\n\n\n\nMethod\nBalance both\nApp default\nHighest average\n\n\n\n\nMost popular books\n3.8%\n3.8%\n\n\nALS (earlier settings)\n2.4%\n4.3%\n\n\nRefined ALS\n2.7%\n5.9%\n\n\nBooks liked together\n4.2%\n7.1%\n\n\nBooks liked together + ALS\n3.8%\n7.4%\n\n\nTwo-tower (public app)\n4.7%\n6.2%\n\n\n\n\n\nThe popularity list ignores both shelves, so it scores 3.8% under either rule."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/tastebridge/index.html#technical-notes",
+    "href": "projects/ac215-fall-2026/tastebridge/index.html#technical-notes",
+    "title": "TasteBridge",
+    "section": "How we run TasteBridge on Google Cloud",
+    "text": "How we run TasteBridge on Google Cloud\n\nGitHub Actions tests the app and deploys it to Kubernetes on Google Cloud. On December 6, we scaled the recommendation service from one copy to three, then set the target back to one. At both sizes, the service reported the same ALS model and 5,000 books.\n\n\nOur training pipeline saved the two-tower model to cloud storage after it cleared the 4.2% threshold for balanced ranking. On December 13, we switched the public app to that model."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/tastebridge/index.html#try",
+    "href": "projects/ac215-fall-2026/tastebridge/index.html#try",
+    "title": "TasteBridge",
+    "section": "Watch the six-minute demo",
+    "text": "Watch the six-minute demo\n\n\n\n\n\n\nWatch the full demo on Google Drive\n\n\nBack to contents ↑"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/scriptcue/index.html",
+    "href": "projects/ac215-fall-2026/scriptcue/index.html",
+    "title": "ScriptCue",
+    "section": "",
+    "text": "A small brand that sells on TikTok needs new short videos every week, and each one starts with a script: a hook, a few shots, the words to say, a call to action. Writing them takes time, and you only learn whether a script worked after you post it. AI tools write scripts in seconds, but from general patterns, not from evidence of what people watch and share. We wanted a tool that brings some of that evidence in."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/scriptcue/index.html#the-problem",
+    "href": "projects/ac215-fall-2026/scriptcue/index.html#the-problem",
+    "title": "ScriptCue",
+    "section": "",
+    "text": "A small brand that sells on TikTok needs new short videos every week, and each one starts with a script: a hook, a few shots, the words to say, a call to action. Writing them takes time, and you only learn whether a script worked after you post it. AI tools write scripts in seconds, but from general patterns, not from evidence of what people watch and share. We wanted a tool that brings some of that evidence in."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/scriptcue/index.html#what-scriptcue-does",
+    "href": "projects/ac215-fall-2026/scriptcue/index.html#what-scriptcue-does",
+    "title": "ScriptCue",
+    "section": "What ScriptCue does",
+    "text": "What ScriptCue does\nYou describe the video in one sentence: the product, the audience, the tone, the length, and whether you care most about likes, comments or shares. ScriptCue writes three versions, each with a hook, timed scenes (shot, voiceover, on-screen text), a call to action and hashtags. They come back ranked, with a score that compares each one with real videos.\n\n\n\nThree scripts for a cold brew kit, ranked by predicted shares."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/scriptcue/index.html#how-it-works",
+    "href": "projects/ac215-fall-2026/scriptcue/index.html#how-it-works",
+    "title": "ScriptCue",
+    "section": "How it works",
+    "text": "How it works\nTwo models do the work: one writes, one judges.\nThe writer is Qwen3.5-2B, a small open-source language model. From your brief it writes three scripts at once, each in a strict format, so every version has the same parts in the same order.\nThe judge is an engagement model we trained on real TikToks. We started from 57,960 videos in a public research dataset (Shofo’s tiktok-general-small on Hugging Face) and kept 8,919 English videos with enough spoken words to learn from. For each one we know its likes, comments and shares per view. Who posted a video turned out to explain about half of how well it does, so the model learns how a video did compared with its creator’s other videos, and each creator’s videos are used either for training or for testing, never both. The model itself is deliberately small: word counts and a compact pretrained sentence encoder, feeding a simple linear model."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/scriptcue/index.html#how-it-is-built",
+    "href": "projects/ac215-fall-2026/scriptcue/index.html#how-it-is-built",
+    "title": "ScriptCue",
+    "section": "How it is built",
+    "text": "How it is built\n\n\n\nHow ScriptCue serves requests, deploys updates and retrains its scorer.\n\n\nThe web app and the API run on Google Kubernetes Engine. The API checks each brief, asks the language model for three scripts at once, drops any that break the format or our content rules, and ranks the rest. Under load it adds copies: five copies handled 2.7 times the requests of one, with no failures in 8,287 requests.\nGoogle kept denying our requests for a GPU, so the language model runs on CPUs in a private Cloud Run service, and a brief takes a minute or two.\nThe rest is automated. Every change is tested, every merge is deployed and checked on the live site, and a failed check rolls it back. New data triggers a Vertex AI pipeline that retrains the engagement model and promotes it only if it passes a quality bar."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/scriptcue/index.html#results",
+    "href": "projects/ac215-fall-2026/scriptcue/index.html#results",
+    "title": "ScriptCue",
+    "section": "Results",
+    "text": "Results\n\n\n\nWhat we measured\nBaseline\nScriptCue\n\n\n\n\nPicks the more engaging of two unseen videos\n50% (coin flip)\n61%\n\n\nTime per brief on CPUs\n93–188 s (first setup)\n60–100 s\n\n\nScoring requests per second\n4.5 (one copy)\n12.2 (five copies)"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/scriptcue/index.html#impact",
+    "href": "projects/ac215-fall-2026/scriptcue/index.html#impact",
+    "title": "ScriptCue",
+    "section": "Impact",
+    "text": "Impact\nScriptCue turns a one-sentence idea into three complete, ranked scripts in a minute or two, for about 1.5 cents of cloud computing per brief. Instead of guessing which draft to film, a small team gets a ranking based on how 8,919 real videos performed, along with how close the versions are. And because the system tests, deploys and retrains itself, the ranking can be refreshed with new data without anyone touching a server."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/scriptcue/index.html#what-we-learned",
+    "href": "projects/ac215-fall-2026/scriptcue/index.html#what-we-learned",
+    "title": "ScriptCue",
+    "section": "What we learned",
+    "text": "What we learned\n\nSplit data by creator, or a model learns accounts instead of scripts.\nCheck cloud defaults: a 30-second load-balancer timeout would have cut off every script."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/scriptcue/index.html#why-we-didnt-fine-tune-the-writer",
+    "href": "projects/ac215-fall-2026/scriptcue/index.html#why-we-didnt-fine-tune-the-writer",
+    "title": "ScriptCue",
+    "section": "Why we didn’t fine-tune the writer",
+    "text": "Why we didn’t fine-tune the writer\nWe also tried to make the writer itself better. We turned 5,890 real videos into brief-and-script pairs and fine-tuned Qwen3.5-2B, first to imitate real scripts (SFT), then to prefer the more engaging of two (DPO). Neither reached the app. SFT learned our format but wrote more repetitive scripts. DPO scored 99% on its pairs, but by spotting a flaw in how we had built them, not by learning engagement. Underneath is a deeper limit: we have no fully reliable judge of a good script. Ours is right 61% of the time, and an early version rated a script that just said “share this” above 93.9% of real videos. A writer trained against it would learn to game it, and it cannot prove that a fine-tuned writer is better. Picking the best of three drafts asks far less of it."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/scriptcue/index.html#acknowledgments",
+    "href": "projects/ac215-fall-2026/scriptcue/index.html#acknowledgments",
+    "title": "ScriptCue",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\nThanks to Pavlos Protopapas and the AC215 teaching staff, especially Javier; to Harvard’s FAS Research Computing for GPU time; and to Shofo for the dataset."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/poisson/index.html",
+    "href": "projects/ac215-fall-2026/poisson/index.html",
+    "title": "Poisson",
+    "section": "",
+    "text": "You’ve just landed a fish. Before it goes in the cooler, you need three answers, fast: What is it? Can I keep it? How many can I take?\nThe answers depend on the species, where you are and the time of year. A state’s lakes, its coastal waters and the federal waters offshore can each have different size limits, bag limits and seasons. The rules are spread across hundreds of PDFs from state agencies and the federal Code of Regulations. Getting them wrong can mean a fine, and it can harm a fish population that may already be threatened."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/poisson/index.html#problem",
+    "href": "projects/ac215-fall-2026/poisson/index.html#problem",
+    "title": "Poisson",
+    "section": "",
+    "text": "You’ve just landed a fish. Before it goes in the cooler, you need three answers, fast: What is it? Can I keep it? How many can I take?\nThe answers depend on the species, where you are and the time of year. A state’s lakes, its coastal waters and the federal waters offshore can each have different size limits, bag limits and seasons. The rules are spread across hundreds of PDFs from state agencies and the federal Code of Regulations. Getting them wrong can mean a fine, and it can harm a fish population that may already be threatened."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/poisson/index.html#approach",
+    "href": "projects/ac215-fall-2026/poisson/index.html#approach",
+    "title": "Poisson",
+    "section": "Approach",
+    "text": "Approach\nPoisson (French for “fish,” and a nod to the Poisson distribution from statistics) is a web app, live at poisson.lol, that turns a photo into an answer:\n\nSnap a photo. Poisson reads where and when it was taken from the photo or your phone, or you pick a state.\nConfirm the crop. A detector boxes each fish so the background, or the person holding it, doesn’t confuse the identifier.\nGet the species and the rules. Poisson identifies the species and gives you the size limit, bag limit and season, each linked to the official document it came from.\nKeep asking. A chat answers follow-up questions like “What’s the bag limit in Georgia?”\n\nAn Explore map shows the species recorded near any spot, and a catch log saves your catches.\n\n\n\n\n\n\nflowchart LR\n    A[\"📷 Photo\"] --&gt; B[\"📍 Where & when?&lt;br/&gt;state · federal waters\"]\n    A --&gt; C[\"✂️ Find the fish&lt;br/&gt;YOLO detector\"]\n    C --&gt; D[\"🐟 What species?&lt;br/&gt;BioCLIP 2, ~1,970 species\"]\n    B --&gt; D\n    B --&gt; E\n    D --&gt; E[\"📖 What are the rules?&lt;br/&gt;search regulations + Gemini\"]\n    E --&gt; F[\"✅ Answer with citations&lt;br/&gt;size · bag limit · season\"]\n\n\n\n\n\n\nKnowing where you are. A location service turns coordinates into a jurisdiction: a state, one of seven federal-waters regions, or outside US waters. Every later step depends on it.\nIdentifying the species. Our first identifier, a standard CNN trained on 25 species, reached only 60.5% accuracy, and there wasn’t enough labeled data to teach it more species. So we switched to BioCLIP 2, a biology model that can match a photo to a species name without any training photos of that species (an approach called “zero-shot”). That created the opposite problem: too many possible species. We narrowed the list to the species named in the regulations plus those recorded near fishing spots in the GBIF biodiversity database, about 1,970 in all. Location then serves as a hint, since a fish never recorded in Georgia is an unlikely answer there. When Poisson is unsure, it shows its top guesses, and anglers can pick one or type the right name. These corrections are saved to help improve Poisson.\nAnswering from the rulebook, not from memory. AI language models struggle with niche, frequently changing facts like fishing regulations, and often invent answers. So Poisson uses retrieval-augmented generation (RAG). An AI agent finds and collects official federal and state fishing regulations. The documents are split into passages, tagged with the species they mention, and stored in a vector database. For each question, Poisson retrieves the most relevant passages for your location and species, and Google’s Gemini answers from those passages alone, citing each statement. If no regulations are found, it says so instead of guessing.\n\n\n\nA chat answer with citations to the official regulations"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/poisson/index.html#system-architecture",
+    "href": "projects/ac215-fall-2026/poisson/index.html#system-architecture",
+    "title": "Poisson",
+    "section": "System architecture",
+    "text": "System architecture\nKeeping it current. Regulations change at least once a year. Every month, an AI agent searches state agency websites for new documents. The job downloads them, rebuilds the search index, checks that nothing went missing and opens a pull request for a person to review. The image models are retrained on Google Cloud’s Vertex AI when their code or data changes, and reach users only after passing a validation check.\n\n\n\n\n\n\nflowchart LR\n    subgraph Monthly[\"🗓️ Every month\"]\n        S[\"Agent finds new&lt;br/&gt;regulation docs\"] --&gt; R[\"Rebuild index\"] --&gt; G{\"Quality check:&lt;br/&gt;any state or text lost?\"}\n        G -- pass --&gt; PR[\"Pull request&lt;br/&gt;for a person to review\"]\n    end\n    PR -- merged --&gt; L[\"Live app&lt;br/&gt;poisson.lol\"]\n    subgraph Models[\"🔁 When code or data changes\"]\n        T[\"Retrain on Vertex AI\"] --&gt; V{\"Validation check\"}\n    end\n    V -- pass --&gt; L\n    style Monthly fill:#f3f7fa,stroke:#9fb4c4\n    style Models fill:#f3f7fa,stroke:#9fb4c4\n\n\n\n\n\n\nHow it runs. Six containerized services run on Google Kubernetes Engine behind one web address, and the API scales from two to six copies as traffic grows. Every change is tested automatically, and every change merged into the main branch is deployed automatically."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/poisson/index.html#results",
+    "href": "projects/ac215-fall-2026/poisson/index.html#results",
+    "title": "Poisson",
+    "section": "Results",
+    "text": "Results\n\n\n\n\n\n\n\n\nModel\nSpecies it can name\nResult\n\n\n\n\nCNN (first attempt)\n25\n60.5% test accuracy\n\n\nBioCLIP 2 zero-shot, no location\n~1,970\n70.7% top-1 on iNaturalist test photos\n\n\nBioCLIP 2 zero-shot, with location\n~1,970\n77.5% top-1 on iNaturalist test photos\n\n\nYOLO fish detector (auto-crop)\nn/a\nfinds 84.6% of fish\n\n\n\n\nSeconds instead of minutes: species, location and rules on one screen, instead of a 100-page PDF on a phone.\nAnswers you can check: every rule cites its source, so trust doesn’t depend on the AI being right.\nBroad coverage: about 1,970 species across 58 jurisdictions, from Maine lakes to Hawaiian reefs.\nBetter for fish: when rules are easy to follow, more people follow the limits that keep populations healthy."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/poisson/index.html#what-we-learned",
+    "href": "projects/ac215-fall-2026/poisson/index.html#what-we-learned",
+    "title": "Poisson",
+    "section": "What we learned",
+    "text": "What we learned\n\nChoosing the right data mattered more than tuning the model.\nAnswers backed by cited documents earned more trust than any clever wording could.\nAdmitting uncertainty is a feature, not a failure.\n\nPoisson gives guidance, not legal advice: check the source it cites before keeping a fish."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/map-medical-assistant/index.html",
+    "href": "projects/ac215-fall-2026/map-medical-assistant/index.html",
+    "title": "MAP: Medical Assistant Project",
+    "section": "",
+    "text": "Rosario wanted to know: Is my cholesterol getting better? He opened his medical record and found a lab result from May 2023: code 2093-3, value 295.02, unit mg/dL. He had no idea if that was good or bad. A doctor might understand it, but it didn’t answer his question.\nMany patients can now open their health records online. The problem is that these records are written for doctors and computers: codes, units, abbreviations and pages of notes that most people can’t follow. (Rosario isn’t a real patient, so no real health data was used.)"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/map-medical-assistant/index.html#the-problem",
+    "href": "projects/ac215-fall-2026/map-medical-assistant/index.html#the-problem",
+    "title": "MAP: Medical Assistant Project",
+    "section": "",
+    "text": "Rosario wanted to know: Is my cholesterol getting better? He opened his medical record and found a lab result from May 2023: code 2093-3, value 295.02, unit mg/dL. He had no idea if that was good or bad. A doctor might understand it, but it didn’t answer his question.\nMany patients can now open their health records online. The problem is that these records are written for doctors and computers: codes, units, abbreviations and pages of notes that most people can’t follow. (Rosario isn’t a real patient, so no real health data was used.)"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/map-medical-assistant/index.html#our-solution-ask-your-record",
+    "href": "projects/ac215-fall-2026/map-medical-assistant/index.html#our-solution-ask-your-record",
+    "title": "MAP: Medical Assistant Project",
+    "section": "Our solution: ask your record",
+    "text": "Our solution: ask your record\nWith MAP, Rosario gets an answer in plain language that he can understand. He signs in, types his question the way he’d ask a person, and gets an answer backed by his own medical records. Each answer names the records behind it. Clicking one even opens that exact record, so he can check it himself.\n\n\n\nRosario asks about his cholesterol. Each blue link names the record behind the answer.\n\n\nBecause medical answers must be right, MAP has safeguards. If the answer isn’t in his records, MAP says so instead of guessing. If Rosario asks for medical advice, like “Should I stop taking my lisinopril?”, MAP won’t decide for him. It leaves that choice to him and his care team."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/map-medical-assistant/index.html#how-it-works",
+    "href": "projects/ac215-fall-2026/map-medical-assistant/index.html#how-it-works",
+    "title": "MAP: Medical Assistant Project",
+    "section": "How it works",
+    "text": "How it works\n\n\n\nHow MAP prepares the records, and what happens when you ask a question.\n\n\nIt starts with the data. Our patients come from Synthea, an open-source tool that generates realistic medical histories in FHIR, the standard format for health records. We split each history into short passages and convert each one into numbers that capture its meaning. That lets MAP find a passage by what it’s about, not just the words it uses. Every passage keeps the ID of its original record, which is what makes citations possible. We version every dataset, so any test can be repeated.\nWhen a question arrives, an AI agent built on Google’s Gemini decides how to look for the answer. It has three tools: a search by meaning, an exact lookup for lists and latest values, and a tool that knows which tests track a condition, like HbA1c for diabetes. Its instructions are to answer only from what those tools return.\nOne choice we never leave to the AI is whose record to read. That comes from your login, so even a cleverly worded question can’t open someone else’s.\nMAP runs on Kubernetes in Google Cloud, which adds copies of our backend when traffic grows. Every code change is tested before we merge it. Then it’s deployed and checked automatically, and rolled back if a check fails."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/map-medical-assistant/index.html#does-it-work",
+    "href": "projects/ac215-fall-2026/map-medical-assistant/index.html#does-it-work",
+    "title": "MAP: Medical Assistant Project",
+    "section": "Does it work?",
+    "text": "Does it work?\nSounding confident isn’t the same as being right. So we asked MAP 194 test questions about 100 synthetic patients. A second AI graded each answer against an answer key, and its grades were then double-checked against the records.\n\n\n\nAnswered correctly\nAt the start\nAfter our changes\n\n\n\n\nAll questions\n74%\n86%\n\n\nCurrent medicines and latest results\n89%\n99%\n\n\nTrends over time\n50%\n78%\n\n\nFull lists of conditions or medicines\n50%\n66%\n\n\n\nMost of that gain came from one simple change: letting the AI read 20 passages per search instead of 8.\nWe check its sources, too. In our latest test of the deployed app, 96% of citations pointed to a real record of the right patient. That test fails if any key score drops too low. New data only reaches the live app after it passes."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/map-medical-assistant/index.html#what-we-learned",
+    "href": "projects/ac215-fall-2026/map-medical-assistant/index.html#what-we-learned",
+    "title": "MAP: Medical Assistant Project",
+    "section": "What we learned",
+    "text": "What we learned\n\nTest every idea, even the obvious ones. We gave MAP a tool that looks up medical definitions. It sounded helpful, but explanations got worse, so we left it out.\nKeep sources attached from day one. Storing each record’s ID with its passage made every answer checkable.\nPut the AI on a budget. Every question costs us money, so we added per-visitor limits, a daily cap and an off switch.\nLists are hard. Search finds relevant records, not all of them, so MAP still misses items when you ask for everything."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/map-medical-assistant/index.html#why-it-matters",
+    "href": "projects/ac215-fall-2026/map-medical-assistant/index.html#why-it-matters",
+    "title": "MAP: Medical Assistant Project",
+    "section": "Why it matters",
+    "text": "Why it matters\nMAP isn’t a doctor, and it hasn’t been tested on real patients. But it shows what a trustworthy health assistant could look like: one that speaks plainly, shows its sources, admits what it doesn’t know and leaves medical decisions to people. A tool like that could help someone prepare for an appointment, make sense of a new diagnosis or follow a condition between visits.\nYour record already holds the answers. MAP helps you read them, and shows its work."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/map-medical-assistant/index.html#acknowledgments",
+    "href": "projects/ac215-fall-2026/map-medical-assistant/index.html#acknowledgments",
+    "title": "MAP: Medical Assistant Project",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\nThanks to Pavlos Protopapas and the AC215 teaching staff, and to Patrick for his feedback all semester.\nMAP is a course prototype, not a medical product, and uses only synthetic patient data."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/inspect-before-buy/index.html",
+    "href": "projects/ac215-fall-2026/inspect-before-buy/index.html",
+    "title": "InspectBeforeBuy",
+    "section": "",
+    "text": "You have $200 to spend. You find an iPhone 13 for $185 in “excellent condition.” A thin line crosses the glass. It looks like a reflection until you swipe to the next photo, where the screen is too dark to tell.\nThe seller says the battery “works great.” How much of its original capacity does it hold? What would you ask the seller to send?"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/inspect-before-buy/index.html#would-you-buy-the-185-phone",
+    "href": "projects/ac215-fall-2026/inspect-before-buy/index.html#would-you-buy-the-185-phone",
+    "title": "InspectBeforeBuy",
+    "section": "",
+    "text": "You have $200 to spend. You find an iPhone 13 for $185 in “excellent condition.” A thin line crosses the glass. It looks like a reflection until you swipe to the next photo, where the screen is too dark to tell.\nThe seller says the battery “works great.” How much of its original capacity does it hold? What would you ask the seller to send?"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/inspect-before-buy/index.html#how-we-check-a-sellers-claim",
+    "href": "projects/ac215-fall-2026/inspect-before-buy/index.html#how-we-check-a-sellers-claim",
+    "title": "InspectBeforeBuy",
+    "section": "How we check a seller’s claim",
+    "text": "How we check a seller’s claim\nTell InspectBeforeBuy you want an iPhone 13 under $200 with a good battery. You decide whether the budget includes tax and what “good” means. Let’s set a minimum battery health of 90%.\nOur AI agent uses a language model to read each listing and decide what to check next. The $185 price clears the budget check. For the battery, the agent can consult Apple’s guidance and draft a request for a Maximum Capacity screenshot. Rules check whether the evidence belongs to the phone for sale before applying your threshold."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/inspect-before-buy/index.html#how-one-screenshot-changed-the-best-deal-by-50",
+    "href": "projects/ac215-fall-2026/inspect-before-buy/index.html#how-one-screenshot-changed-the-best-deal-by-50",
+    "title": "InspectBeforeBuy",
+    "section": "How one screenshot changed the best deal by $50",
+    "text": "How one screenshot changed the best deal by $50\nWe compared three 512 GB iPhone 15 Pro listings using eBay prices from December 13, 2026. Simulated replies and battery readings let us change one fact at a time.\n\n\n\nOnly A qualifies. C costs $479, but its battery health is 87%.\n\n\nOpen Evidence & messages on B. The buyer asks for a screenshot from the phone for sale.\n\n\n\nThe seller explains that the 96% reading came from another phone.\n\n\nTurn on Add a current battery screenshot for phone B, then select Compare all 3.\n\n\n\nB now qualifies at $499.95, exactly $50 less than A.\n\n\nThat’s why a verified 92% on B carries more weight than the original claim of 96%."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/inspect-before-buy/index.html#data-and-screen-inspection",
+    "href": "projects/ac215-fall-2026/inspect-before-buy/index.html#data-and-screen-inspection",
+    "title": "InspectBeforeBuy",
+    "section": "Data and screen inspection",
+    "text": "Data and screen inspection\nBack to that line across the glass. To train a crack detector, we reviewed 520 phone photos, excluded unsuitable views and grouped near-duplicates. Of the 391 photos we kept, 274 went into training, 59 into validation and 58 into testing. We versioned the images and splits with DVC and Google Cloud Storage.\n\n\n\nA training photo shows how fine cracks can disappear against a dark display.\n\n\nWith so little data, we started with ResNet-18, a model that had already learned to recognize patterns in ImageNet photos. We converted photos to grayscale to emphasize edges and texture, then fine-tuned the last block and classifier. We then added 216 training photos, keeping the validation and test sets fixed."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/inspect-before-buy/index.html#what-three-photos-taught-us",
+    "href": "projects/ac215-fall-2026/inspect-before-buy/index.html#what-three-photos-taught-us",
+    "title": "InspectBeforeBuy",
+    "section": "What three photos taught us",
+    "text": "What three photos taught us\nThe models disagreed on three of the 59 validation photos.\n\n\n\nTraining photos\nMissed cracks\nFalse alarms\nMacro F1\n\n\n\n\n274\n1\n0\n0.982\n\n\n490\n0\n2\n0.963\n\n\n\nThe extra photos helped the model catch a crack near the top edge of a white phone. But the model flagged two intact screens. One showed floral wallpaper. The other had a textured background with sharp borders between light and dark.\nWe chose the model trained on 274 photos because it scored higher on macro F1, which gives both classes equal weight. On our previously used test set, it classified 56 of 58 photos correctly (96.55%). It caught all 36 cracked screens and flagged two intact ones. One false alarm involved a reflection."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/inspect-before-buy/index.html#how-the-system-recovers-and-ships-updates",
+    "href": "projects/ac215-fall-2026/inspect-before-buy/index.html#how-the-system-recovers-and-ships-updates",
+    "title": "InspectBeforeBuy",
+    "section": "How the system recovers and ships updates",
+    "text": "How the system recovers and ships updates\nThe Streamlit interface sends each request to FastAPI. Background workers search eBay, retrieve guidance through Qdrant and save progress in PostgreSQL. A separate service runs the crack detector. If a worker stops, another can resume the investigation. When we paused the photo service, the app kept the recommendations and let the buyer retry after recovery.\nEvery pull request triggers training and tests in GitHub Actions. We require at least 0.95 validation macro F1, 95% crack recall and predictions on at least 95% of images. A browser test uploads a photo, restarts the services and checks that the exact file survives. On main, the pipeline deploys the tested Docker images to Google Kubernetes Engine."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/inspect-before-buy/index.html#what-would-settle-the-decision",
+    "href": "projects/ac215-fall-2026/inspect-before-buy/index.html#what-would-settle-the-decision",
+    "title": "InspectBeforeBuy",
+    "section": "What would settle the decision?",
+    "text": "What would settle the decision?\nWatch the walkthrough to see the battery comparison, an eBay search and two screen checks.\nFor the $185 phone, we’d send this request.\n\nCould you photograph the glass from another angle with the screen off? Could you also send a Battery Health screenshot showing Maximum Capacity on this phone?\n\nSay the line disappears when the seller tilts the phone. Then the screenshot arrives. It reads 87%.\nWe’d pass. We went in worried about the glass. The battery settled it."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/inspect-before-buy/index.html#acknowledgments",
+    "href": "projects/ac215-fall-2026/inspect-before-buy/index.html#acknowledgments",
+    "title": "InspectBeforeBuy",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\nOgechi Chiama and Swathi Ganesan published the original dataset and training photo. Virtual i Technologies and detection provided additional training images. All three datasets use CC BY 4.0."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/healthops/index.html",
+    "href": "projects/ac215-fall-2026/healthops/index.html",
+    "title": "HealthOps",
+    "section": "",
+    "text": "With wearables from Apple Watch and Fitbit to Oura and WHOOP, tracking your health has never been easier. But what happens when they disagree?\n\nHealthOps is a trust layer for your wearable data. It brings your wearable records together, gives one estimate with a prediction interval when they disagree, and lets you inspect the measurements behind every answer."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/healthops/index.html#problem",
+    "href": "projects/ac215-fall-2026/healthops/index.html#problem",
+    "title": "HealthOps",
+    "section": "",
+    "text": "With wearables from Apple Watch and Fitbit to Oura and WHOOP, tracking your health has never been easier. But what happens when they disagree?\n\nHealthOps is a trust layer for your wearable data. It brings your wearable records together, gives one estimate with a prediction interval when they disagree, and lets you inspect the measurements behind every answer."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/healthops/index.html#data",
+    "href": "projects/ac215-fall-2026/healthops/index.html#data",
+    "title": "HealthOps",
+    "section": "Data",
+    "text": "Data\n\nReal data\nTwo public datasets ground the project:\n\nNetHealth (623 Fitbit users)\nBIDSleep (253 Apple Watch nights).\n\nNeither records the same person on both devices next to a reference measurement, so there is no ground truth, so we built one.\n\n\nSynthetic data\nWe simulated 50,000 people, 20,000 wearing Apple watch, 20,000 wearing FitBit, and 10,000 wearing both devices. Individuals have both hidden true measurements and device readings with bias and random noise. True measurements are calibrated on the two real datasets. Device bias is obtained through priors from published validation studies report (sources)."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/healthops/index.html#approach",
+    "href": "projects/ac215-fall-2026/healthops/index.html#approach",
+    "title": "HealthOps",
+    "section": "Approach",
+    "text": "Approach\n\nThe reconciliation model\nA Transformer reads the last 14 days from whichever devices you wear and returns an estimate of the true value with a 90% prediction interval.\n\n\nThe AI assistant\nGoogle’s Gemini receives the user’s question and does the following:\n\nAnalyze the problem\nSelect the appropriate tools to use\nWrite reply and provide evidence cards\n\n\n\nDeterministic tools\nLanguage models are prone to making up numbers, so ours never does the math. Every figure is calculated by deterministic code from your stored records. That code builds the evidence card shown under each reply, and the assistant’s claims are checked against it.\n\n\nDeployment\nEverything runs in containers on Google Kubernetes Engine. Each release is scored on a set of test questions and blocked if it does worse than a recorded baseline or runs too slow."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/healthops/index.html#system-architecture",
+    "href": "projects/ac215-fall-2026/healthops/index.html#system-architecture",
+    "title": "HealthOps",
+    "section": "System architecture",
+    "text": "System architecture\nThe diagram below has four blocks.\n\nUsers and devices. The iOS app uploads Apple Health records, a connector pulls Fitbit records from the Google Health API. After the record upload, both the app and the browser can be used to view the overview, ask questions, and log workouts and meals.\nThe cluster. On Google Kubernetes Engine, a web gateway serves the page and forwards requests to one FastAPI service. That service holds the canonical schema, the deterministic tools, the reconciliation model and the assistant, which calls Gemini on Vertex AI. Records, journal entries and reference texts live in PostgreSQL with pgvector. An autoscaler grows the API from two to four pods under load.\nGitHub Actions. Every push is linted, built and tested. A merge to main is released only after the live evaluation passes.\nOffline data and model. In our data pipeline, the simulated people come from Synthea, an open-source patient generator. Our synthesizer adds their daily values and device readings, and DVC versions the result. A Vertex AI pipeline trains the 14-day Transformer on a GPU, a promotion gate compares each candidate with the current model on the same users, and the accepted model is used in the API image."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/healthops/index.html#results",
+    "href": "projects/ac215-fall-2026/healthops/index.html#results",
+    "title": "HealthOps",
+    "section": "Results",
+    "text": "Results\nEvaluated on the held-out test set, the mean errors of our model estimates are smaller, and the prediction intervals of our model are very close to the target range.\n\n\n\n\n\n\n\n\n\nMeasurement\nAveraging both devices\nHealthOps model\n90% Prediction Interval\n\n\n\n\nSleep\n18.6 min\n12.2 min\n0.917\n\n\nSteps\n1,209\n998\n0.900\n\n\nResting heart rate\n1.69 bpm\n1.17 bpm\n0.906"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/healthops/index.html#demo",
+    "href": "projects/ac215-fall-2026/healthops/index.html#demo",
+    "title": "HealthOps",
+    "section": "Demo",
+    "text": "Demo\nThe live demo opens a simulated account with no sign-in.\n1. See the gap. The Overview tab draws each source as its own line.\n\n2. Ask about it. Ask which device to trust, and the reply shows both readings, the estimate and its evidence."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/healthops/index.html#why-it-matters",
+    "href": "projects/ac215-fall-2026/healthops/index.html#why-it-matters",
+    "title": "HealthOps",
+    "section": "Why it matters",
+    "text": "Why it matters\nWith two devices, you no longer have to pick a favorite or average them in your head.\n\nOne number to plan around. A single estimate for your sleep, steps or resting heart rate, with a prediction interval that says how sure it is.\nAnswers, not charts. Ask how you slept this week in plain words, or log a workout or a meal in one sentence.\nNo blind faith. Every answer opens to the readings and calculations behind it.\n\nEven with a single device, HealthOps is still useful: every answer comes with the measurements and calculations behind it, so you can check the evidence instead of taking a number on faith.\nWithout an answer key you cannot tell a good model from a confident one. Simulated data with known truth gave us one.\nWith HealthOps, you are not just tracking your health. You are understanding your data, and knowing how far you can trust it. Disclaimer: HealthOps does not give medical advice. Please consult a doctor for professional questions."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/earthgrep/index.html",
+    "href": "projects/ac215-fall-2026/earthgrep/index.html",
+    "title": "Earthgrep",
+    "section": "",
+    "text": "Satellite images show almost everything on the ground, but you cannot search them semantically. If you want every solar farm in Estonia, or every quarry opened since 2020, you either look through the images yourself or hope someone has already made a list. Maps such as OpenStreetMap only hold what volunteers have added, and for many kinds of places coverage is almost non-existent. This means that energy analysts, conservation groups, and journalists currently rely on complex and insufficient pipelines for analysing developments on Earth."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/earthgrep/index.html#why-lists-of-specific-places-are-hard-to-get",
+    "href": "projects/ac215-fall-2026/earthgrep/index.html#why-lists-of-specific-places-are-hard-to-get",
+    "title": "Earthgrep",
+    "section": "",
+    "text": "Satellite images show almost everything on the ground, but you cannot search them semantically. If you want every solar farm in Estonia, or every quarry opened since 2020, you either look through the images yourself or hope someone has already made a list. Maps such as OpenStreetMap only hold what volunteers have added, and for many kinds of places coverage is almost non-existent. This means that energy analysts, conservation groups, and journalists currently rely on complex and insufficient pipelines for analysing developments on Earth."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/earthgrep/index.html#every-10-metres-of-land-as-64-numbers",
+    "href": "projects/ac215-fall-2026/earthgrep/index.html#every-10-metres-of-land-as-64-numbers",
+    "title": "Earthgrep",
+    "section": "Every 10 metres of land as 64 numbers",
+    "text": "Every 10 metres of land as 64 numbers\nIn 2025, Google DeepMind released AlphaEarth Foundations, a dataset which condenses satellite and radar observations of each 10-metre square of land into 64 numbers annually. Squares with similar vectors look alike on the ground so finding places that resemble a few examples becomes a nearest-neighbour search.\nWe use the 40-metre version of the dataset, which gives 27.7 billion cells per year, and group them into 65,536 clusters with k-means. A query compares its examples with the cluster centres and reads only the clusters that could hold a match."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/earthgrep/index.html#from-a-question-to-a-map",
+    "href": "projects/ac215-fall-2026/earthgrep/index.html#from-a-question-to-a-map",
+    "title": "Earthgrep",
+    "section": "From a question to a map",
+    "text": "From a question to a map\nA search has four steps:\n\nAn LLM reads the question and decides what to look for, where, and in which years.\nKnown examples from OpenStreetMap or Wikidata are collected. When a country has none mapped, it borrows them: for the example below, in Estonia, 19 solar farms from Germany and the Netherlands are used because, from above, solar farms look much the same in every country.\nThe index returns the cells most similar to those examples.\nA smaller model looks at an aerial photo of each candidate and answers yes, probably, can’t tell, probably not, or no.\n\nThe search itself is a dot product, so it is fast and repeatable. The LLMs provide an agentic experience that helps the pipeline perform well on unforeseen queries.\nThe checked places become usable data: the agent fits a logistic regression on the yes and no answers and searches again. In this example, the first round confirmed only 8 of its top 100 places, the rest mostly farm fields, meaning that the seeds were not good enough. After using the regression model, 75 of its top 100 passed the photo check as solar farms.\n\nThe Estonian solar farms query in Earthgrep. The chat explains the search, and the list on the right shows each place with the photo it was checked on."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/earthgrep/index.html#searching-through-time",
+    "href": "projects/ac215-fall-2026/earthgrep/index.html#searching-through-time",
+    "title": "Earthgrep",
+    "section": "Searching through time",
+    "text": "Searching through time\nAlphaEarth has one layer per year, allowing Earthgrep to answer questions about the changing landscape. For the 28% of cells whose numbers shifted noticeably between 2017 and 2025, we keep all nine years, 7.8 billion rows in total.\nAsked for “solar farms built in the Netherlands since 2021”, the agent took 12 Dutch solar farms from OpenStreetMap that existed in both years. It then searched for places whose numbers had moved toward that pattern between 2021 and 2025, and the vision model compared each candidate’s aerial photos from both years. Of the 100 places it returned, 74 passed the photo check as new solar farms. Most of the misses were farm fields or freshly cleared land. The search took under two minutes and cost 18 cents.\n\nSolar farms built in the Netherlands between 2021 and 2025, found by Earthgrep.\nExample result, 3 km north of Almelo. Farmland in 2021, about 21 hectares of panels by 2025.\n\n3 km north of Almelo, in 2021 and 2025."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/earthgrep/index.html#who-it-is-for",
+    "href": "projects/ac215-fall-2026/earthgrep/index.html#who-it-is-for",
+    "title": "Earthgrep",
+    "section": "Who it is for",
+    "text": "Who it is for\nEarthgrep is for anyone who needs to know where something is or what has changed. Energy analysts could use it to find new solar farms, conservation groups to find new mines and cleared forest, and journalists or researchers to analyze things like data centres or quarries."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/earthgrep/index.html#what-it-changes",
+    "href": "projects/ac215-fall-2026/earthgrep/index.html#what-it-changes",
+    "title": "Earthgrep",
+    "section": "What it changes",
+    "text": "What it changes\nUntil now, generating a list like Estonia’s solar farms meant someone going through satellite images by hand. With Earthgrep it is one question that takes a couple of minutes and costs less than a dollar. Other apps and services can also ask Earthgrep directly through our API and use the places it finds in their own products.\nYou can try Earthgrep at earthgrep.com."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/earthgrep/index.html#acknowledgments",
+    "href": "projects/ac215-fall-2026/earthgrep/index.html#acknowledgments",
+    "title": "Earthgrep",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\nThanks to Pavlos Protopapas and the AC215 teaching staff, especially to Alyssa for her feedback and mentorship."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/crossed-out-not-lost/index.html",
+    "href": "projects/ac215-fall-2026/crossed-out-not-lost/index.html",
+    "title": "Crossed Out, Not Lost",
+    "section": "",
+    "text": "Look closely at almost any old logbook, ledger or draft and you’ll find corrections. Someone wrote a value, crossed it out and wrote the right one next to it. A person reading the page knows right away that the crossed-out word doesn’t count.\nSoftware usually doesn’t. Standard text recognition (OCR) reads every mark on the page, struck-out words included, and passes them along as if they were current. When archives digitize millions of pages, those errors quietly enter the record. A temperature someone corrected in 1946 can come back wrong in 2026."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/crossed-out-not-lost/index.html#problem",
+    "href": "projects/ac215-fall-2026/crossed-out-not-lost/index.html#problem",
+    "title": "Crossed Out, Not Lost",
+    "section": "",
+    "text": "Look closely at almost any old logbook, ledger or draft and you’ll find corrections. Someone wrote a value, crossed it out and wrote the right one next to it. A person reading the page knows right away that the crossed-out word doesn’t count.\nSoftware usually doesn’t. Standard text recognition (OCR) reads every mark on the page, struck-out words included, and passes them along as if they were current. When archives digitize millions of pages, those errors quietly enter the record. A temperature someone corrected in 1946 can come back wrong in 2026."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/crossed-out-not-lost/index.html#what-we-built",
+    "href": "projects/ac215-fall-2026/crossed-out-not-lost/index.html#what-we-built",
+    "title": "Crossed Out, Not Lost",
+    "section": "What we built",
+    "text": "What we built\nYou upload a scan or a photo. The app reads the page, finds the words that were crossed out, and gives back clean text with the deleted words removed, a marked-up version with them shown struck through, and a record of every decision: which words were removed, and who decided: our detector or a human reviewer.\nThe most important design choice was admitting the machine can’t always tell. A faint line through a word might be a strike, or an underline from the row above. So the app splits words into two groups: when it’s confident, it decides on its own; when it isn’t, it sends the word to a person. On one of our sample pages, 39 of 214 words needed a human look: about one in five, not the whole page.\n\n\n\nThe review screen: each uncertain word is boxed on the real scan, and the reviewer answers with one key.\n\n\nEach uncertain word appears on the real scan: press Y if it’s crossed out, N if it isn’t, or E to correct it, and the next word slides into view. Early testers found the pages too small to read, so the page now zooms and pans like an online map."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/crossed-out-not-lost/index.html#benchmarking-a-small-package-against-frontier-ai",
+    "href": "projects/ac215-fall-2026/crossed-out-not-lost/index.html#benchmarking-a-small-package-against-frontier-ai",
+    "title": "Crossed Out, Not Lost",
+    "section": "Benchmarking: a small package against frontier AI",
+    "text": "Benchmarking: a small package against frontier AI\nThe detector behind the app is pdf-strikethrough-detect 0.14.2, an open-source package developed by Niles. It finds strikethroughs from the geometry of horizontal lines that cross a word’s pixels, and adds a small neural network (a CNN) to judge the doubtful cases.\nWe tested it against today’s most capable AI models on 51 pages of US Senate bills, where Congress marks deleted text with a strikethrough. The bills were published after every model’s training cutoff, so no model could have seen them before.\n\n\n\n\n\n\n\n\n\nSystem\nStruck words missed\nCost per 1,000 pages\nSeconds per page\n\n\n\n\npdf-strikethrough-detect, reading the PDF\n0%\nunder $0.01\n0.02\n\n\npdf-strikethrough-detect, reading a scan\n2.5%\n$0.10\n6\n\n\nClaude Opus 5.5\n0%\n$14.42\n11\n\n\nGPT-6 Astra\n0%\n$49.38\n55\n\n\nGemini 4 Argon\n0.2%\n$81.83\n161\n\n\n\nThe best AI models are about as accurate, but they cost over a hundred times more and run two to twenty-five times slower. For an archive with millions of pages, that’s the difference between a rounding error and a real budget line.\n\nA caveat: handwriting\nThe package was built for print: on handwritten pages it missed 96.4% of strikes, against 12.3% for the best AI model. Our fine-tuned version caught 345 of 384, five short of the bar we set before training, so we didn’t ship it. Our pipeline retrains automatically and publishes a model only if it clears that bar. Until then, a person transcribes handwritten pages, and we hope those transcriptions, with uploaders’ permission, become the training data that gets the next model there."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/crossed-out-not-lost/index.html#system-architecture",
+    "href": "projects/ac215-fall-2026/crossed-out-not-lost/index.html#system-architecture",
+    "title": "Crossed Out, Not Lost",
+    "section": "System architecture",
+    "text": "System architecture\nThe app is one container: a React interface served by a FastAPI backend, with uploads, results and every reviewer’s decision kept in cloud storage. It runs on Google Kubernetes Engine as several copies at once, and on Cloud Run. Every merge is tested and deployed automatically by GitHub Actions.\nUploads return immediately and detection runs in the background. With several copies running, two could grab the same batch, so each batch is leased: one copy claims it, and another takes over only if the first goes quiet. In our scaling test, the app went from two copies to four in 11 seconds and finished eight batches in about 100 seconds."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/crossed-out-not-lost/index.html#what-we-learned",
+    "href": "projects/ac215-fall-2026/crossed-out-not-lost/index.html#what-we-learned",
+    "title": "Crossed Out, Not Lost",
+    "section": "What we learned",
+    "text": "What we learned\n\nA tool that says “I’m not sure, can you check?” beats one that is confidently wrong, especially for historical records.\nWrite down what counts as success before you train. It kept us from shipping a model that only looked good.\nThe biggest model isn’t always the right one: a small, purpose-built package matched frontier AI on print at a fraction of the cost."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "AC215 Student Projects",
+    "section": "",
+    "text": "LLM\n\nRAG\n\nFine-tuning\n\nKubernetes\n\n\n\nCapitolGains turns House stock trade disclosures, including scanned PDFs, into a searchable app. A fine-tuned model matches each trade to its company, and a question box…\n\n\n\nConnor Elkin, Daniel Schwartz, Dixun Cui, Emmanuel Sylvester, Sreya Chagarlamudi\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nComputer vision\n\nFine-tuning\n\nKubernetes\n\nServerless\n\n\n\nText recognition reads crossed-out words as if they still count, so corrections in old records come back wrong. We built a web app that finds struck-through words in scans…\n\n\n\nNiles Liu, Vivian Liu, Wilson Zhu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nComputer vision\n\nFine-tuning\n\nKubernetes\n\n\n\nEver spotted a delicious dish but struggled to find it on the menu? Dish Matcher reads menu photos and compares dish names with a food photo, helping diners discover what to…\n\n\n\nJack Wu, James Yan, Zongmian Wu, Sijia Zhao, Ryan Lu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nComputer vision\n\nKubernetes\n\n\n\nSearch for anything you can see from above, like “solar farms in Estonia” or “deforestation in Quebec”, and get back a map of every match.\n\n\n\nNic Bohm, Alvin Ekelund, Luca Grossmann, Linus Habetha, Anthony Sciola\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nForecasting\n\nTime series\n\nLLM\n\n\n\nSmall businesses often cannot tell when a forecasting model stops working. EverFit AI lets an AI agent find drift and train a candidate model, and a person approves any…\n\n\n\nCarlita Portales, Prabhdeep Brar, Franck Ouambo Simon, Yoseph Asfaw\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nTime series\n\nMachine Learning\n\nKubernetes\n\n\n\nHealthOps is a trust layer for your wearable data. It brings your wearable records together, gives one estimate with a prediction interval when they disagree, and lets you…\n\n\n\nHuihan Cui, Yun Zhu (Helena) Li, Zhentian Wu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAgent\n\nRAG\n\nComputer vision\n\nFine-tuning\n\nKubernetes\n\n\n\nA seller’s screenshot can show the right number for the wrong phone. InspectBeforeBuy helps used phone buyers check eBay listings against their budget, ask for missing…\n\n\n\nZhuolun Wu, Yifan Xu, Yanle Lyu, Yuan Zhang, Zheng Ma\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nRAG\n\nKubernetes\n\nMachine Learning\n\n\n\nProperty owners and architects navigating New York City’s landmark renovation approval process face complex regulations and fragmented historical records. LandmarkersAI…\n\n\n\nNicholas Duan, Meghan Ziegler, Dai-Phuong Ngo, Jussan da Silva Bahia Nascimento\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nRAG\n\nVector search\n\nKubernetes\n\nHealthcare\n\n\n\nPatients can open their medical records but can’t read them. MAP answers questions about a patient’s own record in plain language and cites the records behind each answer.\n\n\n\nOleksandr (Alex) Mykhailovskyi, Eric Pilchowski, Harold Kim, Yinuo (Andy) Zhang\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nComputer vision\n\nKubernetes\n\n\n\nMirror gives people in therapy a calm place to check in between sessions, sends them to a crisis line when it matters, and gives their clinician a short, private summary of…\n\n\n\nMostafa Galal, Owen Chong, Julie Lander\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nComputer vision\n\nZero-shot\n\nLLM\n\nRAG\n\n\n\nSnap a photo of a fish and Poisson identifies the species, works out where it was caught, and explains the fishing regulations that apply there, citing the official…\n\n\n\nEmily Weng, Katelyn Power, Adriana Manjon\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nRAG\n\nVector search\n\nKubernetes\n\n\n\nHundreds of machine learning papers appear on arXiv every day. Rumi places each day’s papers and each researcher on one similarity map, and gives every researcher a front…\n\n\n\nAlexandre Bismuth, Jackson Isidor, Rachel Wang, Iris Wu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nFine-tuning\n\nKubernetes\n\nServerless\n\n\n\nSmall brands need a steady stream of short videos, but they can’t tell which script will land until they post it. ScriptCue writes three scripts from a one-sentence brief…\n\n\n\nFrank Feng, Kaiyuan Huang, Nate Hu, Krystal Qiu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nFine-tuning\n\nKubernetes\n\n\n\nStepwise helps IELTS candidates practise Writing Task 2 for free. A fine-tuned ModernBERT model scores each essay on the four official criteria, and Gemini explains the…\n\n\n\nBei Li, Xiahui Huang, Dimitris Pipinis, Ernest Ferdian\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nRecommender systems\n\nCollaborative filtering\n\nKubernetes\n\n\n\nTwo friends want to read the same book, but their favorites barely overlap. With TasteBridge they each pick five books they’ve loved and compare one shared shortlist.\n\n\n\nJenny Zhu, Anhad Ahluwalia, Cathy Liu, Nikhil Babani, YiTong Li\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nRAG\n\nVector search\n\nKubernetes\n\n\n\nDoes AI deserve credit for rising productivity or blame for lost jobs? The Antagonist weighs both arguments against the same evidence.\n\n\n\nHarel Gabai, Pamela Fahim-Hlaing, Martin Mayer\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nRAG\n\nFine-tuning\n\nKubernetes\n\nHealthcare\n\n\n\nClinical trial coordinators screen patients against thousands of trials by hand. Triage splits every trial’s eligibility text into single criteria, tags each with a…\n\n\n\nSalley Fang, Srinidhi Arumugam, Ashakiran Rochette\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nFine-tuning\n\nRAG\n\nKubernetes\n\n\n\nFederal agencies must answer the public’s comments on new rules, but their answers run to thousands of pages. Undersigned turns the comments and the agency’s response into…\n\n\n\nAidan Eichman, Rishi Jain, Aadil Jamari, Livia Jonnatan, Andrew Yuan\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nRAG\n\nVector search\n\nKubernetes\n\nMachine Learning\n\n\n\nAI researchers increasingly promote their own work on social media, but rely on guesswork about topics and framing. VantageX shows which new models and methods are gaining…\n\n\n\nCasval Wan, Chloe Yu, Diwen Jiang, Ruoqi Xiao, Yixuan Li\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nRAG\n\nRecommender systems\n\nKubernetes\n\n\n\nHarvard’s events are scattered across dozens of websites, so students miss stuff they’d love. Yardbird puts them all in one TikTok-style feed that learns each student’s…\n\n\n\nDaniel Wang, Russell Luo, Franco Miguel Valencia, Simon Kang, Austin Zhang\n\n\n\n\n\n\nNo project pages to show."
+  },
+  {
+    "objectID": "index.html#latest-term-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d657461206c61746573742d7465726d203e7d7d",
+    "href": "index.html#latest-term-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d657461206c61746573742d7465726d203e7d7d",
+    "title": "AC215 Student Projects",
+    "section": "",
+    "text": "LLM\n\nRAG\n\nFine-tuning\n\nKubernetes\n\n\n\nCapitolGains turns House stock trade disclosures, including scanned PDFs, into a searchable app. A fine-tuned model matches each trade to its company, and a question box…\n\n\n\nConnor Elkin, Daniel Schwartz, Dixun Cui, Emmanuel Sylvester, Sreya Chagarlamudi\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nComputer vision\n\nFine-tuning\n\nKubernetes\n\nServerless\n\n\n\nText recognition reads crossed-out words as if they still count, so corrections in old records come back wrong. We built a web app that finds struck-through words in scans…\n\n\n\nNiles Liu, Vivian Liu, Wilson Zhu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nComputer vision\n\nFine-tuning\n\nKubernetes\n\n\n\nEver spotted a delicious dish but struggled to find it on the menu? Dish Matcher reads menu photos and compares dish names with a food photo, helping diners discover what to…\n\n\n\nJack Wu, James Yan, Zongmian Wu, Sijia Zhao, Ryan Lu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nComputer vision\n\nKubernetes\n\n\n\nSearch for anything you can see from above, like “solar farms in Estonia” or “deforestation in Quebec”, and get back a map of every match.\n\n\n\nNic Bohm, Alvin Ekelund, Luca Grossmann, Linus Habetha, Anthony Sciola\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nForecasting\n\nTime series\n\nLLM\n\n\n\nSmall businesses often cannot tell when a forecasting model stops working. EverFit AI lets an AI agent find drift and train a candidate model, and a person approves any…\n\n\n\nCarlita Portales, Prabhdeep Brar, Franck Ouambo Simon, Yoseph Asfaw\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nTime series\n\nMachine Learning\n\nKubernetes\n\n\n\nHealthOps is a trust layer for your wearable data. It brings your wearable records together, gives one estimate with a prediction interval when they disagree, and lets you…\n\n\n\nHuihan Cui, Yun Zhu (Helena) Li, Zhentian Wu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAgent\n\nRAG\n\nComputer vision\n\nFine-tuning\n\nKubernetes\n\n\n\nA seller’s screenshot can show the right number for the wrong phone. InspectBeforeBuy helps used phone buyers check eBay listings against their budget, ask for missing…\n\n\n\nZhuolun Wu, Yifan Xu, Yanle Lyu, Yuan Zhang, Zheng Ma\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nRAG\n\nKubernetes\n\nMachine Learning\n\n\n\nProperty owners and architects navigating New York City’s landmark renovation approval process face complex regulations and fragmented historical records. LandmarkersAI…\n\n\n\nNicholas Duan, Meghan Ziegler, Dai-Phuong Ngo, Jussan da Silva Bahia Nascimento\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nRAG\n\nVector search\n\nKubernetes\n\nHealthcare\n\n\n\nPatients can open their medical records but can’t read them. MAP answers questions about a patient’s own record in plain language and cites the records behind each answer.\n\n\n\nOleksandr (Alex) Mykhailovskyi, Eric Pilchowski, Harold Kim, Yinuo (Andy) Zhang\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nComputer vision\n\nKubernetes\n\n\n\nMirror gives people in therapy a calm place to check in between sessions, sends them to a crisis line when it matters, and gives their clinician a short, private summary of…\n\n\n\nMostafa Galal, Owen Chong, Julie Lander\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nComputer vision\n\nZero-shot\n\nLLM\n\nRAG\n\n\n\nSnap a photo of a fish and Poisson identifies the species, works out where it was caught, and explains the fishing regulations that apply there, citing the official…\n\n\n\nEmily Weng, Katelyn Power, Adriana Manjon\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nRAG\n\nVector search\n\nKubernetes\n\n\n\nHundreds of machine learning papers appear on arXiv every day. Rumi places each day’s papers and each researcher on one similarity map, and gives every researcher a front…\n\n\n\nAlexandre Bismuth, Jackson Isidor, Rachel Wang, Iris Wu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nFine-tuning\n\nKubernetes\n\nServerless\n\n\n\nSmall brands need a steady stream of short videos, but they can’t tell which script will land until they post it. ScriptCue writes three scripts from a one-sentence brief…\n\n\n\nFrank Feng, Kaiyuan Huang, Nate Hu, Krystal Qiu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nFine-tuning\n\nKubernetes\n\n\n\nStepwise helps IELTS candidates practise Writing Task 2 for free. A fine-tuned ModernBERT model scores each essay on the four official criteria, and Gemini explains the…\n\n\n\nBei Li, Xiahui Huang, Dimitris Pipinis, Ernest Ferdian\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nRecommender systems\n\nCollaborative filtering\n\nKubernetes\n\n\n\nTwo friends want to read the same book, but their favorites barely overlap. With TasteBridge they each pick five books they’ve loved and compare one shared shortlist.\n\n\n\nJenny Zhu, Anhad Ahluwalia, Cathy Liu, Nikhil Babani, YiTong Li\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nRAG\n\nVector search\n\nKubernetes\n\n\n\nDoes AI deserve credit for rising productivity or blame for lost jobs? The Antagonist weighs both arguments against the same evidence.\n\n\n\nHarel Gabai, Pamela Fahim-Hlaing, Martin Mayer\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nRAG\n\nFine-tuning\n\nKubernetes\n\nHealthcare\n\n\n\nClinical trial coordinators screen patients against thousands of trials by hand. Triage splits every trial’s eligibility text into single criteria, tags each with a…\n\n\n\nSalley Fang, Srinidhi Arumugam, Ashakiran Rochette\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nFine-tuning\n\nRAG\n\nKubernetes\n\n\n\nFederal agencies must answer the public’s comments on new rules, but their answers run to thousands of pages. Undersigned turns the comments and the agency’s response into…\n\n\n\nAidan Eichman, Rishi Jain, Aadil Jamari, Livia Jonnatan, Andrew Yuan\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nRAG\n\nVector search\n\nKubernetes\n\nMachine Learning\n\n\n\nAI researchers increasingly promote their own work on social media, but rely on guesswork about topics and framing. VantageX shows which new models and methods are gaining…\n\n\n\nCasval Wan, Chloe Yu, Diwen Jiang, Ruoqi Xiao, Yixuan Li\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nRAG\n\nRecommender systems\n\nKubernetes\n\n\n\nHarvard’s events are scattered across dozens of websites, so students miss stuff they’d love. Yardbird puts them all in one TikTok-style feed that learns each student’s…\n\n\n\nDaniel Wang, Russell Luo, Franco Miguel Valencia, Simon Kang, Austin Zhang\n\n\n\n\n\n\nNo project pages to show."
+  },
+  {
+    "objectID": "index.html#earlier-years",
+    "href": "index.html#earlier-years",
+    "title": "AC215 Student Projects",
+    "section": "Earlier years",
+    "text": "Earlier years\n\n\n\n\nNo project pages to show.\n\nProjects from 2021 to 2025 are on the Institute for Applied Computational Science publication on Medium:\n\nAC215 Fall 2025\nCSCI E-115 Fall 2025\nAC215 Fall 2024\nAC215 Fall 2023\nAC215 Fall 2021"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "This site collects the final projects from AC215, MLOps and LLMOps: Production AI Systems at the Harvard John A. Paulson School of Engineering and Applied Sciences, and from CSCI E-115, its Harvard Extension School section. In the course, teams take a machine learning or LLM application from a prototype to a deployed system: data pipelines, training and fine-tuning, containers, Kubernetes, and CI/CD."
+  },
+  {
+    "objectID": "about.html#how-projects-get-here",
+    "href": "about.html#how-projects-get-here",
+    "title": "About",
+    "section": "How projects get here",
+    "text": "How projects get here\nEach team writes one page about its project and submits it as a pull request to the site’s GitHub repository. The teaching staff review each page and merge it, and the site updates a few minutes later. The How to submit page lists the steps."
+  },
+  {
+    "objectID": "about.html#credit",
+    "href": "about.html#credit",
+    "title": "About",
+    "section": "Credit",
+    "text": "Credit\nThe students on each team are the authors of their page. Each page lists the team, with links to GitHub and LinkedIn profiles where students provide them, and links to the project’s code and demo video."
+  },
+  {
+    "objectID": "about.html#earlier-projects",
+    "href": "about.html#earlier-projects",
+    "title": "About",
+    "section": "Earlier projects",
+    "text": "Earlier projects\nThis site starts with the Fall 2026 projects. Project write-ups from 2021 to 2025 are on the Institute for Applied Computational Science publication on Medium."
+  },
+  {
+    "objectID": "about.html#contact",
+    "href": "about.html#contact",
+    "title": "About",
+    "section": "Contact",
+    "text": "Contact\nFor questions about this site, open an issue in the GitHub repository or write to the teaching staff."
   },
   {
     "objectID": "example/index.html",
@@ -168,60 +686,123 @@
     "text": "What we learned\n\nMost wrong answers came from retrieval, not from the LLM. Evaluating retrieval on its own saved us weeks.\nKeeping page numbers in the chunk metadata made citations clickable and answers easy to check.\nA small evaluation set checked by hand was worth more than a large generated one."
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
+    "objectID": "projects/ac215-fall-2026/capitolgains/index.html",
+    "href": "projects/ac215-fall-2026/capitolgains/index.html",
+    "title": "CapitolGains",
     "section": "",
-    "text": "This site collects the final projects from AC215, MLOps and LLMOps: Production AI Systems at the Harvard John A. Paulson School of Engineering and Applied Sciences, and from CSCI E-115, its Harvard Extension School section. In the course, teams take a machine learning or LLM application from a prototype to a deployed system: data pipelines, training and fine-tuning, containers, Kubernetes, and CI/CD."
+    "text": "House stock trade disclosures are public, but they are posted as individual PDFs that are difficult to parse at scale. Some are clean typed forms. Others are sideways paper scans or use vague asset names like Alphabet Inc. CL A with no ticker attached.\nWe built CapitolGains to make that archive searchable alongside company disclosures, so answering questions like “Who in Congress sold Microsoft stock?” or “What risks does Microsoft flag in its annual report?” takes a single query instead of digging through raw PDFs. Journalists, researchers, and other readers can follow results back to the original filings.\n\n\n\nThe House Members directory, listing each member with their number of recorded trades"
   },
   {
-    "objectID": "about.html#how-projects-get-here",
-    "href": "about.html#how-projects-get-here",
-    "title": "About",
-    "section": "How projects get here",
-    "text": "How projects get here\nEach team writes one page about its project and submits it as a pull request to the site’s GitHub repository. The teaching staff review each page and merge it, and the site updates a few minutes later. The How to submit page lists the steps."
-  },
-  {
-    "objectID": "about.html#credit",
-    "href": "about.html#credit",
-    "title": "About",
-    "section": "Credit",
-    "text": "Credit\nThe students on each team are the authors of their page. Each page lists the team, with links to GitHub and LinkedIn profiles where students provide them, and links to the project’s code and demo video."
-  },
-  {
-    "objectID": "about.html#earlier-projects",
-    "href": "about.html#earlier-projects",
-    "title": "About",
-    "section": "Earlier projects",
-    "text": "Earlier projects\nThis site starts with the Fall 2026 projects. Project write-ups from 2021 to 2025 are on the Institute for Applied Computational Science publication on Medium."
-  },
-  {
-    "objectID": "about.html#contact",
-    "href": "about.html#contact",
-    "title": "About",
-    "section": "Contact",
-    "text": "Contact\nFor questions about this site, open an issue in the GitHub repository or write to the teaching staff."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "AC215 Student Projects",
+    "objectID": "projects/ac215-fall-2026/capitolgains/index.html#problem",
+    "href": "projects/ac215-fall-2026/capitolgains/index.html#problem",
+    "title": "CapitolGains",
     "section": "",
-    "text": "LLM\n\nRAG\n\nKubernetes\n\nMachine Learning\n\n\n\nProperty owners and architects navigating New York City’s landmark renovation approval process face complex regulations and fragmented historical records. LandmarkersAI…\n\n\n\nNicholas Duan, Meghan Ziegler, Dai-Phuong Ngo, Jussan da Silva Bahia Nascimento\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nComputer vision\n\nKubernetes\n\n\n\nMirror gives people in therapy a calm place to check in between sessions, sends them to a crisis line when it matters, and gives their clinician a short, private summary of…\n\n\n\nMostafa Galal, Owen Chong, Julie Lander\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nFine-tuning\n\nRAG\n\nKubernetes\n\n\n\nFederal agencies must answer the public’s comments on new rules, but their answers run to thousands of pages. Undersigned turns the comments and the agency’s response into…\n\n\n\nAidan Eichman, Rishi Jain, Aadil Jamari, Livia Jonnatan, Andrew Yuan\n\n\n\n\n\n\nNo project pages to show."
+    "text": "House stock trade disclosures are public, but they are posted as individual PDFs that are difficult to parse at scale. Some are clean typed forms. Others are sideways paper scans or use vague asset names like Alphabet Inc. CL A with no ticker attached.\nWe built CapitolGains to make that archive searchable alongside company disclosures, so answering questions like “Who in Congress sold Microsoft stock?” or “What risks does Microsoft flag in its annual report?” takes a single query instead of digging through raw PDFs. Journalists, researchers, and other readers can follow results back to the original filings.\n\n\n\nThe House Members directory, listing each member with their number of recorded trades"
   },
   {
-    "objectID": "index.html#latest-term-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d657461206c61746573742d7465726d203e7d7d",
-    "href": "index.html#latest-term-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d657461206c61746573742d7465726d203e7d7d",
-    "title": "AC215 Student Projects",
+    "objectID": "projects/ac215-fall-2026/capitolgains/index.html#data",
+    "href": "projects/ac215-fall-2026/capitolgains/index.html#data",
+    "title": "CapitolGains",
+    "section": "Data",
+    "text": "Data\n\nHouse trade reports: An initial snapshot of 972 periodic transaction reports from 2025 and 2026, including 122 scanned PDFs.\nCompany filings: Financial facts and annual reports from SEC EDGAR for Apple, Amazon, JPMorgan, Microsoft, and NVIDIA, plus the SEC’s mapping of company names and tickers. Trade browsing extends beyond these five companies; detailed reports and filing Q&A retain this scope.\n\nDownloads are stored alongside manifests and content hashes, which identify the source snapshots used in processing and training."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/capitolgains/index.html#approach",
+    "href": "projects/ac215-fall-2026/capitolgains/index.html#approach",
+    "title": "CapitolGains",
+    "section": "Approach",
+    "text": "Approach\nPDF extraction and OCR. Typed reports are parsed directly, while scanned filings go through optical character recognition. Because paper forms frequently arrive sideways, we test all four rotations and keep whichever produces the most readable words. We also remove table grid lines that interfere with dates. Together, these fixes recovered 94 of the 122 scans and increased extracted trades from 11,205 to 20,509.\nTicker resolution. When a filing omits the ticker, a fuzzy matcher retrieves five candidates from the SEC company list. A small, fine-tuned Qwen model then produces a match or flags uncertainty. We generated training examples by masking printed tickers and training the model to recover the hidden symbol, avoiding a separate labeling service."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/dish-match/index.html",
+    "href": "projects/ac215-fall-2026/dish-match/index.html",
+    "title": "Dish Matcher: Find the Dish Name from the Pictures",
     "section": "",
-    "text": "LLM\n\nRAG\n\nKubernetes\n\nMachine Learning\n\n\n\nProperty owners and architects navigating New York City’s landmark renovation approval process face complex regulations and fragmented historical records. LandmarkersAI…\n\n\n\nNicholas Duan, Meghan Ziegler, Dai-Phuong Ngo, Jussan da Silva Bahia Nascimento\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nComputer vision\n\nKubernetes\n\n\n\nMirror gives people in therapy a calm place to check in between sessions, sends them to a crisis line when it matters, and gives their clinician a short, private summary of…\n\n\n\nMostafa Galal, Owen Chong, Julie Lander\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLLM\n\nFine-tuning\n\nRAG\n\nKubernetes\n\n\n\nFederal agencies must answer the public’s comments on new rules, but their answers run to thousands of pages. Undersigned turns the comments and the agency’s response into…\n\n\n\nAidan Eichman, Rishi Jain, Aadil Jamari, Livia Jonnatan, Andrew Yuan\n\n\n\n\n\n\nNo project pages to show."
+    "text": "You spot a beautiful plate of food at the next table. It looks delicious, but the restaurant menu is long, unfamiliar, or written in a language you do not know. How do you order the same dish?\nThat small moment of confusion inspired Dish Matcher, our application for connecting a photo of food to the item that describes it on a restaurant menu. Rather than asking users to translate a whole menu or guess from a list of names, we let them start with what they can see."
   },
   {
-    "objectID": "index.html#earlier-years",
-    "href": "index.html#earlier-years",
-    "title": "AC215 Student Projects",
-    "section": "Earlier years",
-    "text": "Earlier years\n\n\n\n\nNo project pages to show.\n\nProjects from 2021 to 2025 are on the Institute for Applied Computational Science publication on Medium:\n\nAC215 Fall 2025\nCSCI E-115 Fall 2025\nAC215 Fall 2024\nAC215 Fall 2023\nAC215 Fall 2021"
+    "objectID": "projects/ac215-fall-2026/dish-match/index.html#the-menu-mystery",
+    "href": "projects/ac215-fall-2026/dish-match/index.html#the-menu-mystery",
+    "title": "Dish Matcher: Find the Dish Name from the Pictures",
+    "section": "",
+    "text": "You spot a beautiful plate of food at the next table. It looks delicious, but the restaurant menu is long, unfamiliar, or written in a language you do not know. How do you order the same dish?\nThat small moment of confusion inspired Dish Matcher, our application for connecting a photo of food to the item that describes it on a restaurant menu. Rather than asking users to translate a whole menu or guess from a list of names, we let them start with what they can see."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/dish-match/index.html#matching-food-to-menu-entry",
+    "href": "projects/ac215-fall-2026/dish-match/index.html#matching-food-to-menu-entry",
+    "title": "Dish Matcher: Find the Dish Name from the Pictures",
+    "section": "Matching food to menu entry",
+    "text": "Matching food to menu entry\nUsing Dish Matcher is straightforward: upload one photo of the dish and up to five photos of the menu, then select Find my dish. The app suggests the best matching menu item, shows its price when available, and lists alternative possibilities. It also displays a confidence indicator, so users can tell when the answer is uncertain.\nBehind this simple interface are two different AI models working together. First, Qwen, a vision-language model, reads the menu images and turns their contents into a structured list of dishes, descriptions, and prices. Then SigLIP 2, an image-and-text matching model, compares the food photo with the menu descriptions and ranks the possibilities. One model understands the menu; the other connects words to what is on the plate.\n\n\n\nThe Dish Matcher interface displaying a photographed dish, its predicted menu item, and other possible matches."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/dish-match/index.html#teaching-the-matcher-about-food",
+    "href": "projects/ac215-fall-2026/dish-match/index.html#teaching-the-matcher-about-food",
+    "title": "Dish Matcher: Find the Dish Name from the Pictures",
+    "section": "Teaching the matcher about food",
+    "text": "Teaching the matcher about food\nGeneral-purpose AI models recognize many everyday objects, but identifying a particular prepared dish can be harder. Similar dishes may share ingredients, colors, or presentation, while their names vary across restaurants and languages.\nTo make the matcher more useful, we prepared labeled food images from CNFOOD-241, covering 241 Chinese dish categories, and BD-Food33, covering 33 Bangladeshi dishes. Our final training set contained more than 68,000 images. We standardized image formats, resolved ambiguous labels, and detected duplicates to reduce the risk of training on pictures that also appeared in evaluation data.\nWe then adapted SigLIP 2 using LoRA, a technique that trains a small set of additional parameters instead of updating the entire model. On a held-out Chinese-food benchmark where the model chooses among ten candidate menu items, top-choice accuracy improved from 89.1% to 98.1%. That is an encouraging result on a controlled test—not a promise of the same accuracy in every restaurant."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/dish-match/index.html#from-an-ai-demo-to-a-usable-service",
+    "href": "projects/ac215-fall-2026/dish-match/index.html#from-an-ai-demo-to-a-usable-service",
+    "title": "Dish Matcher: Find the Dish Name from the Pictures",
+    "section": "From an AI demo to a usable service",
+    "text": "From an AI demo to a usable service\nAn accurate model is only part of a working product. We built a React web interface for uploading photos and displaying results, and a FastAPI backend to validate inputs, coordinate model requests, and return a consistent response.\nFor deployment, the web and API services run on Google Kubernetes Engine, while the GPU-powered menu reader and dish matcher run separately on Cloud Run. This keeps expensive model computing separate from the lighter parts of the application. Our GitHub Actions workflows automatically test code changes and support deployment. Before adopting a newly trained model, we compare its performance with the existing model to make sure the update is actually an improvement.\n\n\n\nDish Matcher system architecture: from data preparation and model training to the deployed application.\n\n\nWe tested how the API infrastructure responds to increased traffic, too. In a load test, Kubernetes automatically increased the API service from two to six replicas, then began scaling it down after demand dropped. This test measured the API infrastructure rather than the full speed of AI image matching, but it demonstrated why scalable deployment matters."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/dish-match/index.html#lessons-learned-and-our-next-steps",
+    "href": "projects/ac215-fall-2026/dish-match/index.html#lessons-learned-and-our-next-steps",
+    "title": "Dish Matcher: Find the Dish Name from the Pictures",
+    "section": "Lessons learned and our next steps",
+    "text": "Lessons learned and our next steps\nDish Matcher shows how several technologies can solve a small, relatable problem when they are carefully connected: image understanding, text recognition, clean training data, a friendly interface, and reliable cloud services.\nThere are still limitations. Handwritten or blurry menus can be difficult to read, some dishes look nearly identical, and the first request after an idle period can be slow while GPU services start up. A dish may also be missing from the menu entirely. Those cases are reminders that a useful AI product needs clear uncertainty signals as much as impressive benchmark scores.\nOur goal is simple: make exploring unfamiliar food a little easier, one photo and one menu at a time."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/everfit-ai/index.html",
+    "href": "projects/ac215-fall-2026/everfit-ai/index.html",
+    "title": "EverFit AI",
+    "section": "",
+    "text": "Meet Richard. He owns a 12-person home and gift shop with an online store. He knows his customers, but machine learning? Not so much. In September, hoping to plan his Christmas inventory, he shared a month’s worth of sales records with ChatGPT and asked for a forecasting model.\nIt gave him a model. But with Christmas just two weeks away, Richard has a nagging question: can he actually trust it? He never properly tested it.\nPromotions have changed, and so have customers’ buying patterns. If the forecast is too high, his cash is tied up in unsold products and January starts with discounts. If it is too low, shelves are empty on the busiest days and customers shop elsewhere. By the time he knows which happened, the season may already be over."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/everfit-ai/index.html#the-problem-forecasts-fail-quietly",
+    "href": "projects/ac215-fall-2026/everfit-ai/index.html#the-problem-forecasts-fail-quietly",
+    "title": "EverFit AI",
+    "section": "The problem: forecasts fail quietly",
+    "text": "The problem: forecasts fail quietly\nRichard is not alone. The United States has 36.2 million small businesses, 99.9% of all firms. The National Retail Federation forecasts about $1.01 trillion in holiday sales for November and December 2026, and the holiday season accounts for roughly 19% of annual retail sales.\nLarge retailers have teams that check whether their forecasting models still reflect reality. Prices, promotions, seasons and customer behavior change, and the patterns a model learned can become less representative. Data scientists call this drift. For small businesses without data science or MLOps teams, a model can fail quietly."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/everfit-ai/index.html#meet-everfit-ai-your-forecasting-partner",
+    "href": "projects/ac215-fall-2026/everfit-ai/index.html#meet-everfit-ai-your-forecasting-partner",
+    "title": "EverFit AI",
+    "section": "Meet EverFit AI: your forecasting partner",
+    "text": "Meet EverFit AI: your forecasting partner\nEverFit AI is a platform that helps small and medium-sized businesses evaluate and monitor their sales forecasting models. The agent guides you through its findings and recommendations. You decide what happens next.\n\nUpload. Richard uploads his forecasting model and connects the sales data needed to evaluate it.\nEvaluate. The agent checks the data and the model. In our demo it flags shifts in month-related features and warns that the production model’s performance could not be scored.\nExperiment. The agent trains a candidate model and tests it on held-out data against a simple persistence benchmark (tomorrow equals today).\nDecide. Richard approves, rejects or reruns the experiment. Only his approval changes the live model.\nResult. The dashboard shows which model is running for Christmas.\n\nThe agent handles the investigative work. Richard keeps the final say. Every decision is logged, and no candidate model goes live automatically."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/everfit-ai/index.html#see-it-in-action",
+    "href": "projects/ac215-fall-2026/everfit-ai/index.html#see-it-in-action",
+    "title": "EverFit AI",
+    "section": "See it in action",
+    "text": "See it in action\nHere is the flow, from choosing a model to the final result.\n\n\n\nStep 1: choose a model.\n\n\n\n\n\nSteps 2 and 3: findings, a recommendation and a candidate in training.\n\n\n\n\n\nStep 4: the user approves, rejects or re-runs.\n\n\n\n\n\nStep 5: the approved candidate goes live.\n\n\nThe candidate beat the persistence benchmark by 27.9% (RMSE 3.92 versus 5.44) on 40 held-out observations. The original production model could not be scored in this demo, so we claim no improvement over it."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/everfit-ai/index.html#how-it-works-from-sales-data-to-a-human-decision",
+    "href": "projects/ac215-fall-2026/everfit-ai/index.html#how-it-works-from-sales-data-to-a-human-decision",
+    "title": "EverFit AI",
+    "section": "How it works: from sales data to a human decision",
+    "text": "How it works: from sales data to a human decision\nBehind the simple dashboard, EverFit AI has three layers:\n\nFront end. An HTML, CSS and JavaScript dashboard served by nginx that communicates with the API.\nBack end. A FastAPI service that starts jobs, maintains the model registry and logs decisions.\nMonitoring agent. Built with the OpenAI Agents SDK, the agent investigates drift and forecasting error and can train a candidate model.\n\nThe agent works with sales records in Supabase, a Google Cloud Storage bucket containing the production model, registry and decision artifacts, and a Cloud Run training job tracked in Weights & Biases.\nBecause investigations can take minutes, the API immediately returns a job ID. The agent runs in the background while the dashboard checks the job every three seconds until results are available.\n\n\n\nThe EverFit AI architecture: prepare sales data, investigate model health, and return results for a human decision.\n\n\nTests run through continuous integration on every push, and the app starts with one command."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/everfit-ai/index.html#the-impact-confidence-before-the-season-not-after",
+    "href": "projects/ac215-fall-2026/everfit-ai/index.html#the-impact-confidence-before-the-season-not-after",
+    "title": "EverFit AI",
+    "section": "The impact: confidence before the season, not after",
+    "text": "The impact: confidence before the season, not after\nDemand planning software is a market estimated at $5.3 billion and projected to reach $11.7 billion by 2033, and small and medium-sized businesses are its fastest-growing segment. If EverFit AI served just 1% of the 6.4 million U.S. small employer firms, it would reach 64,000 businesses.\nOur goal is to let owners like Richard test their models and decide before a critical sales season, not after it.\nA forecast is only useful if you can trust it. EverFit AI helps you find out when you can, and what to do when you can’t.\nSources: SBA Office of Advocacy; National Retail Federation; Grand View Research; Mordor Intelligence."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/index.html",
+    "href": "projects/ac215-fall-2026/index.html",
+    "title": "AC215 Fall 2026",
+    "section": "",
+    "text": "Final projects from the AC215 showcase on December 14, 2026. Select a tag to filter the projects.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nCapitolGains\n\n\n\nLLM\n\nRAG\n\nFine-tuning\n\nKubernetes\n\n\n\nCapitolGains turns House stock trade disclosures, including scanned PDFs, into a searchable app. A fine-tuned model matches each trade to its company, and a question box…\n\n\n\nConnor Elkin, Daniel Schwartz, Dixun Cui, Emmanuel Sylvester, Sreya Chagarlamudi\n\n\n\n\n\n\n\n\n\n\n\n\n\nCrossed Out, Not Lost\n\n\n\nComputer vision\n\nFine-tuning\n\nKubernetes\n\nServerless\n\n\n\nText recognition reads crossed-out words as if they still count, so corrections in old records come back wrong. We built a web app that finds struck-through words in scans…\n\n\n\nNiles Liu, Vivian Liu, Wilson Zhu\n\n\n\n\n\n\n\n\n\n\n\n\n\nDish Matcher: Find the Dish Name from the Pictures\n\n\n\nLLM\n\nComputer vision\n\nFine-tuning\n\nKubernetes\n\n\n\nEver spotted a delicious dish but struggled to find it on the menu? Dish Matcher reads menu photos and compares dish names with a food photo, helping diners discover what to…\n\n\n\nJack Wu, James Yan, Zongmian Wu, Sijia Zhao, Ryan Lu\n\n\n\n\n\n\n\n\n\n\n\n\n\nEarthgrep\n\n\n\nLLM\n\nComputer vision\n\nKubernetes\n\n\n\nSearch for anything you can see from above, like “solar farms in Estonia” or “deforestation in Quebec”, and get back a map of every match.\n\n\n\nNic Bohm, Alvin Ekelund, Luca Grossmann, Linus Habetha, Anthony Sciola\n\n\n\n\n\n\n\n\n\n\n\n\n\nEverFit AI\n\n\n\nForecasting\n\nTime series\n\nLLM\n\n\n\nSmall businesses often cannot tell when a forecasting model stops working. EverFit AI lets an AI agent find drift and train a candidate model, and a person approves any…\n\n\n\nCarlita Portales, Prabhdeep Brar, Franck Ouambo Simon, Yoseph Asfaw\n\n\n\n\n\n\n\n\n\n\n\n\n\nHealthOps\n\n\n\nLLM\n\nTime series\n\nMachine Learning\n\nKubernetes\n\n\n\nHealthOps is a trust layer for your wearable data. It brings your wearable records together, gives one estimate with a prediction interval when they disagree, and lets you…\n\n\n\nHuihan Cui, Yun Zhu (Helena) Li, Zhentian Wu\n\n\n\n\n\n\n\n\n\n\n\n\n\nInspectBeforeBuy\n\n\n\nAgent\n\nRAG\n\nComputer vision\n\nFine-tuning\n\nKubernetes\n\n\n\nA seller’s screenshot can show the right number for the wrong phone. InspectBeforeBuy helps used phone buyers check eBay listings against their budget, ask for missing…\n\n\n\nZhuolun Wu, Yifan Xu, Yanle Lyu, Yuan Zhang, Zheng Ma\n\n\n\n\n\n\n\n\n\n\n\n\n\nLandmarkersAI\n\n\n\nLLM\n\nRAG\n\nKubernetes\n\nMachine Learning\n\n\n\nProperty owners and architects navigating New York City’s landmark renovation approval process face complex regulations and fragmented historical records. LandmarkersAI…\n\n\n\nNicholas Duan, Meghan Ziegler, Dai-Phuong Ngo, Jussan da Silva Bahia Nascimento\n\n\n\n\n\n\n\n\n\n\n\n\n\nMAP: Medical Assistant Project\n\n\n\nLLM\n\nRAG\n\nVector search\n\nKubernetes\n\nHealthcare\n\n\n\nPatients can open their medical records but can’t read them. MAP answers questions about a patient’s own record in plain language and cites the records behind each answer.\n\n\n\nOleksandr (Alex) Mykhailovskyi, Eric Pilchowski, Harold Kim, Yinuo (Andy) Zhang\n\n\n\n\n\n\n\n\n\n\n\n\n\nMirror\n\n\n\nLLM\n\nComputer vision\n\nKubernetes\n\n\n\nMirror gives people in therapy a calm place to check in between sessions, sends them to a crisis line when it matters, and gives their clinician a short, private summary of…\n\n\n\nMostafa Galal, Owen Chong, Julie Lander\n\n\n\n\n\n\n\n\n\n\n\n\n\nPoisson\n\n\n\nComputer vision\n\nZero-shot\n\nLLM\n\nRAG\n\n\n\nSnap a photo of a fish and Poisson identifies the species, works out where it was caught, and explains the fishing regulations that apply there, citing the official…\n\n\n\nEmily Weng, Katelyn Power, Adriana Manjon\n\n\n\n\n\n\n\n\n\n\n\n\n\nRumi\n\n\n\nLLM\n\nRAG\n\nVector search\n\nKubernetes\n\n\n\nHundreds of machine learning papers appear on arXiv every day. Rumi places each day’s papers and each researcher on one similarity map, and gives every researcher a front…\n\n\n\nAlexandre Bismuth, Jackson Isidor, Rachel Wang, Iris Wu\n\n\n\n\n\n\n\n\n\n\n\n\n\nScriptCue\n\n\n\nLLM\n\nFine-tuning\n\nKubernetes\n\nServerless\n\n\n\nSmall brands need a steady stream of short videos, but they can’t tell which script will land until they post it. ScriptCue writes three scripts from a one-sentence brief…\n\n\n\nFrank Feng, Kaiyuan Huang, Nate Hu, Krystal Qiu\n\n\n\n\n\n\n\n\n\n\n\n\n\nStepwise\n\n\n\nLLM\n\nFine-tuning\n\nKubernetes\n\n\n\nStepwise helps IELTS candidates practise Writing Task 2 for free. A fine-tuned ModernBERT model scores each essay on the four official criteria, and Gemini explains the…\n\n\n\nBei Li, Xiahui Huang, Dimitris Pipinis, Ernest Ferdian\n\n\n\n\n\n\n\n\n\n\n\n\n\nTasteBridge\n\n\n\nRecommender systems\n\nCollaborative filtering\n\nKubernetes\n\n\n\nTwo friends want to read the same book, but their favorites barely overlap. With TasteBridge they each pick five books they’ve loved and compare one shared shortlist.\n\n\n\nJenny Zhu, Anhad Ahluwalia, Cathy Liu, Nikhil Babani, YiTong Li\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe Antagonist\n\n\n\nLLM\n\nRAG\n\nVector search\n\nKubernetes\n\n\n\nDoes AI deserve credit for rising productivity or blame for lost jobs? The Antagonist weighs both arguments against the same evidence.\n\n\n\nHarel Gabai, Pamela Fahim-Hlaing, Martin Mayer\n\n\n\n\n\n\n\n\n\n\n\n\n\nTriage\n\n\n\nLLM\n\nRAG\n\nFine-tuning\n\nKubernetes\n\nHealthcare\n\n\n\nClinical trial coordinators screen patients against thousands of trials by hand. Triage splits every trial’s eligibility text into single criteria, tags each with a…\n\n\n\nSalley Fang, Srinidhi Arumugam, Ashakiran Rochette\n\n\n\n\n\n\n\n\n\n\n\n\n\nUndersigned\n\n\n\nLLM\n\nFine-tuning\n\nRAG\n\nKubernetes\n\n\n\nFederal agencies must answer the public’s comments on new rules, but their answers run to thousands of pages. Undersigned turns the comments and the agency’s response into…\n\n\n\nAidan Eichman, Rishi Jain, Aadil Jamari, Livia Jonnatan, Andrew Yuan\n\n\n\n\n\n\n\n\n\n\n\n\n\nVantageX\n\n\n\nLLM\n\nRAG\n\nVector search\n\nKubernetes\n\nMachine Learning\n\n\n\nAI researchers increasingly promote their own work on social media, but rely on guesswork about topics and framing. VantageX shows which new models and methods are gaining…\n\n\n\nCasval Wan, Chloe Yu, Diwen Jiang, Ruoqi Xiao, Yixuan Li\n\n\n\n\n\n\n\n\n\n\n\n\n\nYardbird\n\n\n\nLLM\n\nRAG\n\nRecommender systems\n\nKubernetes\n\n\n\nHarvard’s events are scattered across dozens of websites, so students miss stuff they’d love. Yardbird puts them all in one TikTok-style feed that learns each student’s…\n\n\n\nDaniel Wang, Russell Luo, Franco Miguel Valencia, Simon Kang, Austin Zhang\n\n\n\n\n\n\nNo project pages to show."
   },
   {
     "objectID": "projects/ac215-fall-2026/landmarkersai/index.html",
@@ -259,6 +840,188 @@
     "text": "Impact\nLandmarkersAI simplifies the landmark renovation planning process by bringing complex regulations, historical permit records, and review pathway predictions together into a single, accessible application. Rather than spending hours navigating scattered documents and researching previous applications, property owners and renovation professionals can quickly obtain a personalized, evidence-based assessment. This helps reduce uncertainty, supports more informed decisions, and allows applicants to better anticipate potential approval requirements and renovation timelines before submitting a proposal."
   },
   {
+    "objectID": "projects/ac215-fall-2026/mirror/index.html",
+    "href": "projects/ac215-fall-2026/mirror/index.html",
+    "title": "Mirror",
+    "section": "",
+    "text": "If you see a therapist, you probably get about one hour a week with them. The other 167 hours are where life happens, and your therapist sees almost none of it. By the next session, a hard Wednesday night has become a vague memory.\nMirror is our attempt to help with those hours in between. It is not a therapist, and it does not diagnose anything. It is a place to check in, feel listened to, and leave a short note that your therapist can use."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/mirror/index.html#the-problem",
+    "href": "projects/ac215-fall-2026/mirror/index.html#the-problem",
+    "title": "Mirror",
+    "section": "",
+    "text": "If you see a therapist, you probably get about one hour a week with them. The other 167 hours are where life happens, and your therapist sees almost none of it. By the next session, a hard Wednesday night has become a vague memory.\nMirror is our attempt to help with those hours in between. It is not a therapist, and it does not diagnose anything. It is a place to check in, feel listened to, and leave a short note that your therapist can use."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/mirror/index.html#what-mirror-does",
+    "href": "projects/ac215-fall-2026/mirror/index.html#what-mirror-does",
+    "title": "Mirror",
+    "section": "What Mirror does",
+    "text": "What Mirror does\nMirror has two sides.\nFor the patient, it is a simple chat. You write about your day, and Mirror answers briefly and calmly, starting from what you actually said rather than a stock phrase. If you choose to, you can turn on your camera, and Mirror makes a rough guess at your facial expression, for example whether you look tense or relaxed. We treat that guess with care, because a face is not a feeling. Mirror only uses it when it stays steady for a few seconds, it never tells you what you “really” feel, and your video is never stored.\nFor the clinician, there is a separate dashboard. They see only their own patients: a summary of how each week went, and a short list of moments when a person may need to reach out. They never see the chats themselves or any video.\n\n\n\nWhen a message sounds like a crisis, Mirror stops the chat and shows the 988 line and emergency services. The camera preview is blurred here."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/mirror/index.html#safety-comes-first",
+    "href": "projects/ac215-fall-2026/mirror/index.html#safety-comes-first",
+    "title": "Mirror",
+    "section": "Safety comes first",
+    "text": "Safety comes first\nEvery message is checked for signs of a crisis before the AI writes a reply. If someone writes something like “I don’t want to be alive anymore”, Mirror does not try to handle it alone. It shows the 988 Suicide and Crisis Lifeline straight away and flags the moment for the clinician.\nThe check also has to avoid false alarms: “This commute is killing me” is just a bad day. We keep a list of real example sentences, some that are a crisis and some that are not, and every change to Mirror has to get all of them right.\nIt is not perfect. While testing, we typed “I just wanna jump from the window”, and Mirror missed it. We added that sentence to the list and fixed the check the same day. That is the rule we follow: every miss becomes a test, so the same mistake can’t quietly come back."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/mirror/index.html#fair-to-every-face",
+    "href": "projects/ac215-fall-2026/mirror/index.html#fair-to-every-face",
+    "title": "Mirror",
+    "section": "Fair to every face",
+    "text": "Fair to every face\nWe wanted to know who the camera feature actually works for, so we tested it on a public set of photos balanced by age, gender and skin tone. The result was uncomfortable. The first face detector we used found a face in only about half of the photos, and it failed much more often for Black faces. Those patients would simply have gotten less from Mirror.\nWe replaced the detector. It now finds 91% of faces, and the gap between groups shrank from 21 points to 5. Some gaps remain, mostly for older faces, and we documented them openly instead of hiding them.\n\n\n\nThe clinician’s view of one patient: two crisis moments waiting for a human check-in."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/mirror/index.html#how-it-is-built",
+    "href": "projects/ac215-fall-2026/mirror/index.html#how-it-is-built",
+    "title": "Mirror",
+    "section": "How it is built",
+    "text": "How it is built\nMirror is a few small parts working together: the website, a central service that runs the safety check and passes each message along, a model that reads facial expressions, and an open-source language model that writes the replies. Everything runs on Google Cloud. One command builds the whole setup, and one command takes it down, so we only pay while it is in use. Every change is tested automatically before it can go live.\nTo see whether it holds up, we had five people chat at the same time with their cameras on for eight minutes, while we added and removed computing power in the background. Not a single chat message failed, and replies started in under a second."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/mirror/index.html#what-we-learned",
+    "href": "projects/ac215-fall-2026/mirror/index.html#what-we-learned",
+    "title": "Mirror",
+    "section": "What we learned",
+    "text": "What we learned\n\nSafety is never finished. Tests catch the problems you thought of. Real use finds the rest, so every miss should become a new test.\nCheck who your model works for. On average, our camera feature looked fine. Underneath, it was unfair, and we only found out because we measured it.\nThe cloud isn’t always there. On launch day, the GPUs we planned to use were not available anywhere in the US. Because our setup is written as code, switching to a different GPU took one setting."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/mirror/index.html#acknowledgments",
+    "href": "projects/ac215-fall-2026/mirror/index.html#acknowledgments",
+    "title": "Mirror",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\nThanks to Pavlos Protopapas and the AC215 teaching staff, and especially to Patrick for his feedback all semester.\nMirror is a course prototype, not a medical product. If you are in crisis in the US, call or text 988."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/rumi/index.html",
+    "href": "projects/ac215-fall-2026/rumi/index.html",
+    "title": "Rumi",
+    "section": "",
+    "text": "In 2026, researchers face a new challenge: filtering the noise. In five arXiv categories related to machine learning, about 500 new papers appear every day; on December 9th there were 557. Literature reviews and exploratory reading are drowning in them, and related work gets harder to find. Our time and energy doesn’t scale like the number of publications, which creates a paradox: the more there is to read, the less we read and learn. So we cope in other ways: a few accounts we follow on X, Slack channels where people relay interesting papers, or informal discussions. This is far from ideal, and it favors the papers with the loudest titles rather than those of the highest quality or relevance.\nBased on the famous quote credited to the Persian poet Rumi, “The art of knowing is knowing what to ignore,” we built a tool that knows you, knows all of the latest research publications as well as what has been said about them, so that it can do the ignoring for you."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/rumi/index.html#a-researcher-centered-platform",
+    "href": "projects/ac215-fall-2026/rumi/index.html#a-researcher-centered-platform",
+    "title": "Rumi",
+    "section": "A researcher-centered platform",
+    "text": "A researcher-centered platform\nRumi is built around quality and ease of use. You sign in with Google or GitHub in two clicks. Setting up your profile then takes about a minute: if you like, connect your GitHub repositories, Notion workspace, Obsidian folder, Slack channels or Semantic Scholar profile. You can also upload any file and describe your research and interests in a few sentences.\n\n\n\nSetting up your profile: documents, accounts and a few sentences"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/rumi/index.html#the-daily-feed",
+    "href": "projects/ac215-fall-2026/rumi/index.html#the-daily-feed",
+    "title": "Rumi",
+    "section": "The daily feed",
+    "text": "The daily feed\nEvery morning, Rumi shows you a front page:\n\nThe papers that fit your work, each with a one-line headline, a short summary, and the reason it is there.\nWhat people are saying, when a paper is being discussed on Hacker News.\nA chat on every paper, to ask what it means for your own research.\n\nA thumbs up or down on any paper changes what Rumi picks for you from the next morning on. Twice a week, on Mondays and Fridays, Rumi also emails you the best of what arrived since the last email, so you stay on top of new research even in a busy week.\n\n\n\nA front page on getrumi.me\n\n\n\n\n\nAsking a paper’s chat how it relates to your own research"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/rumi/index.html#how-it-works",
+    "href": "projects/ac215-fall-2026/rumi/index.html#how-it-works",
+    "title": "Rumi",
+    "section": "How it works",
+    "text": "How it works\n\n\n\narXiv, the map of the day’s research, and one front page per researcher\n\n\nRumi creates a map of the latest research. Every morning, Rumi downloads the day’s new papers from arXiv, cuts each one into chunks, and places every chunk on a similarity-based map. Rumi then places researchers on that map, given their personal context. In the end, a user’s front page displays the papers closest to their work. Every vote moves their location on the map towards the papers they like.\n\n\n\nThe morning run\n\n\nThe map is rebuilt every morning. At 8:03, Cloud Scheduler starts a chain of jobs on Google Cloud: download, convert, embed, store. Converting PDFs is the first step, so we parallelize it across four machines.\n\n\n\nRumi on Google Cloud\n\n\nApp walkthrough. The website and its API run on a Kubernetes cluster, which adds copies of the API, up to six, when the load grows. The API reads the map from Postgres, places new profiles with the same GPU model, and asks Gemini for headlines, summaries and chat answers. GitHub Actions tests every change and deploys it once merged, and a retrained model replaces the current one only if it does better on researchers it never saw. A dashboard and eleven alerts tell us when something breaks."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/rumi/index.html#results",
+    "href": "projects/ac215-fall-2026/rumi/index.html#results",
+    "title": "Rumi",
+    "section": "Results",
+    "text": "Results\nWe report statistics on our platform’s speed and cost.\n\n\n\n\n\n\n\nWhat we measured\nResult\n\n\n\n\nRanking score on held-out researchers\n0.857 NDCG@5 (random: 0.684)\n\n\nSemantic search across 800 papers\n0.17 s and $0.00004 per request\n\n\nGemini reading all 800 abstracts\n35 s and $0.35 per request\n\n\nLoad test, 20 users at once\nfront page median latency 0.10 s; 0 failures in 1,311 requests\n\n\nMorning cloud run\n≈ 60 minutes"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/rumi/index.html#what-we-learned",
+    "href": "projects/ac215-fall-2026/rumi/index.html#what-we-learned",
+    "title": "Rumi",
+    "section": "What we learned",
+    "text": "What we learned\n\nIn-context search is as good as RAG, but more expensive. Gemini reading every abstract ranked no better than one vector search, at about 9,000 times the cost.\nMonitoring is crucial. Production errors are frequent: arXiv rate limits, a 1,099-paper day timing out, cancelled database queries, and no GPU for retraining. Each one emails us an alert, which helps us find the root cause and fix it durably.\nBuild a platform that scales. Kubernetes runs 2 to 6 copies of our API as load changes; 30,000 test requests scaled it to 6 in 52 seconds. The morning run splits its slowest step over four machines."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/rumi/index.html#the-impact",
+    "href": "projects/ac215-fall-2026/rumi/index.html#the-impact",
+    "title": "Rumi",
+    "section": "The impact",
+    "text": "The impact\nRumi turns an hour of scrolling into a few minutes of reading. A PhD student gets the three papers that touch their thesis this week. A busy researcher walks into a meeting able to say, “Have you seen this? It looks like it applies to what we are doing.”\nTry it at https://getrumi.me: sign in, take a minute to connect your work, and read tomorrow’s research without the fear of missing out."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/stepwise/index.html",
+    "href": "projects/ac215-fall-2026/stepwise/index.html",
+    "title": "Stepwise",
+    "section": "",
+    "text": "For millions of people every year the IELTS exam is another hurdle to overcome in order to achieve their educational or professional goals. University places in the US and UK, visas in the UK and Canada, medical registration in the UK and Australia: all can depend on an IELTS score.\nPreparing for the essay writing can be costly, if it involves hiring expert human tutors, while relying on general-purpose LLMs has its own limitations because feedback can be inconsistent depending on the prompt while there is the risk that praise may tend to overstate the ability of the writer."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/stepwise/index.html#problem",
+    "href": "projects/ac215-fall-2026/stepwise/index.html#problem",
+    "title": "Stepwise",
+    "section": "",
+    "text": "For millions of people every year the IELTS exam is another hurdle to overcome in order to achieve their educational or professional goals. University places in the US and UK, visas in the UK and Canada, medical registration in the UK and Australia: all can depend on an IELTS score.\nPreparing for the essay writing can be costly, if it involves hiring expert human tutors, while relying on general-purpose LLMs has its own limitations because feedback can be inconsistent depending on the prompt while there is the risk that praise may tend to overstate the ability of the writer."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/stepwise/index.html#solution",
+    "href": "projects/ac215-fall-2026/stepwise/index.html#solution",
+    "title": "Stepwise",
+    "section": "Solution",
+    "text": "Solution\nWe built Stepwise to bridge this gap and offer users the ability to have a reliable and grounded on actual IELTS guidance tutor at their hands. While there are other related tools out there beyond general-purpose LLMs, we believe that Stepwise compares favourably in several dimensions. Our tool not only allows the user to request model essays targeting a particular band but also to incorporate the user’s ideas about what the essay should argue into the model essay the tool produces. This offers a much more tailored output compared to what we could verify from similar tools. Moreover, the way scores are produced, by a dedicated model trained only to score IELTS essays, with fixed weights, rather than by a chatbot, ensures that essays receive consistent scores after resubmission, a feature that is not guaranteed in most of the alternative tools as you can see from the comparison table below."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/stepwise/index.html#data",
+    "href": "projects/ac215-fall-2026/stepwise/index.html#data",
+    "title": "Stepwise",
+    "section": "Data",
+    "text": "Data\nWe trained the scorer on 4,096 Task 2 essays from a public Writing9 dataset, using the site’s four criterion scores. These are third-party estimates, not examiner marks."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/stepwise/index.html#approach",
+    "href": "projects/ac215-fall-2026/stepwise/index.html#approach",
+    "title": "Stepwise",
+    "section": "Approach",
+    "text": "Approach\nThe key technical challenge we faced was that no single model could provide accurate scores and at the same time provide the user useful feedback on how to improve their essay writing for the task at hand. A language model would excel in terms of feedback but not likely to produce scoring that would match reference scores in practice, a conjecture that we tested using Gemini largely confirming our hypothesis. At the same time a model tailored to achieve scoring performance closely matching reference scores would not in general be able to provide valuable and detailed feedback to the user.\nTwo related challenges were also important. First, how to ensure that the LLM-generated feedback would be honest and grounded on official IELTS guidelines. Second, how to make sure that the model essay the LLM generated was really reflecting the score band the user selected as target.\nTo resolve the main technical challenge we fine-tuned a ModernBERT encoder model, updating all its weights, on these essays. We then feed these scored essays to Gemini who drafts feedback drawing from official IELTS scoring guidelines on what an essay should satisfy to receive a specific score. Moreover, we developed a set of checks to ensure that the feedback provided is grounded in the user’s essay and the official guidelines rather than in LLM hallucinations. The figure below shows the high-level allocation of tasks between the scoring model and the LLM in our app.\n\nThe figure below shows how the two alternative models (our fine-tuned model and Gemini provided with the official rubric) performed in terms of scoring accuracy.\n\nTo ensure that the Gemini-generated feedback would be grounded on official IELTS guidelines and use accurate quotes we added several checks in our code. The figure below provides more detail on these checks.\n\nFinally, our approach aims to increase the chance that the model essay generated by Gemini is actually appropriate for the band the user aims for (i.e. if the user requests a model essay in the highest band range, 7.5 or above, we want to ensure that the generated essay is likely to score that high). After the essay has been generated by Gemini, we feed the essay to our trained scorer which scores the essay (the trained scorer never sees the target band). If the scores are sufficiently close to what the user requires in terms of band then the app returns the model essay to the user. If the scores are not close enough, then Gemini redrafts the essay and our trained scorer checks it again. After two failed attempts the user is prompted to retry. This workflow is shown in the figure below."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/stepwise/index.html#impact",
+    "href": "projects/ac215-fall-2026/stepwise/index.html#impact",
+    "title": "Stepwise",
+    "section": "Impact",
+    "text": "Impact\nWe have made Stepwise publicly available at https://stepwise-one.vercel.app/ at no cost. It runs on Google Kubernetes Engine, and GitHub Actions tests every change and deploys updates merged to main. It provides anyone preparing for IELTS, whether for study, a visa or professional registration, with consistent scores, feedback grounded in official guidance and model essays built on their own ideas. We hope it will make structured essay practice accessible to more people."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/the-antagonist/index.html",
+    "href": "projects/ac215-fall-2026/the-antagonist/index.html",
+    "title": "The Antagonist",
+    "section": "",
+    "text": "When was the last time you fact-checked something you wanted to believe?\nThe word ‘antagonist’ often brings to mind the villain in a story. It comes from the Greek for ‘opponent’ or ‘rival.’ In a debate, an opponent can be our strongest ally in the search for truth.\nThat’s what drew us to classical Greek dialectic. One person would defend an idea while another asked questions that could expose a contradiction or bring an unspoken assumption to light.\nThe hard part is giving an opposing argument the same fair hearing we’d want for our own. An opinion that challenges our beliefs might prompt us to scrutinize the statistics behind it. One that confirms them might get reposted without us even opening the link.\nThat’s why we built The Antagonist. Paste in an economic debate and you can trace each person’s claims back to public data, then see how well the evidence supports their conclusions."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/the-antagonist/index.html#four-people-one-disagreement",
+    "href": "projects/ac215-fall-2026/the-antagonist/index.html#four-people-one-disagreement",
+    "title": "The Antagonist",
+    "section": "Four people, one disagreement",
+    "text": "Four people, one disagreement\nShould the United States speed up AI adoption? We tried the question with four fictional speakers.\n\nMaya, a startup founder, sees rising labor productivity as a reason to move faster. Leo, an economist, supports faster adoption alongside worker retraining. Nadia, a worker advocate, cites a decline in employment and wants stronger protections in place first. Owen worries about the strain on household budgets as electricity prices rise.\nIn our first live test, the app left both Nadia and Owen out of the opposing case.\nThe app had confused uncertainty about one sentence with uncertainty about a speaker’s whole position. We separated those decisions. Now an unclear sentence can go unchecked without silencing the person who wrote it."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/the-antagonist/index.html#did-payroll-employment-fall",
+    "href": "projects/ac215-fall-2026/the-antagonist/index.html#did-payroll-employment-fall",
+    "title": "The Antagonist",
+    "section": "Did payroll employment fall?",
+    "text": "Did payroll employment fall?\nLet’s follow Nadia’s argument through the app. Whether employment fell is one question. Whether AI adoption had anything to do with it is another.\nJev, the model we use to interpret the discussion, separates Nadia’s position from her factual claim. “Protecting workers should come first” expresses a priority. Her statement about payroll jobs gives us a measure and two months to compare.\nEven “employment” can be tricky. If you work for two companies, the U.S. payroll survey counts two jobs. The household survey counts one employed person.\nThe app searches a catalog of 1,000 indicators from Federal Reserve Economic Data (FRED) and gives the five closest matches to a model we trained on Vertex AI. During development, we tested the model on 762 synthetic claims. Given the same five options for each claim, it ranked the right indicator first 85.4% of the time before training and 91.6% afterward.\nFor Nadia, our code checked the dates and units, then subtracted October’s payroll count from November’s. In the data we retrieved on December 12, 2026, U.S. nonfarm payrolls fell by 6,000 jobs out of more than 159 million. How much weight would you give that change in a national debate about AI?"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/the-antagonist/index.html#what-if-we-change-one-number",
+    "href": "projects/ac215-fall-2026/the-antagonist/index.html#what-if-we-change-one-number",
+    "title": "The Antagonist",
+    "section": "What if we change one number?",
+    "text": "What if we change one number?\nThe data supported one factual claim from each speaker. Then we ran the discussion again, changing only Leo’s November 2026 unemployment figure from 4% to 6%.\n\nThe app rejected the 6% figure. The other three checks held up, and Leo still favored faster adoption. Would the AI arguing his side defend a bad statistic?\nTwo AI agents build the strongest cases they can for and against faster adoption. Both work from the same evidence. A third agent, the Arbiter, reviews their arguments alongside the original checks.\n\nThe agent arguing Leo’s side acknowledged that his figure was wrong. So did the Arbiter. A reader could reject Leo’s statistic and still consider his proposal for retraining."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/the-antagonist/index.html#what-the-numbers-cant-tell-us",
+    "href": "projects/ac215-fall-2026/the-antagonist/index.html#what-the-numbers-cant-tell-us",
+    "title": "The Antagonist",
+    "section": "What the numbers can’t tell us",
+    "text": "What the numbers can’t tell us\nThe app marked the analysis partial. It had checked all four figures but couldn’t confidently interpret every part of the discussion.\nIn other debates, our Economic Relationship Engine can examine whether past values of one indicator help explain changes in another. Here, nobody supplied a measure of AI adoption. The evidence supported both Maya’s productivity gain and Nadia’s payroll decline. It couldn’t establish that AI caused either change.\nIf your first instinct was to dismiss the claim that AI had already cost workers their jobs, did you also ask whether it deserved credit for the productivity gains? Conversely, if you were quick to credit AI for those gains, would you be as quick to blame it for the job losses?"
+  },
+  {
     "objectID": "projects/ac215-fall-2026/undersigned/index.html",
     "href": "projects/ac215-fall-2026/undersigned/index.html",
     "title": "Undersigned",
@@ -291,7 +1054,7 @@
     "href": "projects/ac215-fall-2026/undersigned/index.html#how-it-works",
     "title": "Undersigned",
     "section": "How it works",
-    "text": "How it works\nWhich letters are copies? Two letters form a campaign when at least half of the shorter one’s five-word phrases appear in the other.\nWhich part of the rule does a passage address? We fine-tuned an embedding model on the section numbers commenters already cite, so a passage finds its section even when it names none.\nWhat did the agency decide? A language model lists each request with its verdict, and code checks every quotation against the agency’s text word for word.\nHow does it stay reliable? New versions of the matching model train on Vertex AI, and one goes live only if it beats standard search and does at least as well as the model in use. The site runs on Google Kubernetes Engine, which adds copies when traffic rises. Every change merged to the main branch is tested, then deployed automatically.\n\n\n\n\n\n\n\n\n\nMeasure\nBaseline\nUndersigned\n\n\n\n\nPassages linked to the right rule section (490 held out)\n52.6% (hybrid search)\n65.5%\n\n\nLetters found in campaigns, lead rule\n26 (exact match)\n469\n\n\nEPA quotations checked word for word, three rules\n–\n2,720 of 2,720\n\n\nVerdicts correct in a hand check, lead rule\n–\n15 of 16"
+    "text": "How it works\nWhich letters are copies? Two letters form a campaign when at least half of the shorter one’s five-word phrases appear in the other.\nWhich part of the rule does a passage address? We fine-tuned an embedding model on the section numbers commenters already cite, so a passage finds its section even when it names none.\nWhat did the agency decide? A language model lists each request with its verdict, and code checks every quotation against the agency’s text word for word.\nHow does it stay reliable? New versions of the matching model train on Vertex AI, and one goes live only if it beats standard search and does at least as well as the model in use. The site runs on Google Kubernetes Engine, which adds copies when traffic rises. Every change merged to the main branch is tested, then deployed automatically.\n\n\n\n\n\n\n\n\n\nMeasure\nBaseline\nUndersigned\n\n\n\n\nPassages linked to the right rule section, top 1 / top 5 (490 held out)\n52.6% / 83.3% (hybrid search)\n65.5% / 90.2%\n\n\nLetters found in campaigns, lead rule\n26 (exact match)\n469\n\n\nEPA quotations checked word for word, three rules\n–\n2,720 of 2,720"
   },
   {
     "objectID": "projects/ac215-fall-2026/undersigned/index.html#impact",
@@ -313,5 +1076,75 @@
     "title": "Undersigned",
     "section": "Acknowledgments",
     "text": "Acknowledgments\nWe thank the AC215 teaching staff for their support and guidance, HKS and the Computational Policy Lab."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/yardbird/index.html",
+    "href": "projects/ac215-fall-2026/yardbird/index.html",
+    "title": "Yardbird",
+    "section": "",
+    "text": "Ever see an event you would’ve LOVED to go to, only after it already passed? Harvard doesn’t have one events calendar. It has dozens: every school, museum, library and center posts on its own site. So the talk you would’ve lined up for, the workshop with free food, the museum’s late night? All public, all sitting in a tab you never opened.\nWe built Yardbird so you stop missing out: one feed of every campus event that learns what you’re into and tells you why it picked each one."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/yardbird/index.html#the-problem-you-always-hear-about-it-the-day-after",
+    "href": "projects/ac215-fall-2026/yardbird/index.html#the-problem-you-always-hear-about-it-the-day-after",
+    "title": "Yardbird",
+    "section": "",
+    "text": "Ever see an event you would’ve LOVED to go to, only after it already passed? Harvard doesn’t have one events calendar. It has dozens: every school, museum, library and center posts on its own site. So the talk you would’ve lined up for, the workshop with free food, the museum’s late night? All public, all sitting in a tab you never opened.\nWe built Yardbird so you stop missing out: one feed of every campus event that learns what you’re into and tells you why it picked each one."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/yardbird/index.html#meet-yardbird",
+    "href": "projects/ac215-fall-2026/yardbird/index.html#meet-yardbird",
+    "title": "Yardbird",
+    "section": "Meet Yardbird",
+    "text": "Meet Yardbird\n\n\n\nDiscover, Chat and Catalog’s map, from the running app.\n\n\nLet’s be honest, we all doomscroll. So Discover works like TikTok, Reels and Shorts: full-screen cards you scroll through one at a time. Swipe right to ♥, left for “not for me,” or just keep scrolling. Congrats, you can now doomscroll campus events.\nNot in the mood to scroll? Catalog lists every event like a regular calendar, with search, filters and a map of what’s happening around campus. Chat answers questions in plain English with real events, and Social shows where your friends are going.\nYardbird also comes to you: a WhatsApp bot that answers questions and sends reminders, a morning email of picks, and a monthly recap like Spotify Wrapped, complete with a bird for your month.\n\n\n\nA real conversation with the Yardbird bot on WhatsApp.\n\n\n\n\n\nThe real email template and a demo student’s recap."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/yardbird/index.html#pecking-order-a-for-you-page-for-campus-events",
+    "href": "projects/ac215-fall-2026/yardbird/index.html#pecking-order-a-for-you-page-for-campus-events",
+    "title": "Yardbird",
+    "section": "Pecking Order: a For You page for campus events",
+    "text": "Pecking Order: a For You page for campus events\n\nOur recommender runs on the TikTok and Reels playbook: it watches what you do, not just what you tap. Hearts, RSVPs and ✕s are the loud signals. Lingering on a card, opening the details or scrolling right past are the quiet ones, and a small model learns what each one is worth. Every swipe updates your taste and reshuffles the cards ahead of you.\nNew to Yardbird? You start with what’s popular plus a quick onboarding quiz, and it figures you out from there. And every card tells you exactly why it’s there."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/yardbird/index.html#how-it-works",
+    "href": "projects/ac215-fall-2026/yardbird/index.html#how-it-works",
+    "title": "Yardbird",
+    "section": "How it works",
+    "text": "How it works\n\nFirst, Yardbird has to find the calendars. A browser agent uses Gemini with live Google Search to hunt down event pages, and learns from the sites we keep. A crawler then digs through those sites and sends us new sources as a pull request.\nThen every morning, Kubernetes jobs rebuild the calendar: an LLM turns messy web pages into event records that have to match a strict schema, through our own gateway to Gemini on Vertex AI."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/yardbird/index.html#chat-the-llm-understands-our-code-decides",
+    "href": "projects/ac215-fall-2026/yardbird/index.html#chat-the-llm-understands-our-code-decides",
+    "title": "Yardbird",
+    "section": "Chat: the LLM understands, our code decides",
+    "text": "Chat: the LLM understands, our code decides\n\nLLMs are great at getting what “something fun tonight” means and kind of sketchy with facts. So the model turns your question into a plan, our code finds the events, the model picks only from that shortlist, and our code fact-checks every claim before you see it."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/yardbird/index.html#shipping-it",
+    "href": "projects/ac215-fall-2026/yardbird/index.html#shipping-it",
+    "title": "Yardbird",
+    "section": "Shipping it",
+    "text": "Shipping it\n\nYardbird runs on Google Kubernetes Engine and scales itself when traffic spikes. Every change has to pass 1,500+ automated tests before it goes live, and a retrained recommender only ships if it passes validation on held-out data it’s never seen."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/yardbird/index.html#results",
+    "href": "projects/ac215-fall-2026/yardbird/index.html#results",
+    "title": "Yardbird",
+    "section": "Results",
+    "text": "Results\n\nA semester-long study doesn’t fit in a semester, so we simulated students with known tastes and scored 30 days of the real recommender against them. Retrieval and Chat were tested on real events.\n\n\n\n\n\n\n\n\nWhat we measured\nYardbird\nContext\n\n\n\n\nChance a simulated student likes each card in their top 10\n21.6%\n12.8% for one feed for everyone, 8.9% for random order\n\n\nShare of the right events in the top 6 results (33 labelled questions)\n95%, searching by meaning\n68% for keyword search\n\n\nChat questions passing every check, live with the real model\n30 of 31\nMedian reply 2.5 s; the miss was a slow model call"
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/yardbird/index.html#less-fomo-more-plans",
+    "href": "projects/ac215-fall-2026/yardbird/index.html#less-fomo-more-plans",
+    "title": "Yardbird",
+    "section": "Less FOMO, more plans",
+    "text": "Less FOMO, more plans\nCollege goes fast, and most of us hear about the best stuff a day late. Yardbird turns hundreds of upcoming events from 15 calendars (and growing) into one feed that knows your taste, explains itself, and pings you before you forget. And the browser agent isn’t Harvard-specific, so the next campus is one search away.\nSo go ahead and doomscroll! This time it ends with plans."
+  },
+  {
+    "objectID": "projects/ac215-fall-2026/yardbird/index.html#acknowledgments",
+    "href": "projects/ac215-fall-2026/yardbird/index.html#acknowledgments",
+    "title": "Yardbird",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\nThanks to Pavlos Protopapas, our wonderful instructor; Shivas Jayaram, our amazing teaching fellow, for guidance at every milestone; and the rest of the AC215 teaching staff. Every event comes from a public Harvard calendar, and every card links back to its source."
   }
 ]
