@@ -94,6 +94,15 @@ ul.task-list li input[type="checkbox"] {
   #quarto-document-content h4 { color: #0f9e6e; }
   /* Bold run-in headings and table headings in the same green. */
   #quarto-document-content p > strong:first-child, #quarto-document-content thead th { color: #0f9e6e; }
+  /* "Try Undersigned" in the project links: in Undersigned's green, with an icon of the outcome map
+     (map-icon.svg, from blog/tools/map_icon.py). The page's script adds a trailing slash to the address, so match its start. */
+  #quarto-margin-sidebar .quarto-other-links li a[href^="https://k8s.undersigned.me"] { border-color: #0f9e6e; color: #0f9e6e; }
+  #quarto-margin-sidebar .quarto-other-links li a[href^="https://k8s.undersigned.me"]:hover { background: #0f9e6e; border-color: #0f9e6e; }
+  /* White text on every project link's hover fill, as the course theme intends: a sidebar rule in Quarto's CSS
+     turns it crimson with !important, which leaves crimson text on the crimson fill. */
+  #quarto-margin-sidebar .quarto-other-links li a:hover { color: #ffffff !important; }
+  #quarto-margin-sidebar .quarto-other-links li a[href^="https://k8s.undersigned.me"] .bi::before { content: ""; display: inline-block; width: 1.5em; height: 1.5em; vertical-align: -0.4em;
+    background: url("map-icon.svg") center / contain no-repeat; }
 </style>
 
 
@@ -199,7 +208,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#glossary" id="toc-glossary" class="nav-link" data-scroll-target="#glossary">Glossary</a></li>
   <li><a href="#acknowledgments" id="toc-acknowledgments" class="nav-link" data-scroll-target="#acknowledgments">Acknowledgments</a></li>
   </ul>
-<div class="quarto-other-links"><h2>Project links</h2><ul><li><a href="https://k8s.undersigned.me"><i class="bi bi-globe"></i>Live site</a></li><li><a href="https://github.com/aidaneichman/ac215_Undersigned"><i class="bi bi-github"></i>Code on GitHub</a></li><li><a href="https://www.youtube.com/watch?v=TBD"><i class="bi bi-play-btn"></i>Demo video</a></li></ul></div></nav>
+<div class="quarto-other-links"><h2>Project links</h2><ul><li><a href="https://k8s.undersigned.me"><i class="bi bi-diagram-3"></i>Try Undersigned</a></li><li><a href="https://github.com/aidaneichman/ac215_Undersigned"><i class="bi bi-github"></i>Code on GitHub</a></li><li><a href="https://www.youtube.com/watch?v=TBD"><i class="bi bi-play-btn"></i>Demo video</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -253,7 +262,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="a-letter-goes-in.-what-comes-out" class="level2">
 <h2 class="anchored" data-anchor-id="a-letter-goes-in.-what-comes-out">A letter goes in. What comes out?</h2>
 <p>There is no safe level of lead in drinking water, yet 9.2 million lead pipes still carry water into American homes (<a href="https://www.epa.gov/ground-water-and-drinking-water/basic-information-about-lead-drinking-water">EPA</a>). One runs under a front lawn on Hooker Street, 470 meters from Harvard’s Science and Engineering Complex.</p>
-<figure class="clip figure"><video data-src="clip-sec.mp4" autoplay="" muted="" loop="" playsinline="" preload="none" aria-label="A line drawing of Harvard's Science and Engineering Complex draws itself, then shrinks beside a street map. A line 470 meters long runs to Hooker Street, where a cutaway of the house's water line shows the public side replaced and the private side, under the lawn, still lead." style="width:100%;border-radius:8px"></video>
+<figure class="clip figure"><video data-src="clip-sec.mp4" data-wait="credit" muted="" loop="" playsinline="" preload="none" aria-label="A line drawing of Harvard's Science and Engineering Complex draws itself, then shrinks beside a street map. A line 470 meters long runs to Hooker Street, where a cutaway of the house's water line shows the public side replaced and the private side, under the lawn, still lead." style="width:100%;border-radius:8px"></video>
 <figcaption class="figure-caption">One of 9.2 million: the Hooker Street service line, near Harvard's engineering building. The city replaced its half; the half under the lawn is still lead.</figcaption></figure>
 <p>Congress passes laws, and agencies like EPA write the detailed rules that carry them out. An agency publishes a draft and anyone can comment on it. The law obliges the agency to consider every relevant comment and answer the significant ones before the rule is final (<a href="https://www.law.cornell.edu/uscode/text/5/553">5 U.S.C. 553(c)</a>; <a href="https://www.govinfo.gov/content/pkg/FR-2021-07-08/pdf/2021-14597.pdf">ACUS</a>).</p>
 <figure class="steps figure">
@@ -412,7 +421,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="impact" class="level2">
 <h2 class="anchored" data-anchor-id="impact">Impact</h2>
-<p>We tested Undersigned at the Harvard Kennedy School and with researchers at the <a href="https://policylab.hks.harvard.edu/">Computational Policy Lab</a>, and built the agency tools in response to their feedback.</p>
+<p>We tested Undersigned at the Harvard Kennedy School (HKS) and with researchers at the <a href="https://policylab.hks.harvard.edu/">Computational Policy Lab</a>, and built the agency tools in response to their feedback.</p>
 <p>Undersigned also offers a new view of American democracy at work: which voices move a federal agency. Across 1,021 EPA decisions in two 2024 drinking water rules, EPA adopted about one in three, fully or in part. Among requests on the same topic, those backed by an advocacy group were adopted about 19 percentage points more often (95% interval 8 to 30). That is a pattern, not proof of cause. <a href="https://k8s.undersigned.me/heard">Who gets heard</a> has the full analysis.</p>
 <p>A letter goes in. Now anyone can see what came out.</p>
 </section>
@@ -450,30 +459,41 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Campaign</td>
 <td style="text-align: left;">A set of letters copied from the same form letter. One rule can draw dozens of campaigns.</td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">Verdict</td>
-<td style="text-align: left;">Whether the agency adopted a request, adopted part of it or declined it, as our model reads the response.</td>
-</tr>
 </tbody>
 </table>
 </section>
 <section id="acknowledgments" class="level2">
 <h2 class="anchored" data-anchor-id="acknowledgments">Acknowledgments</h2>
-<p>We thank the AC215 teaching staff, the Harvard Kennedy School and the Computational Policy Lab.</p>
+<p>We thank the AC215 teaching staff for their support and guidance, HKS and the Computational Policy Lab.</p>
 <script>
 // Each widget reports its height; its frame is resized to fit, so no gap or clipping at any width.
 // Clips load only when they come near the screen, then play. A clip that leaves the screen pauses,
 // and plays again when it comes back, unless the reader paused it.
+// The opening clip (data-wait="credit") loads early but starts from its first frame only once the reader
+// has scrolled past the course credit under the title, or when the whole clip is already in view.
 const clips = new IntersectionObserver((seen) => {
   for (const s of seen) {
     const v = s.target;
     if (s.isIntersecting) {
-      if (!v.src) { v.src = v.dataset.src; v.play().catch(() => {}); }
+      if (!v.src) { v.src = v.dataset.src; if (v.dataset.wait) v.preload = "auto"; else v.play().catch(() => {}); }
       else if (v.dataset.offscreen) { delete v.dataset.offscreen; v.play().catch(() => {}); }
     } else if (!v.paused) { v.pause(); v.dataset.offscreen = "yes"; }
   }
 }, { rootMargin: "300px" });
 document.querySelectorAll("video[data-src]").forEach((v) => clips.observe(v));
+for (const v of document.querySelectorAll("video[data-wait]")) {
+  const start = () => {
+    const credit = document.querySelector(".project-credit"), r = v.getBoundingClientRect();
+    const past = credit ? credit.getBoundingClientRect().bottom < 0 : true;
+    const whole = r.top >= 0 && r.bottom <= innerHeight, seen = r.bottom > 0 && r.top < innerHeight;
+    if (!(past && seen) && !whole) return;   // never start it off screen, so it is not half drawn when the reader arrives
+    removeEventListener("scroll", start); removeEventListener("resize", start);
+    if (!v.src) v.src = v.dataset.src;
+    v.currentTime = 0; v.play().catch(() => {});
+  };
+  addEventListener("scroll", start, { passive: true }); addEventListener("resize", start);
+  addEventListener("load", start);
+}
 addEventListener("message", (e) => {
   const d = e.data || {};
   if (!d.undersignedWidget || !d.height) return;
