@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 582" width="720" height="582" role="img" aria-label="An application form is scored by a ranking model, which produces a reading order with the most promising applications first. A reviewer then interviews a chosen founder, the system asks what the form left unresolved, and the report records each finding with the founder's own words. A person makes the final decision.">
+  <title>How an application moves through the system</title>
+  <rect x="0" y="0" width="720" height="582" rx="10" fill="#FAFAF7"/>
+
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4A4A46"/>
+    </marker>
+  </defs>
+
+  <g font-family="Georgia, 'Times New Roman', serif">
+
+    <!-- stage brackets -->
+    <g stroke="#1F5C5C" stroke-width="2.5" fill="none">
+      <path d="M 52 36 L 40 36 L 40 284 L 52 284"/>
+    </g>
+    <text x="26" y="160" fill="#1F5C5C" font-size="12.5" font-family="Helvetica, Arial, sans-serif" letter-spacing="1.6" text-anchor="middle" transform="rotate(-90 26 160)">RANKING</text>
+
+    <g stroke="#9A6B1F" stroke-width="2.5" fill="none">
+      <path d="M 52 326 L 40 326 L 40 488 L 52 488"/>
+    </g>
+    <text x="26" y="407" fill="#9A6B1F" font-size="12.5" font-family="Helvetica, Arial, sans-serif" letter-spacing="1.6" text-anchor="middle" transform="rotate(-90 26 407)">INTERVIEW</text>
+
+    <!-- 1. application form -->
+    <rect x="90" y="30" width="540" height="72" rx="6" fill="#FFFFFF" stroke="#C9C7C0" stroke-width="1.4"/>
+    <text x="360" y="58" text-anchor="middle" font-size="19" fill="#1A1A18">Application form</text>
+    <text x="360" y="81" text-anchor="middle" font-size="14.5" fill="#5C5A54" font-family="Helvetica, Arial, sans-serif">25 fields the founder fills in</text>
+    <line x1="360" y1="102" x2="360" y2="128" stroke="#4A4A46" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <!-- 2. ranking model -->
+    <rect x="90" y="132" width="540" height="72" rx="6" fill="#FFFFFF" stroke="#C9C7C0" stroke-width="1.4"/>
+    <text x="360" y="160" text-anchor="middle" font-size="19" fill="#1A1A18">Ranking model</text>
+    <text x="360" y="183" text-anchor="middle" font-size="14.5" fill="#5C5A54" font-family="Helvetica, Arial, sans-serif">scores each application on its own</text>
+    <line x1="360" y1="204" x2="360" y2="230" stroke="#4A4A46" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <!-- 3. reading order -->
+    <rect x="90" y="234" width="540" height="56" rx="6" fill="#EDF2F0" stroke="#1F5C5C" stroke-width="1.6"/>
+    <text x="360" y="268" text-anchor="middle" font-size="19" fill="#163F3F">Reading order — most promising first</text>
+    <line x1="360" y1="290" x2="360" y2="316" stroke="#4A4A46" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <!-- 4. interview -->
+    <rect x="90" y="320" width="540" height="72" rx="6" fill="#FFFFFF" stroke="#C9C7C0" stroke-width="1.4"/>
+    <text x="360" y="348" text-anchor="middle" font-size="19" fill="#1A1A18">The reviewer picks a founder to interview</text>
+    <text x="360" y="371" text-anchor="middle" font-size="14.5" fill="#5C5A54" font-family="Helvetica, Arial, sans-serif">the system asks what the form left unresolved</text>
+    <line x1="360" y1="392" x2="360" y2="418" stroke="#4A4A46" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <!-- 5. report -->
+    <rect x="90" y="422" width="540" height="72" rx="6" fill="#FBF5EA" stroke="#9A6B1F" stroke-width="1.6"/>
+    <text x="360" y="450" text-anchor="middle" font-size="19" fill="#4A3410">Report</text>
+    <text x="360" y="473" text-anchor="middle" font-size="14.5" fill="#6B5432" font-family="Helvetica, Arial, sans-serif">every finding, with the founder's exact words</text>
+    <line x1="360" y1="494" x2="360" y2="520" stroke="#4A4A46" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <!-- 6. decision -->
+    <rect x="90" y="524" width="540" height="46" rx="6" fill="#1A1A18"/>
+    <text x="360" y="554" text-anchor="middle" font-size="18.5" fill="#FAFAF7">A person decides. The tool accepts nobody and rejects nobody.</text>
+  </g>
+</svg>

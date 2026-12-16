@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="ConverterIQ reads a short current recording from a power converter, identifies the most likely fault category and explains what to check first.">
+
+<title>ConverterIQ – AC215 Student Projects</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-fd8d88056df6cc53ce42833367751bd0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex">
+
+
+<meta property="og:title" content="ConverterIQ – AC215 Student Projects">
+<meta property="og:description" content="ConverterIQ reads a short current recording from a power converter, identifies the most likely fault category and explains what to check first.">
+<meta property="og:image" content="https://harvard-iacs.github.io/AC215-Projects/projects/ac215-fall-2026/convert-iq/cover.jpg">
+<meta property="og:site_name" content="AC215 Student Projects">
+<meta property="og:image:height" content="675">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:alt" content="ConverterIQ cover: current waves become irregular at a line labeled Fault detected. Beside them, a robot stands inside a cycle of five steps: data, train, test, deploy and monitor.">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">AC215 Student Projects</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Projects</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-projects">    
+        <li>
+    <a class="dropdown-item" href="../../../projects/ac215-fall-2026/index.html">
+ <span class="dropdown-text">AC215 Fall 2026</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Earlier years on Medium</li>
+        <li>
+    <a class="dropdown-item" href="https://medium.com/institute-for-applied-computational-science/subpage/9381658f341a" target="_blank">
+ <span class="dropdown-text">AC215 Fall 2025</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://medium.com/institute-for-applied-computational-science/subpage/9082363eee32" target="_blank">
+ <span class="dropdown-text">CSCI E-115 Fall 2025</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://medium.com/institute-for-applied-computational-science/subpage/9e31bd06a007" target="_blank">
+ <span class="dropdown-text">AC215 Fall 2024</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://medium.com/institute-for-applied-computational-science/subpage/bbece13c165f" target="_blank">
+ <span class="dropdown-text">AC215 Fall 2023</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://medium.com/institute-for-applied-computational-science/subpage/d14c8b94ab56" target="_blank">
+ <span class="dropdown-text">AC215 Fall 2021</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../submit.html"> 
+<span class="menu-text">How to submit</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Harvard-IACS/AC215-Projects"> <i class="bi bi-github" role="img" aria-label="Source on GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#a-converter-fails.-what-went-wrong" id="toc-a-converter-fails.-what-went-wrong" class="nav-link active" data-scroll-target="#a-converter-fails.-what-went-wrong">A converter fails. What went wrong?</a></li>
+  <li><a href="#teaching-a-model-to-recognize-faults" id="toc-teaching-a-model-to-recognize-faults" class="nav-link" data-scroll-target="#teaching-a-model-to-recognize-faults">Teaching a model to recognize faults</a></li>
+  <li><a href="#behind-the-scenes" id="toc-behind-the-scenes" class="nav-link" data-scroll-target="#behind-the-scenes">Behind the scenes</a></li>
+  <li><a href="#why-we-chose-lower-accuracy" id="toc-why-we-chose-lower-accuracy" class="nav-link" data-scroll-target="#why-we-chose-lower-accuracy">Why we chose lower accuracy</a></li>
+  <li><a href="#what-happened-at-cycle-19" id="toc-what-happened-at-cycle-19" class="nav-link" data-scroll-target="#what-happened-at-cycle-19">What happened at cycle 19?</a></li>
+  <li><a href="#impact" id="toc-impact" class="nav-link" data-scroll-target="#impact">Impact</a></li>
+  </ul>
+<div class="quarto-other-links"><h2>Project links</h2><ul><li><a href="https://github.com/LiladharPaudel/AC215_Convert-IQ"><i class="bi bi-github"></i>Code on GitHub</a></li><li><a href="https://www.youtube.com/watch?v=XllcFVWzKFk"><i class="bi bi-play-btn"></i>Demo video</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">ConverterIQ</h1>
+<p class="subtitle lead">Finding and explaining faults in power converters</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Time series</div>
+    <div class="quarto-category">RAG</div>
+    <div class="quarto-category">LLM</div>
+    <div class="quarto-category">Kubernetes</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    ConverterIQ reads a short current recording from a power converter, identifies the most likely fault category and explains what to check first.
+  </div>
+</div>
+
+<div class="quarto-title-meta project-meta">
+  <div>
+    <div class="quarto-title-meta-heading">Course</div>
+    <div class="quarto-title-meta-contents"><p><a href="../index.html">AC215/CSCIE115,&nbsp;Fall&nbsp;2026</a></p></div>
+  </div>
+</div>
+<img class="project-cover" src="cover.jpg" alt="ConverterIQ cover: current waves become irregular at a line labeled Fault detected. Beside them, a robot stands inside a cycle of five steps: data, train, test, deploy and monitor.">
+<p class="project-credit">This article was produced as part of the final project for Harvard’s <a href="https://harvard-iacs.github.io/2026-AC215/">AC215/CSCIE115,&nbsp;Fall&nbsp;2026</a> course.</p>
+
+</header>
+
+
+<section id="a-converter-fails.-what-went-wrong" class="level2">
+<h2 class="anchored" data-anchor-id="a-converter-fails.-what-went-wrong">A converter fails. What went wrong?</h2>
+<p>Imagine a solar farm that suddenly stops sending power to the grid. The panels are fine. The problem is in a power converter, the device that turns the panels’ direct current into the alternating current the grid uses. Until someone finds the cause, the site may produce nothing.</p>
+<p>The clues are often in the electrical current. A healthy converter produces three smooth waves, and a fault distorts them. But there are many kinds of fault, some look alike, and reading the waves takes time and experience.</p>
+<p>ConverterIQ speeds up that first step. It turns a short recording of the current into a diagnosis that an engineer can check.</p>
+</section>
+<section id="teaching-a-model-to-recognize-faults" class="level2">
+<h2 class="anchored" data-anchor-id="teaching-a-model-to-recognize-faults">Teaching a model to recognize faults</h2>
+<ul>
+<li>About 387,000 current cycles (each is one full wave) from the public <a href="https://zenodo.org/records/20484338">Power Converter Fault Diagnosis Dataset</a> (García Campos and colleagues, CC BY 4.0).</li>
+<li>48 conditions: healthy operation and 47 kinds of fault.</li>
+<li>A real-time simulator of a 2-megawatt converter produced the recordings. They do not come from equipment in the field.</li>
+</ul>
+<p>We tested the model only on recordings it had never seen, and we track each version of the data with a tool called DVC.</p>
+<p>Our model is a small neural network, a 1D CNN, that learns directly from the waves. Most cycles are healthy, so we gave rare faults extra weight during training. The app groups the model’s 48 conditions into eight categories that an engineer can act on. The app also has an assistant that explains the result. It uses ChromaDB, a searchable database, to find the most relevant passages in our reference documents. Gemini, Google’s large language model (LLM), then uses those passages to write an explanation that names its sources.</p>
+<p>One idea did not work. A recording can be faulty too, for example when a sensor fails. We expected the model’s confidence to drop, which could serve as a warning. To test this, we erased one of the three waves. The model stayed confident: low confidence caught only about 3% of the damaged cycles. So we tried a different measure, called an energy score, which estimates how much a recording resembles the data the model learned from. It caught 24% to 76%, depending on which wave was missing. It still misses many, but it is much better, and ConverterIQ now uses it to warn engineers about unusual recordings.</p>
+</section>
+<section id="behind-the-scenes" class="level2">
+<h2 class="anchored" data-anchor-id="behind-the-scenes">Behind the scenes</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="solution-architecture.png" class="img-fluid figure-img" alt="Architecture diagram. An engineer's browser reaches a load balancer, a web page and a prediction service inside Google Kubernetes Engine. The service reads the recording, runs the 1D CNN and checks the input, with backup rules if the model cannot load. Its assistant uses a knowledge index and Vertex AI. Two rows below show updating the app (merge, test, build, deploy, check) and updating the model (train, quality gate, pull request, review, merge)."></p>
+<figcaption>How ConverterIQ runs on Kubernetes, and how the app and its model are updated.</figcaption>
+</figure>
+</div>
+<p>The web page and the prediction service run in the cloud, on Google Kubernetes Engine. Our code lives on GitHub. When we merge a change into the main version, an automated workflow (GitHub Actions) tests it, builds it and puts it live. One real update took about eight minutes.</p>
+<p>A new model has a stricter path. After training on Vertex AI, it must pass a quality gate: 50 checks against the live model, including one for each of the 48 conditions. A person then approves it before release.</p>
+</section>
+<section id="why-we-chose-lower-accuracy" class="level2">
+<h2 class="anchored" data-anchor-id="why-we-chose-lower-accuracy">Why we chose lower accuracy</h2>
+<p>We compared our model with two widely used methods, a decision tree and a random forest, on cycles that none of them had seen:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="model_comparison_chart.png" class="img-fluid figure-img" alt="Bar chart of test results in percent for the decision tree, the random forest and our model. Accuracy: 86.11, 88.41 and 79.64. Balanced accuracy: 64.00, 62.28 and 73.52. Macro-F1: 64.05, 63.44 and 65.57."></p>
+<figcaption>Test results on 57,639 cycles, in percent. Our model is the green bar, labeled CNN.</figcaption>
+</figure>
+</div>
+<p>The others win on accuracy, largely because 71.5% of all cycles are healthy. Two other measures count every condition equally. Our model is clearly better on balanced accuracy, which shows how many cases of each condition it finds. It is slightly better on Macro-F1, which also penalizes false alarms. Finding rare faults is the goal, so we chose our model. Some faults, especially types of harmonic distortion, are still hard to tell apart.</p>
+<p>The quality gate also proved useful. A newly trained model scored slightly higher overall, but it missed too many cases of eight fault types. The gate rejected it, and the live model stayed.</p>
+</section>
+<section id="what-happened-at-cycle-19" class="level2">
+<h2 class="anchored" data-anchor-id="what-happened-at-cycle-19">What happened at cycle 19?</h2>
+<p>An engineer uploads a recording of 29 cycles, a little over half a second of current. The first 18 cycles are smooth. At cycle 19, the waves collapse, and ConverterIQ reports a grid phase disconnection: at least one of the three connections to the grid is lost.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="app-fault.png" class="img-fluid figure-img" alt="Screenshot of ConverterIQ: three smooth current waves become irregular at cycle 19 of 29. Below them, a timeline changes from green healthy cycles to red fault cycles."></p>
+<figcaption>ConverterIQ replays a recording. The waves turn irregular at cycle 19, and the timeline changes from green to red.</figcaption>
+</figure>
+</div>
+<p>Knowing the fault’s name is not enough to fix it, so the engineer asks the assistant. It suggests checking whether any of the three connections has lost its current, then inspecting the fuse and the contactor (a heavy-duty switch) on that line.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="app-assistant.png" class="img-fluid figure-img" alt="Screenshot of the ConverterIQ assistant explaining a grid phase disconnection, with the source file named after each claim and a list of what to inspect first."></p>
+<figcaption>The assistant explains the fault, names its source and suggests what to inspect first.</figcaption>
+</figure>
+</div>
+</section>
+<section id="impact" class="level2">
+<h2 class="anchored" data-anchor-id="impact">Impact</h2>
+<p>ConverterIQ gives engineers a fast first opinion, a clear place to start looking and an explanation they can check. It supports their judgment; it does not replace it. The next step is to test it on recordings from real converters.</p>
+<p>We also learned three things that apply far beyond converters:</p>
+<ul>
+<li>Accuracy alone can lead you to the wrong model.</li>
+<li>A model can be confident and wrong, so check the input too.</li>
+<li>An automatic quality gate is most valuable when it says no.</li>
+</ul>
+<style>
+/* This page only: show the course name with "/" in the footer. */
+.nav-footer-left p { font-size: 0; }
+.nav-footer-left p::after { content: "AC215/CSCI E-115 \00B7  Harvard University"; font-size: .825rem; }
+/* Show "Harvard" before the course link. */
+.project-meta > div:nth-child(2) { grid-column: 2 / -1; }
+.project-meta > div:nth-child(2) a::before { content: "Harvard "; }
+</style>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/harvard-iacs\.github\.io\/AC215-Projects\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>AC215 and CSCI E-115 · Harvard University</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

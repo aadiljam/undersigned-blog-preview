@@ -6,9 +6,6 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Niles Liu">
-<meta name="author" content="Vivian Liu">
-<meta name="author" content="Wilson Zhu">
 <meta name="dcterms.date" content="2026-12-14">
 <meta name="description" content="Text recognition reads crossed-out words as if they still count, so corrections in old records come back wrong. We built a web app that finds struck-through words in scans and photos, returns clean text with every deletion recorded, and sends only the words it is unsure of to a human reviewer.">
 
@@ -210,16 +207,6 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta project-meta">
   <div>
-    <div class="quarto-title-meta-heading">Team</div>
-    <div class="quarto-title-meta-contents">
-      <ul class="project-team">
-        <li>Niles Liu<a class="project-author-link" href="https://github.com/niles-liu" title="GitHub" aria-label="Niles Liu on GitHub"><i class="bi bi-github"></i></a></li>
-        <li>Vivian Liu<a class="project-author-link" href="https://github.com/vliu5163" title="GitHub" aria-label="Vivian Liu on GitHub"><i class="bi bi-github"></i></a></li>
-        <li>Wilson Zhu<a class="project-author-link" href="https://github.com/wilmason" title="GitHub" aria-label="Wilson Zhu on GitHub"><i class="bi bi-github"></i></a></li>
-      </ul>
-    </div>
-  </div>
-  <div>
     <div class="quarto-title-meta-heading">Course</div>
     <div class="quarto-title-meta-contents"><p><a href="../index.html">AC215 Fall 2026</a></p></div>
   </div>
@@ -253,7 +240,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="benchmarking-a-small-package-against-frontier-ai" class="level2">
 <h2 class="anchored" data-anchor-id="benchmarking-a-small-package-against-frontier-ai">Benchmarking: a small package against frontier AI</h2>
-<p>The detector behind the app is <a href="https://pypi.org/project/pdf-strikethrough-detect/">pdf-strikethrough-detect</a> 0.14.2, an open-source package developed by Niles. It finds strikethroughs from the geometry of horizontal lines that cross a word’s pixels, and adds a small neural network (a CNN) to judge the doubtful cases.</p>
+<p>The detector behind the app is <a href="https://pypi.org/project/pdf-strikethrough-detect/">pdf-strikethrough-detect</a> 0.14.2, an open-source package developed by our team. It finds strikethroughs from the geometry of horizontal lines that cross a word’s pixels, and adds a small neural network (a CNN) to judge the doubtful cases.</p>
 <p>We tested it against today’s most capable AI models on 51 pages of US Senate bills, where Congress marks deleted text with a strikethrough. The bills were published after every model’s training cutoff, so no model could have seen them before.</p>
 <table class="caption-top table">
 <colgroup>
